@@ -1,0 +1,5 @@
+model,status,mAP,mAUC,mS2,Macro_Precision,Macro_Recall,Macro_F1,Accuracy,correct,EI_errors_corrected,new_errors_vs_EI,dry_to_wet,PCV_to_wet
+A_EI_MSRA,NOT_RUN_STAGE4_BLOCKED,,,,,,,,,,,,
+B_D2_735,NOT_RUN_STAGE4_BLOCKED,,,,,,,,,,,,
+G0,NOT_RUN_STAGE4_BLOCKED,,,,,,,,,,,,
+C1,NOT_RUN_STAGE4_BLOCKED,,,,,,,,,,,,

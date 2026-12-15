@@ -1,0 +1,46 @@
+{
+  "created": "2026-11-09T19:25:30.859272+08:00",
+  "task": "One independently fitted matched mean control against existing frozen max head",
+  "seed": 0,
+  "parameters": 6152,
+  "parameter_tensors": 4,
+  "backbone": "Not loaded; original EI/MSRA/robust baseline and route frozen in exact existing Patch caches",
+  "semantic_delta": "Only per-image class reduction max->mean forCFP andOCT; all other shapes, head, bias, routing, OCT inter-image mean and additive nativebaseline preserved",
+  "initialization": "All W and b zero, identical tensors to prior max initialization; entire689 baseline output exact",
+  "data": {
+    "fit": 488,
+    "internal": 122,
+    "development": 79,
+    "fit_class_counts": [
+      124,
+      15,
+      115,
+      234
+    ],
+    "independence": "122 is readout holdout only, upstream used610;79 repeatedly developed; no independent generalization claim"
+  },
+  "training": {
+    "updates": 50,
+    "batch": 32,
+    "presentations": 1600,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "loss": "0.5*inverse fit-class-count weighted CE",
+    "batch_order": "Same existing200x8 merged in order to50x32",
+    "evaluation_steps": [
+      0,
+      50
+    ],
+    "selection": "Fixed50 endpoint, no best checkpoint selection"
+  },
+  "references": "M110 baseline and M111 max from same source, exact full689 output reproduction required before first optimizer",
+  "goals": [
+    "Compare dry/PCV->wet and protection of original correct predictions",
+    "Compare actual trained mean against actual trained max, not frozen max-weight pooling swap",
+    "Report all7 metrics, per-class metrics/CM, fit and internal and development separately, classCE and margin directions"
+  ],
+  "stop": "One50step run; no extension, search, new seed or automatic next method. Mean andmax both lose classification benefit -> preserve firsttwo modules and stop current incremental readout",
+  "Test": false,
+  "keep_server_on": true
+}

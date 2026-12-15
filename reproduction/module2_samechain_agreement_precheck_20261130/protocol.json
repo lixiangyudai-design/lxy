@@ -1,0 +1,9 @@
+{
+  "frozen_reference": "improved M1 plus unchanged M2 mean and centered median",
+  "use_labels": "diagnosis and scoring only",
+  "dataset": "Original MMC-AMD development79",
+  "test": false,
+  "single_rule": "When the frozen legacy head proposes a change, keep the original aggregation output if both OCT slices independently predict the aggregation class",
+  "fit": false,
+  "cache_sha256": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7"
+}

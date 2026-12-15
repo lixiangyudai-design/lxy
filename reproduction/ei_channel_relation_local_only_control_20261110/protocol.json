@@ -1,0 +1,60 @@
+{
+  "created": "2026-11-10T09:39:46.051403+08:00",
+  "authorization": "User next step after explicit proposal: new bounded local-only optimization test. Previous cancellation gate remainedfailed;notreinterpreted.",
+  "objective": "Test fixed local descriptors under isolated readout optimization;not changefeatures orrecoverprovenlostcorrection",
+  "arms": [
+    "CROSS",
+    "SHUFFLED_CROSS"
+  ],
+  "fixed_reference": "Previouslytrained GLOBAL50 head from source checkpoint, not CROSSglobalblock; same savedGLOBAL logits for botharms; no GLOBALparameter updates",
+  "original_reference": "Frozen EI+MSRA+secondrobustmodule scores also reported and protected",
+  "source_head_SHA256": "26f93472da4cdfa4b44c3b672605308f526adf137105549dfcab7f7b4b66b26d",
+  "source_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "local_model": "Linear28to4,116trainableparameters each,weight/bias zero;addedto same frozenGLOBAL logits",
+  "initial": "All610initial logits must exactly equal savedGLOBALscores;two initialheadstates equal",
+  "features": "Reuse locked7channelQR/14crosscovariance sketch and matchedindependentchannelshuffle;no new projection orfeatureextraction",
+  "standardization": "fit488mean/std;must exactly equal prior normalization auxiliaryslice",
+  "fit": 488,
+  "internal": 122,
+  "fit_class_counts": [
+    124,
+    15,
+    115,
+    234
+  ],
+  "optimization": {
+    "seed": 0,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "steps_each": 50,
+    "total_steps": 100,
+    "batch": 32,
+    "schedule": "same200x8recordbatchesmerged4to50x32",
+    "loss": "0.5*inversefitclasscountweightedCE",
+    "evaluation": [
+      0,
+      50
+    ],
+    "selection": "fixedendpoint50"
+  },
+  "acceptance": [
+    "CROSScorrect strictly above FIXED_GLOBALandSHUFFLED",
+    "CROSSMacroF1 strictly above FIXED_GLOBALandSHUFFLED",
+    "CROSSmAP,mS2,andallclassrecalls >=both originaltwo-moduleandfixedGLOBALreferences"
+  ],
+  "no79": "No79candidateevaluation inthisrun regardless outcome;stopforreview",
+  "stop": "Sourcealignmentfailure ortrainingfailure:preserveevidence,noretry. Endpointfailure:noextensionsornewheads",
+  "CPU_only": true,
+  "original_EI_loaded": false,
+  "GPU_task": false,
+  "Test": false,
+  "no_original_file_modification": true,
+  "limits": [
+    "122isreadout-onlyholdout;upstreamtrained610;notOOF",
+    "dry4internal;19uniqueoverall;patientmappingUNKNOWN",
+    "singlefixedprojection/linearhead/budget;negativecannotprovealllocalinformationuseless",
+    "79repeateddevelopmentnotusedhere",
+    "isolationvsjointchangesoptimizationandnumberoftrainableparameters;noclaimsinglecausalroot"
+  ]
+}

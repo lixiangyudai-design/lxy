@@ -1,0 +1,17 @@
+{
+  "purpose": "One fixed check on the 122 train-excluded records for the current original EI checkpoint.",
+  "candidate": "0.5 * softmax(original EI all-OCT mean logits) + 0.5 * softmax(first-stage OCT logits)",
+  "matched_control": "0.5 * softmax(original EI all-OCT mean logits) + 0.5 * softmax(second-stage mean OCT logits)",
+  "references": ["original EI all-OCT mean", "first-stage OCT", "second-stage mean OCT"],
+  "calibration_recipe_SHA256": "ffe8b7e9563d48a9933fad99ffa5c1b34ab5cfdb155131d92637d2f5218fcca6",
+  "checkpoint_SHA256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+  "split_SHA256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "holdout_annotation_SHA256": "35f0d1347ea480735432fc7e850ee3af5f7738960b8ff2bca4adfdd661e98be2",
+  "fit_records": 390,
+  "evaluation_records": 122,
+  "patient_independence": "unknown",
+  "interpretation": "Compare correct counts, paired changes, macro F1 and mAP, class recalls particularly PCV and wet. Report tradeoffs even if total accuracy rises.",
+  "no_refitting_or_weight_search": true,
+  "calibration97_new_forward": false,
+  "Test": false
+}

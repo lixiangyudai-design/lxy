@@ -1,0 +1,7 @@
+{
+  "candidate": "Post-hoc, case-dependent temperature based on Jensen-Shannon divergence between the frozen CFP branch distribution and the mean native OCT slice score distribution.",
+  "comparison": "Uncalibrated M1+M2, a constant-temperature baseline, and the two-parameter disagreement-based temperature applied to the same fused logits.",
+  "fitting": "All 97 archived 390-chain calibration records. Ordinary four-class negative log-likelihood. The inverse temperature is a convex combination of two positive scalar endpoints according to divergence over log(2), or one constant for the control. Endpoints are bounded to [0.05,10]. Initialization is 1, and L-BFGS-B uses the analytic gradient. Seal parameters before opening any evaluation-score keys.",
+  "evaluation": "Historical 122 records, then current 610-chain development79 with a frozen transfer. Both are previously used development data. No formal Test use. Report the standard seven metrics, class AP/AUC, NLL, ECE with 15 equal-width bins, and paired changes vs M1+M2. A positive temperature must preserve every original predicted label. No threshold or parameter search.",
+  "selection_scope": "An observed mAP or mAUC gain is a development result about probability rankings. NLL and ECE are supplementary calibration metrics. The calibration cohort is upstream-excluded on the historical 390 chain, and it belongs to the broader 610 training pool. Patient identity is unknown."
+}

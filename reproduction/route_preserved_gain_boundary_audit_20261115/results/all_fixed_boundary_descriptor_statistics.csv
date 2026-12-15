@@ -1,0 +1,7 @@
+subset,feature,n_helpful,n_harmful,unflipped_descriptive_AUC,helpful_min,helpful_median,helpful_max,harmful_min,harmful_median,harmful_max,range_overlap,not_predictor_validation
+fit488,remaining_k_to_predicted_class_exit_clipped_at1,18,16,0.40625,0.08143356486463071,0.38823516207069453,0.71302113794773,0.001614048532665252,0.3915015423747545,0.7203669294721675,True,True
+fit488,remaining_fraction_to_raw_endpoint,18,16,0.40625,0.09692058278276311,0.46206964201066525,0.8486233451918809,0.0019210079367841181,0.465957221821102,0.8573661577745385,True,True
+fit488,predicted_class_exit_within_raw_endpoint,18,16,0.5,1.0,1.0,1.0,1.0,1.0,1.0,True,True
+internal122,remaining_k_to_predicted_class_exit_clipped_at1,5,6,0.5,0.20383306591629455,0.2870225434388023,0.8291655715026971,0.10977963426796603,0.3733340480934012,0.5658884976633001,True,True
+internal122,remaining_fraction_to_raw_endpoint,5,6,0.5,0.2425979947193145,0.3416084292530107,0.9868561022354142,0.13065750159184203,0.44433463736985873,0.673509050902558,True,True
+internal122,predicted_class_exit_within_raw_endpoint,5,6,0.5,1.0,1.0,1.0,1.0,1.0,1.0,True,True

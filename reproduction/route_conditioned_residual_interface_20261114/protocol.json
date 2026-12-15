@@ -1,0 +1,21 @@
+{
+  "fixed_at": "2026-11-14T14:39:37.280802+08:00",
+  "scope": "Isolated routing-residual interface, synthetic and existing610TRAIN-cache initialization, fit488 zero-update autograd only",
+  "inputs": "Two centered branch4-score vectors, actual second-module-corrected OCT, original2route values;10 dimensions, all detached",
+  "network": "Linear10to8 + GELU + Linear8to1;97 parameters, seed0 hidden, final weight/bias zero; one fixed width, no search",
+  "output": "One route log-odds residual delta, difference-form exact-neutral modulation preserves original sum and nonnegative weights",
+  "gradient_policy": "Only new97 parameters; no gradient into score or route inputs",
+  "loss_scope": "Cached fusedCE only for diagnostic derivative connectivity; no training objective/protection loss approved",
+  "numeric": "FP32 new head; original score/route cacheFP32 from nativeBF16; synthetic routeFP32/BF16; initialization tolerance0; nonzero algebra comparison2e-7 absolute for weights",
+  "precheck_cases": "delta -2 and+2 for synthetic algebra only, not real-data candidates; invalid nonfinite and zero route rejected",
+  "limits": [
+    "Final zero initialization implies hidden layer gradients0, expected",
+    "No parameter update to unlock hidden gradients; post-update hidden gradient NOT_RUN",
+    "Full CUDA model and79 are NOT_RUN",
+    "Finite learned residual cannot be assumed safe; no protection guarantee from zero initialization"
+  ],
+  "training": false,
+  "optimizer_instances": 0,
+  "Test": false,
+  "stop": "Save interface checks then stop before selecting losses or training"
+}

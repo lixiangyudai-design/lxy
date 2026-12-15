@@ -1,0 +1,11 @@
+{
+  "task": "Existing max full readout versus frozen baseline ranking loss localization",
+  "inputs": "BASE.npz and MAX_FULL.npz from ei_patch_full_stream_objective_audit_20261109, same122 IDs and labels",
+  "evaluation": "Pinned single_label_metrics.py; float64 Softmax scores only; all four classes AP/AUC and class confusion",
+  "scope": "Offline arithmetic only; no weights, temperature, thresholds, model forward, gradient, training,79 orTest",
+  "decomposition": ["Perclass AP and AUC deltas", "Every positive-negative pair order/ties before and after", "Every positive AP precision-at-score contribution before and after", "Every negative score/rank and overtaken positive counts", "Pair transitions involving six fixed classification corrections versus all others", "Remaining classification errors and all new errors"],
+  "ties": "AUC ties half credit; AP thresholds include complete score tie groups; rank bounds reported",
+  "limits": "AP contribution decomposition is arithmetic not causal influence. Improved AUC can coexist with lower AP because AP weights locations differently. No inference of patch pathology, statistical significance or independent generalization",
+  "decision": "Determine broad wrong-class score lifting versus localized boundary/order changes; do not infer an appropriate ranking loss or new module from aggregate mAP alone",
+  "stop": "Report and pause; no automatic training or rule fitting"
+}

@@ -1,0 +1,10 @@
+{
+  "question": "With an equal fit size and class mix, does refitting old M3 on upstream-unseen cached features improve its 122-record results?",
+  "upstream": "One archived frozen 390-record EI+MSRA chain for both arms. The evaluation chain is the matching historical revised M2 and old M3 writeback, not the current 610-record configuration.",
+  "fit_inclusion": "True PCV or wet AMD and both classes strictly exceed the other two in the original pre-revision baseline, matching the old M3 fit criterion.",
+  "fit_from_seen": "Draw 22 PCV and 39 wet AMD from eligible records of upstream390 using a single NumPy PCG64 seed 0, sampling PCV first and without replacement. Sort roster indices for fitting.",
+  "fit_from_unseen": "Use all eligible records from calibration97, exactly 22 PCV and 39 wet AMD.",
+  "common_fit": "Eight old fixed permuted-layout Patch statistics, per-arm fitted StandardScaler, class-balanced L2 logistic regression C=1, lbfgs, random_state=0, max_iter=1000. Two fits only. Freeze both before reading development122.",
+  "evaluation": "Both arms use the same cached development122, historical revised M2, original magnitude-1 M3 two-class adjustment, unchanged OCT confirmation and M2 writeback protection. Reproduce the archived baseline and large-fit head as references. Report standalone binary fit and evaluation scores, seven final metrics, two directional proposal and writeback counts, paired harms and repairs. No formal Test, new image forward, thresholds, hyperparameter search or upstream training.",
+  "interpretation": "A single paired fit from different rosters with the same class mix and size tests this intervention on the historical chain. Patient independence and matching of remaining cohort factors are unknown. The 122 records have been used in prior development."
+}

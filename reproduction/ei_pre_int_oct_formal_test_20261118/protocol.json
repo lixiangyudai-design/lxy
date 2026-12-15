@@ -1,0 +1,23 @@
+{
+  "status": "FIXED_BEFORE_MODEL_OUTPUTS",
+  "evaluation": "Original official mmc-amd_test, once, frozen inference",
+  "evaluation_records": 79,
+  "class_order": ["no_amd", "dry_amd", "pcv", "wet_amd"],
+  "expected_class_counts": [20, 19, 20, 20],
+  "conditions": [
+    "original EI single OCT",
+    "original EI all-OCT mean",
+    "0.5 * softmax(EI all-OCT mean) + 0.5 * softmax(existing first-stage OCT logits)"
+  ],
+  "primary": ["Macro-F1", "mAP"],
+  "secondary": ["correct count", "mAUC", "macro precision and recall", "mS2", "PCV/wet pair AUC", "class recall", "paired corrections and new errors"],
+  "checkpoint_SHA256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+  "split_SHA256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "test_annotation_SHA256": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+  "holdout122_protocol_SHA256": "e70570df0926227e6c3fa792bffaad2500665d7b32c8d27cad81c9de5c577f73",
+  "patient_independence": "unknown",
+  "historical_Test_use": "Older EI and unrelated module variants had been evaluated on this same official split.",
+  "training": false,
+  "refit_or_weight_search": false,
+  "reread_development122_or_calibration97_images": false
+}

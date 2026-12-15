@@ -1,0 +1,12 @@
+{
+  "cohort": "Original MMC-AMD development79 only, previously used for module development",
+  "baseline": "Current 610-chain M1 and M2 reproduced from the sealed development cache with mean-only bypass for K=3",
+  "compared": ["current M1+M2", "same baseline plus old M3", "same baseline plus fixed PED-box proposals with original confirmation and protection"],
+  "candidate": "Reuse the fixed 390-fit MIRAGE PED-box head and its existing full-scan tokens, largest connected PED box, patch-overlap pooling, whole-grid fallback and slice averaging. One unique four-class winner, opposite PCV/wet class, defines a proposal. No class-label input at proposal or writeback.",
+  "writeback": "For the PED diagnostic only, swap the two original baseline logits to enact its proposed class, then apply unchanged old OCT confirmation and M2 protection. This parameter-free swap preserves other logits and pair mass. The old M3 keeps its own original score writeback. Do not interpret ranking metrics as controlled for the score-magnitude mapping.",
+  "outputs": "Per-record old/new proposals and outcomes before and after confirmation and protection. Count new repairs originally missed and all harms in each direction. Compare seven EI metrics and classwise metrics.",
+  "decision": "Retain for further review only if a previously unproposed true repair survives writeback, net repairs are positive versus M1+M2, and Macro-F1 and mAP are not below M1+M2. Outcome is exploratory.",
+  "formal_test": false,
+  "patient_independence": "UNKNOWN",
+  "training_or_parameter_updates": 0
+}

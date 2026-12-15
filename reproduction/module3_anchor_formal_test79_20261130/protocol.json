@@ -1,0 +1,12 @@
+{
+  "checkpoint_SHA256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "module1_protocol_SHA256": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96",
+  "formal_reference_SHA256": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+  "archived_frozen_scores_SHA256": "2247ea6ac7dfc4f84eaf84e9076c220dbe7c302d7a9e27ab383c5b218b036047",
+  "inherited_rule_SHA256": "1f152ff5c6bbcdb4d6d999b614116d0dbf9acbe41f1e1a4959312ebe06d484ab",
+  "evaluation_role": "One fixed evaluation on the original formal Test roster of 79 records. Same current weights and frozen Modules 1 and 2. Historical reuse of formal Test remains a limitation.",
+  "candidate": "Identical to the preceding development check: multi-OCT, M2 predicts PCV or wet AMD, some OCT selects the other class, no Module 2 bypass commit, old M3 did not propose the change, old protected M3 retains M2 decision.",
+  "writeback": "Require the same frozen first-stage classifier to rank the proposed class first on the sorted first OCT. Swap only the two pair logits. If no candidates, the direct identity outcome requires no forward. Preserve all other old M3 outputs. Ground truth never selects candidates or writeback decisions.",
+  "comparators": ["modules1_2", "old_module3", "anchor_confirmation"],
+  "tuning": "No rules, parameters, or thresholds chosen on formal Test. One fixed evaluation only. No conclusion that the reuse constitutes an independent new validation."
+}

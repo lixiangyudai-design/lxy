@@ -1,0 +1,9 @@
+{
+  "change": "Keep the previous Patch scorer, slice confirmation and Module 2 commit protection. Add only a minimum post-correction lead over the original class to the writeback mask.",
+  "calibration": "Use the historical same-upstream 97-record calibration cache only. Set the diagnostic threshold to the smallest post-correction margin among correctly repaired cases already accepted by the previous writeback. This is the most restrictive threshold that keeps all these calibration repairs, with an inclusive comparison. Report whether there are any accepted harms to calibrate against.",
+  "verification": "Replay the single locked threshold on historical 122-record holdout and current 79-record development cache. Reproduce archived baselines and old protected outputs. The 97/122 caches use the older upstream and older M2. The 79 development cache uses current M1 and M2 and was previously examined.",
+  "practical_success": "Report corrections kept, introduced errors blocked and correct cases lost versus old M3. The full version must improve correct count, and preserve Macro-F1 and mAP versus modules 1+2. A stricter gate must also prevent at least one negative flip without losing a previous correction on a check cohort to provide evidence that it solves the false-flip problem.",
+  "formal_test": "Only summarize proposal coverage from the archived prior integration CSV. Do not evaluate the new gate on formal Test or use it to choose the threshold. Confirm whether the existing fixed proposals include any true correction even before protection and confirmation.",
+  "weight_updates": 0,
+  "new_model_forwards": 0
+}

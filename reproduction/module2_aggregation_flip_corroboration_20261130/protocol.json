@@ -1,0 +1,9 @@
+{
+  "candidate": "Keep the current Module 2 aggregation and require a strict majority of OCT top-1 predictions before it can change the Module 1 class.",
+  "implementation": "All four classes use the same rule at every OCT count. For K=1 return Module 1 exactly. For K>=2 preserve the aggregate when its top-1 agrees with Module 1, or when 2*votes_for_aggregate_top1>K. Otherwise return the four Module 1 logits. No modification to routing, classification heads, weights or data splits.",
+  "development_screen": "Must improve correct count and Macro-F1 versus Module 1, preserve all four recalls versus Module 1, and preserve mAP versus the old aggregation. Only this one version is evaluated. Use the historical fixed-fallback/Diff-01 result as an additional comparison.",
+  "training_role": "Diagnostic for the subset with traceable selected-route outputs. For any non-dual record for which the Module 1 selector might use the rank route, exclude it if its rank output is absent. No fit.",
+  "test_evaluation": "One read of the historical formal79 output cache after successful development screening and locking the source code. Compare against Module 1 and original aggregation. Report each metric and both types of class changes. A net classification benefit requires more correct cases and Macro-F1 at least equal to Module 1. Separately report whether the aggregate mAP gain and all four recalls are preserved.",
+  "prior_test_use": true,
+  "known_development_behavior_used_for_design": true
+}

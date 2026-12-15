@@ -1,0 +1,11 @@
+{
+  "design": "One frozen cached replay on the original development79 and formal_test79. Report original EI, EI plus current M1, EI plus current M1/M2, and EI plus current M1/M2 and previous M3.",
+  "module1": "Exact selected MSRA route archived in the 610-record same-chain factorial export.",
+  "module2": "Existing OCT CLS-mean and centered median, with the latter removed only where K=3. No Diff-01, scoring head, or dual reweighting.",
+  "module3": "Exact frozen Patch head, flip-only proposal, OCT confirmation function and protected writeback from the previous same-chain factorial run.",
+  "commit_flag_interface": "Flag exactly those records where current M2's K=3 bypass actually changes the class relative to M2's default mean-plus-median output. This preserves the earlier meaning of an explicitly committed correction in M2. Ordinary aggregation without a bypass-induced class change does not set the flag.",
+  "validation": "Check both 79-row rosters and sealed caches. Match the prior M1/M2-only seven metrics. Also reproduce the prior full pipeline's four logits and writeback flags exactly on both cohorts before applying the same M3 to current M2.",
+  "training_updates": 0,
+  "new_model_forward_calls": 0,
+  "test_history": "Previously evaluated. Current M2 was chosen after a diagnostic comparison on these Test outputs. This is a same-cohort frozen comparison."
+}

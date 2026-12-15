@@ -1,0 +1,27 @@
+{
+  "fixed_at": "2026-11-14T14:14:35.366053+08:00",
+  "scope": "Existing trained reliability outputs only, no model or optimizer execution",
+  "conditions": [
+    "PRIOR_ONLY",
+    "CFP_ONLY_ANCHORED",
+    "OCT_ONLY_ANCHORED",
+    "BOTH_ANCHORED"
+  ],
+  "definition": "Use existing anchored q for indicated branches and prior pmax for others. Modulation factors=q/pmax; preserve original route row sum via existing difference formula. No thresholds, lambda tuning or new fit.",
+  "evaluation": "Both prior fit488 and repeated internal_development122, no79/Test",
+  "comparisons": [
+    "Two-branch reliability Brier and AUROC",
+    "Exactly-one-correct branch selection gains/losses",
+    "Original route actual multiclass fusion from saved scores, corrected OCT retained",
+    "Per-case component cancellation and two-component Shapley arithmetic"
+  ],
+  "metric": "Copied audited single_label_metrics.evaluate softmax convention, macroPRF",
+  "baseline_gate": "Rebuilt original score fusion must be bitwise identical to saved baseline",
+  "not_selection": "No condition chosen for deployment by internal122 results; diagnostic ablation only, not independent method validation",
+  "original_metric_source_SHA256": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+  "training": false,
+  "new_model_forward": false,
+  "new_autograd": false,
+  "Test": false,
+  "stop": "Save full diagnostics and stop; no automatic single-branch fit or79 evaluation"
+}

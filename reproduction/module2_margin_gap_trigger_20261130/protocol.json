@@ -1,0 +1,23 @@
+{
+  "scope": "Offline train610 and original development79. Same improved module 1 and original module 2 aggregate and whole-logit fallback.",
+  "class_order": ["no_amd", "dry_amd", "pcv", "wet_amd"],
+  "candidate": {
+    "unchanged_guard": "Exactly two OCTs. Case-level aggregate and fallback top-1 disagree between PCV and wet AMD.",
+    "old_slice_guard": "One slice top-1 is PCV and the other is wet AMD.",
+    "new_slice_guard": "gap >= threshold. Each slice margin is its PCV logit minus its wet AMD logit. Gap is the absolute difference of the two margins. Use float64 arithmetic on the stored logits.",
+    "threshold_selection": "Use the distinct gaps of training records meeting the unchanged guard, plus a never-revert control. First require positive training net corrections and Macro-F1 and mAP at least as high as the unmodified aggregate. Rank by largest net corrections, then fewest new errors, then largest threshold. If none qualify, choose never-revert.",
+    "development_screen": "Compare the single locked candidate with the original aggregate and the existing fixed fallback. Require positive net gain versus aggregate, at least its original fixed fallback correct count, Macro-F1 and mAP, and no increase in new errors or reduction in any class recall versus the existing fixed fallback."
+  },
+  "diagnostics": ["Unconditional fallback opportunity counts within successively broader observed cohorts", "Training-only leave-one-disagreement-out threshold stability"],
+  "training_predictions": "In-sample upstream predictions. Head-only holdout analysis still inherits upstream training exposure.",
+  "development_predictions": "Previously used development cohort. Exploratory screen only.",
+  "test_access": false,
+  "model_forward_calls": 0,
+  "parameter_updates": 0,
+  "source_pins": {
+    "module2_diff01_pilot_20261130/protocol.json": "fcffcb2d6b6044150cb5402957cd160b03dcf7e4b99e6f444b3303638d03a722",
+    "module2_diff01_pilot_20261130/fit_and_score.py": "82f5be4727e08e70ac2d44baedd06cd28c642e3b8e24aa1a94265c84d05ecb7f",
+    "module2_diff01_pilot_20261130/verified_remote/SHA256.json": "a7fdf5ead9097a7372fb77add00c2ddba93f5b6d5d68a912a6db47bafb474a83",
+    "msra_extra_oct_selector_formal_20261128/test_protocol.json": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96"
+  }
+}

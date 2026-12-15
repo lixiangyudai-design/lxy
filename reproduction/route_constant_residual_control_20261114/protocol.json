@@ -1,0 +1,59 @@
+{
+  "fixed_at": "2026-11-14T20:34:39.087334+08:00",
+  "scope": "One global constant route-logodds residual and same fit decision preservation; no network training",
+  "sources": {
+    "cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz",
+    "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json",
+    "action_labels": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_conditioned_correction_feasibility_20261114\\verified_outputs\\fit488_action_and_sensitivity.csv",
+    "fit_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\fit488_fixed_calibration_NOT_WEIGHTS.npz",
+    "internal_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\internal122_fixed_calibration_NOT_WEIGHTS.npz",
+    "previous_calibration": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\train_only_scale_receipt.json"
+  },
+  "control": "delta_i=b for every record; preserve original sample-dependent route g_i and all branch scores. It is not one common finalCFP weight or a replacement of original routing.",
+  "direction": "Sign of negative mean-CE derivative wrt global delta at zero, using SAME28 fixed reachable fit errors; no requirement to satisfy conflicting group means. If absolute derivative<=1e-12 choose0.",
+  "safe_interval": "Exact rational score inequalities and log-ratio mapping for all449 initially correct fit records; intersect all intervals in b, including negative and positive directions.",
+  "single_value": "Choose0.99 times the finite safe boundary in the fit-loss descent direction. If boundary unbounded, stop instead of inventing a magnitude. No other constant evaluated or internally selected.",
+  "whole_family": "After single constant fixed: report class-correct intervals and overlap with full fit-safe constant family for ALL610 records as retrospective evidence only; do not choose another constant using122 labels.",
+  "comparison": [
+    "BASELINE",
+    "CASE_B_TRAIN_CALIBRATED",
+    "CASE_C_PROTECTED",
+    "GLOBAL_CONSTANT_SAFE"
+  ],
+  "primary_question": "Is case-dependent residual information needed beyond one global residual on top of the existing case-dependent original router?",
+  "predefined_interpretation": {
+    "if_reproduces": "No incremental evidence for the case-dependent head on these outputs",
+    "if_fails_only_single_value": "This chosen calibration is weaker, but do not conclude all constants fail",
+    "if_case_corrections_outside_safe_family": "Evidence that no global constant can reproduce those corrections while protecting449 fit decisions in the continuous score model; limited to these frozen scores and split",
+    "novelty": "Not established by one control or one internal case"
+  },
+  "tolerances": {
+    "continuous_vs_FP32_logits": 1e-05,
+    "zero_gradient": 1e-12
+  },
+  "limitations": "Different parameter counts and training procedures. Whole-family check addresses representability, not optimization fairness or independent generalization.122 repeatedly developed; upstream saw all610; patientIDsUNKNOWN.",
+  "no": [
+    "training",
+    "backward",
+    "optimizer",
+    "constant grid",
+    "internal scale tuning",
+    "DEV79",
+    "Test",
+    "automatic next experiment"
+  ],
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\protocol.json": "12329514367a1335d228ec7e2fb2f5873e0c025f0dce4672953a823a6bec255e",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\execution_receipt.json": "cf7f52617dac44011a6dd5fc83d8f87bf5e1c0ae1e907fd81cb2963c9b6e0b3d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\independent_review_receipt.json": "4a33f3b386090f6e61f416a639d5d314bbaa16c13821cdcbc85a40915dcb7a30",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\train_only_scale_receipt.json": "8641f0eb1e7640fbac7e6c0ab87a9b4fb5ca6171a6a09591669d173e36dfeb09",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\fit488_fixed_calibration_NOT_WEIGHTS.npz": "683de31c52906715c0681f9308031d4c05c12ba0d163299d019aa945cec21b4c",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\internal122_fixed_calibration_NOT_WEIGHTS.npz": "a982b441c3c9c598bc5ece0eaea07dbba2022c9bcfefa55aa5340aaaa17446f9",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\audit_guard_evidence.py": "1d7c9a35242044a13b3cce787c44a0ac37c785c98cc7602c65409ed13d5ccd5c",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\route_residual.py": "4ad143177465d501ba9b53121a59e0547ba5309f56e8915ba8df80f26cdfe5b2",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz": "2b17276fd0a4caea938f33a21fe200556d45b57e42cc7207a0d4152215767c90",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_conditioned_correction_feasibility_20261114\\verified_outputs\\fit488_action_and_sensitivity.csv": "c1b9fa336d9be6d6bc53a2fdbb2108846a8f3d12c7d54a02166bfabd7df9cfff"
+  }
+}

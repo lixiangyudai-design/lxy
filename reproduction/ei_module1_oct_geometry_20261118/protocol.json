@@ -1,0 +1,15 @@
+{
+  "question": "Does aspect-preserving OCT resize change error or ranking behavior of the frozen first module?",
+  "arms": ["native 448x448 direct resize", "aspect-preserving OCT resize to fit 448x448 with centered fixed fill"],
+  "fixed_fill_raw_RGB": [122.7709383, 116.7460125, 104.09373615],
+  "fixed_fill_rule": "native normalization channel means times 255, so padding is near zero after normalization",
+  "letterbox": "isotropic resize with original EI resize function, round dimensions to nearest integer with ties up, center with extra pixel at right or bottom",
+  "scope": "change OCT preprocessing in stage 1 and each stage 2 OCT view; CFP preprocessing and input pixels unchanged",
+  "weights": "original frozen EI checkpoint, all-OCT mean and exactly 50/50 first-stage OCT supplementation",
+  "eval": "existing developer calibration97 only. Verify native arms against archived outputs before proceeding, then read all records exactly once in intervention.",
+  "interpretation": "Padding alters spatial context and occupied content area as well as anisotropic scaling. A result shows the behavior of this fixed intervention.",
+  "training": false,
+  "new_module": false,
+  "development122": false,
+  "Test": false
+}

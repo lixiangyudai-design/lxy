@@ -1,0 +1,49 @@
+{
+  "fixed_at": "2026-11-14T13:55:53.647002+08:00",
+  "arms": [
+    "BilinearReferral12292",
+    "ConcatMLP12404"
+  ],
+  "baseline": "Maximum frozen branch Softmax probability; same current FP32 probability input and binary target",
+  "data": "Pinned existing610 TRAIN records, frozen original baseline step0 branches;488fit and122 repeatedly used internal development, not OOF",
+  "split": "Byte-identical previous split_locked.json; verifyIDs",
+  "features": "CFP and saved OCT mean CLS + actual corrected4class branch probabilities; same inputs for both new heads",
+  "trainable": "Only new reliability head per arm; no original network instantiated",
+  "objective": "mean squared error between predicted branch reliability and0/1 branch argmax correctness over488x2 entries",
+  "optimizer": {
+    "type": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08
+  },
+  "updates_per_arm": 200,
+  "batch": "Full488 fit records, no sampling or augmentation",
+  "seed": 0,
+  "initial_output": "Trust0.5 both arms; Bilinear all zero; MLP hidden initialized seed0, output zero. Internal parameter initialization differs by design.",
+  "MLP": "concat768CLS+4probabilities -> Linear772to8 -> GELU exact -> Linear8to2 -> sameSoftplus+1 binary ratio;12404 params,112 more than bilinear",
+  "selection_tie": "Choose OCT for exact ties, same for all methods",
+  "evaluation": "Fit and internal-development summaries only at fixed endpoint200; no intermediate holdout selection",
+  "precommitted_decisions": {
+    "usefulness": "Both branch Brier strictly below pmax AND exclusive-correct selection count strictly greater than pmax",
+    "bilinear_specific_evidence": "Usefulness plus both Brier <= MLP with at least one strict, AND exclusive-correct selection count strictly greater than MLP",
+    "other": "Mixed or equal results cannot establish bilinear benefit. Failure stops, no additional fits/configs."
+  },
+  "limits": [
+    "Dry errors may have zero supervision support; disclose coverage",
+    "Upstream fitted all610;122 is not end-to-end OOF and repeatedly used",
+    "Classification correction and negative flips of fused model NOT evaluated here"
+  ],
+  "no_dev79": true,
+  "no_Test": true,
+  "no_server": true,
+  "no_original_model_forward": true,
+  "source_copies_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_ei_train_cache_identity_20261114\\ei_bilinear_referral.py": "4342624c22deaa43c795c20baa290eae63f0ab2812630b77591ab716a26e0087",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a"
+  },
+  "stop": "Complete two fixed fits, save outputs, stop. No formal fusion training or extra budget."
+}

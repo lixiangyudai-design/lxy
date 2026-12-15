@@ -1,0 +1,43 @@
+{
+  "state": "FIXED_SAVED_WEIGHT_DECOMPOSITION_NO_TRAINING",
+  "fixed_at": "2026-11-15T13:24:54.242446+08:00",
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\protocol.json": "cfecbe0975fb0bf2d5613bf86948f08a0785a4095ef8faafe86391d068b5edc5",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\run\\completed.json": "cc9f3586b31f44989395ffe8205eb1942854d4137b2786a0795abcf7a2e4cbaf",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\review\\independent_review_receipt.json": "f904f532bdcb3aa2f084064545164269e45c632f61dee8d2e487f4c4720ac56d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\run\\SCORES_PLUS_CLS\\terminal_raw.pt": "1b4330489a6e58da0407699cf510b474e3203d2eb4c770e98108ae7dcc7a0ad5",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_preparation_20261115\\protocol.json": "62a217be80146b26d56307da1ff555f16b62bf8be596a2797874e119e47d2560",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_preparation_20261115\\prepared\\fixed_input_views_TRAIN_SOURCE_ONLY.npz": "14b5216e198c968481e26546187b9838709c52654c9dd8e456966a763221ffef",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_preparation_20261115\\prepared\\fixed_preprocessing_NOT_TRAINED_WEIGHTS.npz": "cbeca0ba6db83e63366c2e854784a8f63b1021732bddb68d193c70d9b7f93da5",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_train_CLS.npz": "9690ce8455fc287bc7757ad3e5950446294e9e68304145c2ac3fde1666dcc954",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\run\\fit488_predictions.npz": "d4e11e539def93b564bb8702d8bfa103beefe3498d89c26dc86af2f5c0346b79",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\run\\internal122_predictions.npz": "3c5f45c610e397d20986fb1b920aa2534c53d7a1195e65734e0ea6160502bd0a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37"
+  },
+  "script_SHA256": "c67f36fef5fc66372c2eb99d82d22aee5f0da0ee174406c8a01d67c15ba59df6",
+  "metric_SHA256": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+  "prepared_input": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_preparation_20261115\\prepared\\fixed_input_views_TRAIN_SOURCE_ONLY.npz",
+  "preprocessing": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_preparation_20261115\\prepared\\fixed_preprocessing_NOT_TRAINED_WEIGHTS.npz",
+  "paired_CLS": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_train_CLS.npz",
+  "checkpoint": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_score_cls_matched_screen_20261115\\run\\SCORES_PLUS_CLS\\terminal_raw.pt",
+  "decomposition": "delta=bias_eff + (w/aug_scale)*z_score + (w/aug_scale)*z_CLS + native_FP32_roundoff",
+  "interventions": [
+    "FULL_SAVED",
+    "REMOVE_CLS_TERM",
+    "REMOVE_SCORE_TERM"
+  ],
+  "scale": "Use only existing raw1 and saved safe k; do not refit/select k for components",
+  "source_checks": {
+    "delta_reconstruction_max_error": 1e-05,
+    "full_route_logit_reconstruction_max_error": 1e-06,
+    "full_prediction_classes_exact": true
+  },
+  "local_diagnostic": "True-class versus anchor strongest wrong competitor margin at anchor, derivative with respect to route-logit residual times each component; retrospective first-order only",
+  "no_candidate_promotion": true,
+  "no_updates": true,
+  "no_original_or_head_forward": true,
+  "no_threshold_search": true,
+  "no_DEV79": true,
+  "no_Test": true,
+  "no_auto_followup": true
+}

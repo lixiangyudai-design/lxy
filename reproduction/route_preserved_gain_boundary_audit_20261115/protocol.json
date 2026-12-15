@@ -1,0 +1,50 @@
+{
+  "fixed_at": "2026-11-15T12:54:20.402289+08:00",
+  "scope": "Protect historical observed gains and audit label-free decision-boundary risk",
+  "cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz",
+  "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json",
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\protocol.json": "d26e4485606d94dc4737a9b15e0024a07d2ab6bfee3708f2545c45edbfc63505",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\metrics_full.json": "c61621e87dca4a4eed8d0be776f06fa1e88f91ad8a519d5d14e22cd18b8a3c86",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\final_review\\independent_review_receipt.json": "926465ccfa2a9bd7558138ef5b8732495288e8edd1367bbeaf87a4e63fd73266",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_global_scale_bottleneck_audit_20261115\\review\\independent_review_receipt.json": "4d981e5f28f786d388cd2439af6cce5045531d46f8756caad3cbfc5fb47955b8",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_global_scale_bottleneck_audit_20261115\\results\\per_record_k_intervals.csv": "dd2d310ed9da19945d9359f4e08d3d07de9d3c4b5908203ecbee38a453aa5ab7",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz": "2b17276fd0a4caea938f33a21fe200556d45b57e42cc7207a0d4152215767c90",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\AFFINE_CONTROL_SEED0\\fit_only_calibration.json": "31dbe2cbe5e267348bd3b220c44fd8d6875da87c50187966100fc61a58499914",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\fit488_predictions.npz": "03aa72c5be8010346e4aea79b65609cf162649552b11b2691e478cc0f9bcb535",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\fit488_terminal_predictions.npz": "5268127fb7b7f492930c60b004227d81b86459c50d6fa1dec467bafb8e621429",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\internal122_predictions.npz": "f520c34bb3d933c5cf5de6186003108beb5268f8088230aa5e32cfb65cbe4c4a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\internal122_terminal_predictions.npz": "5d9e964839c94e061ca3d0e6bba84d8c966d3190e6c7bb000b1b3a575cad635d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5"
+  },
+  "script_SHA256": "65c009159e068886eb62e1ad0f63e7f062cddcbe7a28822fad90668a8ef83f46",
+  "helper_SHA256": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5",
+  "protected_references": [
+    "BASELINE",
+    "MLP_SEED0_REFERENCE",
+    "AFFINE_CONTROL_SEED0"
+  ],
+  "preservation": "Freeze actual files and correct record identities, not merely a total count. No future candidate replaces protected references until fixed review.",
+  "future_candidate_acceptance": [
+    "All overall7 metrics >= maximum of protected references per subset",
+    "Every classRecall >= protected reference envelope",
+    "No formerly correct protected record becomes wrong",
+    "Internal correct_count>=112 for net classification improvement; otherwise label sorting-only, not classification improvement",
+    "Internal labels only for terminal acceptance, never fitting or selecting thresholds",
+    "Old nonlinear stability failure remains failed; best observed reference is not reclassified as proven"
+  ],
+  "boundary_features": [
+    "remaining_k_to_predicted_class_exit_clipped_at1",
+    "remaining_fraction_to_raw_endpoint",
+    "predicted_class_exit_within_raw_endpoint"
+  ],
+  "precommitted_analysis": "All3 descriptors, no fitted classifier or threshold, fixed fit488/main and internal122 descriptive check; preserve-current-class interval computed without true labels then hash-sealed before outcome analysis",
+  "no_model_forward": true,
+  "no_training": true,
+  "no_parameter_search": true,
+  "no_NEW_k_metrics": true,
+  "no_Test": true,
+  "no_DEV79": true,
+  "no_auto_followup": true
+}

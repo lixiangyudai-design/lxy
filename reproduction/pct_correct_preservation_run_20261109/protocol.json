@@ -1,0 +1,81 @@
+{
+  "created": "2026-11-09T20:10:24.577441+08:00",
+  "task": "One fixed correct-only PCT preservation run on existing max head",
+  "model": "ExactlyMaxReadout6152 parameters, new zero initialization, no continuation from CE checkpoint",
+  "teacher": "Frozen firsttwo modules z0; fit488 correctness only",
+  "training": {
+    "seed": 0,
+    "updates": 50,
+    "batch_size": 32,
+    "presentations": 1600,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "CE": "0.5 inverse-fit-class-count weighted CE",
+    "lambda_protect": 0.1,
+    "temperature": 1,
+    "alpha": 0,
+    "beta": 1,
+    "KL": "KL(teacher||student)*T^2 weighted by old-correct fit mask, mean over fullB",
+    "schedule": "Existing200x8 merged consecutively to50x32; same order and records",
+    "evaluation_steps": [
+      0,
+      50
+    ],
+    "selection": "Fixed50 endpoint, no intermediate validation selection"
+  },
+  "coefficient_basis": {
+    "source": "Prior real cached first fit batch CE-trained state, not validation",
+    "raw_PCT_to_CE_gradient_ratio": 2.698224340399999,
+    "chosen_weighted_ratio_at_probe": 0.2698224340399999,
+    "choice": "T1 matches audited implementation,lambda0.1 is fixed low-strength engineering trial; not optimized or guaranteed throughout trajectory"
+  },
+  "sources": {
+    "fit": 488,
+    "internal": 122,
+    "development": 79,
+    "training_labels": "Only fit488 used for CE and old-correct mask",
+    "protected_fit": 449,
+    "unprotected_fit": 39,
+    "independence": "122 upstream-seen and79 repeatedly developed; neither an independent final evaluation"
+  },
+  "protection_check": {
+    "correct_at_least": 70,
+    "mS2_at_least": 0.9205514135982777,
+    "Macro_F1_at_least": 0.8849306853157944,
+    "recall_at_least": [
+      1.0,
+      0.8,
+      0.9,
+      0.8421052631578947
+    ]
+  },
+  "candidate_check": {
+    "correct_at_least": 71,
+    "mAP_at_least": 0.9523340858046754,
+    "Macro_F1_at_least": 0.8849306853157944,
+    "mS2_at_least": 0.9205514135982777,
+    "recall_at_least": [
+      1.0,
+      0.8,
+      0.9,
+      0.8421052631578947
+    ],
+    "interpretation": "Development screening only; protection without new net correction is not module improvement"
+  },
+  "references": [
+    "BASE_TWO_MODULES M110",
+    "CE_ONLY_MAX M111 same6152x50 protocol",
+    "IndependentMEAN context only"
+  ],
+  "gates": [
+    "Existing CE max all689 outputs exact",
+    "Zero new head all689 baseline outputs exact",
+    "Teacher fit labels IDs route source exact; non-fit registry rejected",
+    "Only6152 params in optimizer; teacher/caches fixed",
+    "All old inputs SHA unchanged before/after"
+  ],
+  "stop": "One group, no extension, scans, new seeds, other losses, MPT, gates or next experiment; report all harm and ranking changes",
+  "Test": false,
+  "server_keep_on": true
+}

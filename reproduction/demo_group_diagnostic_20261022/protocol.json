@@ -1,0 +1,62 @@
+{
+  "state": "fixed_before_diagnostic_outputs",
+  "date": "2026-10-22",
+  "executor": "main agent serial; no subagents",
+  "source_directory": "reproduction/demo_paired_screen_20261022",
+  "checkpoint_iteration": 441,
+  "head_tensor_sha256": "5762629ea241248d6d1a05450be95ec7bf4e4643a89cb409519729ef1d02a7c0",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "source_SHA256": {
+    "reproduction/demo_bimodal_interface_20261021/bimodal_demo.py": "5e8df3be2b9aa05151f6052d680ff8f5b09e6d7632166b7b669e80a0b5a8c71c",
+    "reproduction/demo_bimodal_interface_20261021/ei_feature_tap.py": "bfab52522b8972b853f779e66a1e5e762325786f5bbc7305c22e9a4108581a6a",
+    "reproduction/demo_metric_audit_20261022/single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "datasplit/mapping_mmc-amd.json": "9fc45c30c3879610bb15652db5436d2e4f9d62eb6393e766e71994c627649f19",
+    "reproduction/demo_paired_screen_20261022/run/demo/best_head.pt": "fba0351d5bde4084e15090ba0804192afbf936c773f521d7ba53d036c58bed8b",
+    "reproduction/demo_paired_screen_20261022/run/demo/validation_step0441.npz": "4851794c507c176ac85d7df187401b19e8f6f7530e1930109a4e8e3a00b41eca",
+    "reproduction/demo_paired_screen_20261022/prepare/baseline_validation.npz": "c98ac8dbda42d80551dfb0446c2c4f25726a578629f25c8004be18ac35b1fc15",
+    "reproduction/demo_paired_screen_20261022/cache/metadata.pt": "8863ab0eeb0c670f6f91606e9cf91c1aba79214243a7e2ab0b1094605d17d6a7",
+    "reproduction/demo_paired_screen_20261022/cache/val_tokens.npy": "a0d059e36ad8704435884dc25007b6a934b8c995ba8bb394f6af25bc2ce0b370",
+    "reproduction/demo_group_diagnostic_20261022/interventions.py": "7baa5f365b680ad6c1f83c473e71480f8a70fba4d33085363e42efaf97236ee1",
+    "reproduction/demo_group_diagnostic_20261022/run_diagnostic.py": "d6fe7bc2ae64cc4b4eab9fd8aeece43d4488ca4baddf44085166e981c74f7d3d",
+    "reproduction/demo_group_diagnostic_20261022/launch.py": "db556235f6388faa948302c716d098dc94af19df40ce04c01b9f1cb87a866395"
+  },
+  "conditions": [
+    "original",
+    "drop_cfp",
+    "drop_oct",
+    "drop_joint",
+    "only_cfp",
+    "only_oct",
+    "only_joint",
+    "zero_all",
+    "gate_uniform",
+    "gate_global_mean",
+    "gate_swap_cfp_oct",
+    "gate_swap_cfp_joint",
+    "gate_swap_oct_joint",
+    "gate_onehot_cfp",
+    "gate_onehot_oct",
+    "gate_onehot_joint"
+  ],
+  "feature_intervention": "Mask weighted expert group immediately before frozen neck BN. Preserve all other groups and original gate weights; do not renormalize. Zero_all retains BN affine offset.",
+  "gate_intervention": "Keep all original expert outputs; replace only gate coefficients by uniform, unlabeled79-case global mean,3fixed swaps,3onehot vectors. No trained or new gate module, coefficient grid, or chosen winner.",
+  "original_gate_stats": "Mean/sampleSD/min/max/quantiles/entropy/winner/nearzero<0.05/nearone>0.9, stratified by truth, prediction, correct/wrong and18focus errors.",
+  "contributions": "Exact decomposition of effective BF16 linear classifier operands applied to captured post-BN group features, before final BF16 output rounding. Separate FP64 affine signal/BN-offset analysis is explicitly approximate to BF16 prediction.",
+  "redundancy": "Descriptive linear CKA at HDM/expert/weighted/neck stages; also within-class-centered CKA and class separation scatter. High similarity alone does not prove redundant task information.",
+  "controls": "Frozen independentDeMo441 and saved EI+MSRA, same79IDs/labels. All intervention predictions compared per sample to both. Report corrections and new errors, not just favorable cases.",
+  "metrics": "Import existing single_label_metrics.evaluate; select metrics.softmax only; P/R/F1macro; argmax logits. No new selection or checkpoint save.",
+  "interpretation": "Prefer evidence insufficient when interventions conflict or benefits are offset. Feature masking and gate replacement are post-training counterfactuals, not proof of unique training cause.",
+  "limits": [
+    "Repeated79-case development set",
+    "Seed0 chosen after historical Test inspection",
+    "Post-INT group names do not prove modality-private disentanglement",
+    "Standalone-group ablation can shift distribution relative to trained neck BN",
+    "No training,parameter updates,Test,new module,or automatic next experiment"
+  ],
+  "final_report": "DeMo门控与特征贡献诊断报告.md"
+}

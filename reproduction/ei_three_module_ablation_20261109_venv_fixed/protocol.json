@@ -1,0 +1,75 @@
+{
+  "created": "2026-11-09T17:09:54.469979+08:00",
+  "task": "2^3 staged frozen system module ablation",
+  "module_order": [
+    "MSRA",
+    "centered_OCT_score_median_correction",
+    "Patch_classmax_additive_readout"
+  ],
+  "arms": [
+    "M000",
+    "M100",
+    "M010",
+    "M001",
+    "M110",
+    "M101",
+    "M011",
+    "M111"
+  ],
+  "common_backbone": "Exact historical EI best441 frozen; native first sorted OCT INT, all stage2 OCT candidates, native CLS mean and route",
+  "M1_on": "Frozen actual A_MSRA endpoint147 weights",
+  "M1_off": "Existing _smsa_enabled=False bypass, all downstream features and route recomputed naturally",
+  "M2_off": "Native CLS mean logits; do not remove multi-OCT mean",
+  "M2_on": "Exact existing centered score median correction",
+  "M3_on": "Existing 6152-param zero affine classmax head; frozen inputs and route; no AP/ranking losses",
+  "M3_off": "No new readout fit",
+  "training": {
+    "seed": 0,
+    "fit": 488,
+    "internal": 122,
+    "updates_per_head": 50,
+    "batch_size": 32,
+    "presentations_per_head": 1600,
+    "total_new_updates": 200,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "loss": "0.5*inverse-fit-class-count weighted CE",
+    "sampling": "Fixed prior200x8 order merged consecutively to50x32, all fit indices only",
+    "class_counts": [
+      124,
+      15,
+      115,
+      234
+    ],
+    "evaluation_steps": [
+      0,
+      50
+    ],
+    "selection": "Fixed endpoint50; no best selection/no scans"
+  },
+  "evaluation": {
+    "development79": "79 disjoint from488 fit; only final fixed endpoints; repeatedly used historical development, not independent Test",
+    "internal122": "Same readout holdout as history; upstream EI/MSRA have seen original610 records; not full-pipeline OOF",
+    "fit488": "Training diagnostic only",
+    "probability": "Softmax logits; Macro PRF; existing unified evaluator",
+    "class_order": [
+      "no_amd",
+      "dry_amd",
+      "pcv",
+      "wet_amd"
+    ]
+  },
+  "attribution": "Fixed-stage component ablation and matched readout re-fitting, NOT eight from-scratch fully budget-matched pipelines; M1 pre-existing extra optimization must be disclosed",
+  "new_cache_bytes_estimate": 2791833600,
+  "cache_storage": "Only new M1-off native BF16 norms to FP16 with exact FP32 roundtrip per tensor; input restored FP32, abort if nonexact",
+  "gates": [
+    "Original source/checkpoint/cache SHA exact",
+    "MSRA-on79 all metadata arrays exact",
+    "All old states/parameters/buffers identical before and after",
+    "Record IDs labels OCT offsets aligned for all arms",
+    "CE32 historical checkpoint and122 output exact recreation",
+    "No Test, no hyperparameter search, no new seed, no automatic failure restart"
+  ],
+  "keep_server_on": true
+}

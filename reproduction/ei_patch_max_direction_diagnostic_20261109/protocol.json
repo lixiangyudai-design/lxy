@@ -1,0 +1,33 @@
+{
+  "task": "Dissect actual selected max readout on existing full Patch caches",
+  "scope": "Frozen small readout arithmetic, no backbone images, optimizer or fitting",
+  "primary_checkpoint": "M111_step0050.pt, exact prior CE32 weights",
+  "datasets": [
+    "fit488 diagnostic only",
+    "internal122 repeatedly used readout holdout",
+    "development79 repeatedly used development validation"
+  ],
+  "components": [
+    "Native frozen baseline logits",
+    "CFP/OCT routed max increment",
+    "Bias",
+    "Mean over all Patch responses with same trained weights",
+    "Classwise max-minus-mean increment",
+    "Explicit floating arithmetic remainder"
+  ],
+  "fixed_counterfactual": "Only one: replace max by exact arithmetic mean of same FP32 patch responses, same weights and route; diagnostic, NOT independently trained mean control",
+  "hypotheses": {
+    "direction": "Wrong decision contribution persists in average Patch response, bias or generally aligned weight direction",
+    "max_extreme": "Mean contribution does not damage baseline while max-minus-mean causes new errors",
+    "mixed": "Different records/modalities show competing explanations; report unresolved"
+  },
+  "limits": [
+    "No clean trained matched-mean/CLS controls exist for final6152 head",
+    "Same-weight mean swap changes pooling distribution, cannot alone prove mechanism universally valid/invalid",
+    "Patch maxima not clinical lesion reliability",
+    "No manual rule or threshold from79 labels"
+  ],
+  "parameter_updates": 0,
+  "Test_access": false,
+  "keep_server_on": true
+}

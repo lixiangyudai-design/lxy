@@ -1,0 +1,28 @@
+{
+  "state": "LOCKED_FROZEN_CACHED_READOUT_ONLY",
+  "source_task": "ei_module2_readout_matched_training_20261116",
+  "reference_relative": "reproduction/ei_no_msra_frozen_aggregation_20261116/heldout122_no_msra_ABC.npz",
+  "inputs_SHA256": {
+    "reproduction/ei_module2_readout_matched_training_20261116/paired_training_features.npz": "07b1749c6197354482ab3f8183c50ee1707180f3dd1fbc7bccd4a4a6f6434c93",
+    "reproduction/ei_module2_readout_matched_training_20261116/initial_readouts.pt": "08ffe8c258c03da5d1e26b8c47dbef8296d4ffced1012669c7bcdcb586d5c5c1",
+    "reproduction/ei_module2_readout_matched_training_20261116/M_MEAN_READOUT/readouts_step0200.pt": "fb76bb7891f781a843bd2a7ceb4df922404f612ec2ed01093533ad520752c103",
+    "reproduction/ei_module2_readout_matched_training_20261116/experiment.py": "bac22caaa7e6f69066f91bd59db3173b0613b68b0d50d72300c080a44ba09c7e",
+    "reproduction/ei_no_msra_frozen_aggregation_20261116/heldout122_no_msra_ABC.npz": "6f3d00f82684ba180bd16fe968cb7c75471ea575fe53e4d08e0c72489d91bfc0"
+  },
+  "states": [
+    "initial",
+    "M200"
+  ],
+  "scope": [
+    "augmented_training1600_presentations_488_unique",
+    "historically_reused_development122"
+  ],
+  "batch_layout": 8,
+  "precision": "original CUDA BF16; fullstep0 fused and per-view score checks",
+  "no_encoder_forward": true,
+  "no_training": true,
+  "no_backward": true,
+  "no_Test": true,
+  "no_fitting_or_threshold_search": true,
+  "unit": "group training repeats by exact full record ID; never count presentations as independent patients"
+}

@@ -1,0 +1,77 @@
+{
+  "created": "2026-11-05T16:33:19.805925+08:00",
+  "seed": 0,
+  "operator_initialization_seed": 20261105,
+  "validation_steps": [
+    0,
+    147
+  ],
+  "selection": "Endpoint147 only; no intermediate best selection",
+  "new_parameters": 236097,
+  "optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    },
+    "batch_size": 8,
+    "loss_func": "ce",
+    "loss_params": {}
+  },
+  "original_model_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "configuration": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "resume_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+  "reference_outputs": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_ei_equivalence_20261105/reference_live_outputs.npz",
+  "metrics_source": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/demo_metric_audit_20261022/single_label_metrics.py",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "train_data": "Original1168 balanced rows,292 per class,610 unique records; seed0 shuffle batch8, restart sampler only to reach147 updates",
+  "preprocessing": "Original deterministic eval resize on TRAIN and VAL; frozen prefix recomputed each batch because cachedCLS cannot feed patch CMSA. No random augmentation in this controlled screen.",
+  "original_modes": "All original parameters frozen, all modules eval; original BN buffers unchanged",
+  "new_modes": "All236097 new parameters trainable, operator.eval throughout; BN running statistics fixed at initialized values, BN affine parameters trainable, MHA dropout disabled. This is an explicit adaptation, not full author training.",
+  "no_Test": true,
+  "no_search": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "keep_server_on": true,
+  "max_updates_per_arm": 147,
+  "arms": {
+    "A_FINAL_CE": 0.0,
+    "B_CE_KL": 1.0
+  },
+  "initial_gradient_receipt": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_gradient_precheck_20261105/completed.json",
+  "expected_initial_operator_state": "65633e135ddbbaa37f5637f8e25d7640cca29de29701260ff0f6afa39a31790f",
+  "objective": "A: final fusion CE only. B: same final CE +1*KL(teacher||student), batchmean, FP64 KL,T=1. Original auxiliary losses not optimized in either arm; original parameters frozen.",
+  "teacher": "Current frozen EI+MSRA+allOCT-mean+centered-median; exact same train inputs and captured original rows; stop-gradient; no teacher outcome filtering.",
+  "KL_weight": "Fixed engineering coefficient1 before all new outputs; no tuning or claimed optimality",
+  "gradient_change": "Bypass only final branch-score detach for experimental loss. Original forward logits exactly preserved; route input detach and route-weight stop-gradient retained. Original source unmodified.",
+  "preflight": "First2 unique train records per class. No updates. Exact teacher/student logits; CE gradient finite nonzero up; inner zero expected; KL0 expected with only FP64 roundoff gradient. Then all79 exact initialization both arms.",
+  "training_pairing": "One shared prefix capture and teacher for each actual minibatch; two independent optimizers with identical LR and sampler; logs share input/teacherSHA. Neither arm starts from prior147 endpoint.",
+  "schedule": "Original SGD:lr.001,momentum.95,wd1e-4; warmup147,total7350,eta_min1e-7; first update lr0, effective2, next gradient3.147 calls per arm,294 total; no extra preflight updates.",
+  "acceptance": {
+    "primary": "B_CE_KL, A_FINAL_CE mechanistic control",
+    "correct_min": 71,
+    "mAP": "strictly above exact current median baseline",
+    "mS2": "at least exact current baseline",
+    "MacroF1": "at least baseline",
+    "per_class_recall": "no class below exact baseline100/80/90/84.210526%",
+    "interpretation": "Development screening only, no statistics or independent generalization; no extension if neither arm qualifies"
+  },
+  "gradient_probes": [
+    1,
+    3,
+    49,
+    98,
+    147
+  ],
+  "no_parameter_search": true
+}

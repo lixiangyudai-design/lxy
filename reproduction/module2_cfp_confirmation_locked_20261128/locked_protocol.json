@@ -1,0 +1,17 @@
+{
+  "status": "LOCKED_BEFORE_NEW_EVALUATION",
+  "purpose": "Evaluate whether CFP corroboration can retain helpful OCT aggregation flips while reducing harmful ones.",
+  "class_order": ["no_amd", "dry_amd", "pcv", "wet_amd"],
+  "source_chain": "Frozen EI+MSRA, original first-stage OCT anchor and INT, native second-stage OCT readouts, CFP and original EI routing, matching evaluating lineage",
+  "cohort": "All eligible exactly-two-OCT records from a previously unused eligible cohort; no record reuse from 122 or 79 design cohorts; no Test access in this turn under the existing verification scope",
+  "minimum_cache_fields": ["ordered_record_id", "verified_label", "counts", "offsets", "ordered_OCT_paths", "anchor_fused_logits", "mean_fused_logits", "anchor_CFP_logits", "per_view_OCT_logits", "checkpoint_and_split_provenance"],
+  "comparisons": {
+    "A": "Anchor-only native fused prediction",
+    "B": "Native mean OCT fused prediction",
+    "C": "Keep B except if K=2, per-view OCT argmax disagree, B differs from A, and the CFP branch unique top-1 is not B. In this case revert to A. Use forward-time inputs only; no threshold fitting."
+  },
+  "outcomes": ["all dual-OCT correct counts", "corrections and new errors for B and C relative to A", "PCV-to-wet and wet-to-PCV counts and transitions", "retained corrections and blocked errors among targeted flips"],
+  "stop": "If no eligible cohort exists, report the missing evidence and do not rerun old cohorts as confirmation. If C is worse overall than A, worsens either direction relative to A, or no targeted errors are prevented relative to B without losing genuine corrections, do not extend the rule from this validation. Report eligible set size and patient mapping limits.",
+  "training": false,
+  "threshold_search": false
+}

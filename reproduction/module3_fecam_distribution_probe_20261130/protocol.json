@@ -1,0 +1,18 @@
+{
+  "scope": "Historical 390-record EI plus MSRA and original centered-median aggregation. A readout mechanism screen, not production Module 3 or current M1/M2 evaluation.",
+  "fit": "390 unique rows only, all preprocessing and head parameters fitted on this set",
+  "evaluation": "97 previously used calibration records excluded from the historical backbone, adapter, and all new fits. Record-level exploration; patient isolation unknown.",
+  "features": "Second-stage CFP CLS concatenated with mean of second-stage per-OCT CLS, 768 dimensions per modality",
+  "preprocessing": "Training-only coordinate standardization and deterministic SVD PCA to 8 dimensions; training-only scaling of each retained component to unit variance. Same inputs for every new readout.",
+  "arms": {
+    "historical_reference": "Unchanged archived logits from original centered-median fusion",
+    "linear_ridge": "Least squares on one-hot targets, balanced class weights with mean one, ridge alpha 1",
+    "euclidean_prototype": "Negative squared Euclidean distance to each training class mean",
+    "shared_covariance": "Negative squared Mahalanobis distance with pooled within-class covariance for every class",
+    "class_covariance": "Negative squared Mahalanobis distance with each class sample covariance shrunk toward the common estimate using class degrees of freedom and 20 fixed pseudo degrees of freedom"
+  },
+  "regularization": "Regularize pooled covariance as 0.95 * pooled sample covariance + 0.05 * identity. Same pooled target in both covariance arms. No covariance determinant or class prior in distance scores.",
+  "score_scaling": "For each new head, divide all logits by the training-only RMS of the row-centered logits. Apply the project Softmax evaluation. Also record AP and AUC from raw scores as ranking diagnostics.",
+  "readout_gate": "Only evidence of class-specific contribution if class_covariance exceeds both simple heads and shared_covariance in correct count and is no worse than them in Macro-F1 and mAP. Report paired corrections and harms against historical reference and alternative heads including by class. No blending, threshold, selected cases, or parameter search.",
+  "access": "Local saved features only. No images, new EI forwards, formal Test access, 79-record evaluation, or model updates. No external validation claim."
+}

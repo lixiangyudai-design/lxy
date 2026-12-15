@@ -1,0 +1,10 @@
+{
+  "state": "LOCKED_BEFORE_ENTRY_REPLAY",
+  "integration": "Independent wrapper of CenteredMedianEvidence then unchanged native CFP/OCT route, no production edits",
+  "rule": "Previous fixed dual OCT cancellation correction, commit whole revised logit row only if final argmax changes after the original route. No labels, parameters or thresholds.",
+  "native_precision": "Original fusion emits native float32. Historical audit candidates were computed in float64; compare their pre-cast proposal exactly and emitted rows exactly to the one-time cast to native dtype. Decide the flip on the emitted score to avoid committing a rounded-away flip. All original logits and dtype retained on no-op rows.",
+  "required_parity": ["original center-corrected OCT, per-view scores, CFP, original route, fused logits versus authoritative cache", "prototype disabled versus prior entry", "only changed rows match the locked replay", "untouched rows exact", "zero learnable parameters and state hash unchanged"],
+  "cache_scope": "Four previously audited cohort/checkpoint combinations, no formal Test",
+  "live_scope": "Existing frozen 390-only EI+MSRA, existing authored readout entry, previous calibration97 and development122 only, no training",
+  "independent_validation": "Do not label historical cohorts independent. Stop after entry replay."
+}

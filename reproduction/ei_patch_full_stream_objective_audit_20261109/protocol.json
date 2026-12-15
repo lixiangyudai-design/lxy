@@ -1,0 +1,11 @@
+{
+  "task": "Actual supervised full-stream output and amplitude audit",
+  "data": "Existing locked122 internal development records only; no79,Test or new features",
+  "conditions": {"BASE":"z0","MEAN_HALF":"z0+0.5db","MAX_HALF":"z0+0.5dm","MEAN_FULL":"z0+db","MAX_FULL":"z0+dm","DUAL":"z0+0.5(db+dm)"},
+  "why_full_not_weight_search": "Two full outputs are precisely the two historically supervised model outputs, not newly scanned coefficient candidates",
+  "evaluate": "Pinned single_label_metrics.py; softmax mAP/mAUC, MacroPRF, mS2, confusion, perclass metrics, losses, full122 case changes and centered correction norms",
+  "interpretation": "DUAL is convex average of actual FULL logits; prior half branch removals are smaller corrections, not actual separately supervised endpoints",
+  "stage_gate": "If full outputs collapse versus respective half outputs, prioritize amplitude explanation and stop before new training. If full streams retain complementary correct cases and DUAL loses useful decisions, one unchanged200step joint-final-CE control is eligible; never claim mismatch is proven cause from this audit alone",
+  "protection": "No training or optimization in this script; pin source hashes, do not replace original outputs, no tuned fusion rules or thresholds",
+  "stopping": "Report fixed arithmetic first; only then assess whether planned joint-output supervision comparison has evidence"
+}

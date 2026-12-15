@@ -1,0 +1,59 @@
+{
+  "fixed_at": "2026-11-15T12:42:49.982883+08:00",
+  "scope": "Read-only saved-output global amplitude bottleneck diagnosis",
+  "cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz",
+  "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json",
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\protocol.json": "d26e4485606d94dc4737a9b15e0024a07d2ab6bfee3708f2545c45edbfc63505",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\completed.json": "838a9e1de29cb9a0736316f7acb26f8f98b6622511ef3c0bc40a768bd510fe1d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\review\\independent_review_receipt.json": "ed2366370ab04d25986158be9d090ba94e632a415151160b595da3ec3329bdb0",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\ordinary_fit_only_calibration.json": "7767a2b09d797f66142a5d00a9911200a7b767b0d35e7dba86a5b8dfa35e1954",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\metrics_full.json": "d58ee4ebadc06f45fbc7f563d7b722cc6a8aff6614e20a4945693dc86172c982",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\review\\actual_calibration_tradeoffs.csv": "625993df2bbcd8b8388427238e9b42caac82c7c6ec29ab7e225b74b27d5758fe",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz": "2b17276fd0a4caea938f33a21fe200556d45b57e42cc7207a0d4152215767c90",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\AFFINE_CONTROL_SEED0\\fit_only_calibration.json": "31dbe2cbe5e267348bd3b220c44fd8d6875da87c50187966100fc61a58499914",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\fit488_predictions.npz": "03aa72c5be8010346e4aea79b65609cf162649552b11b2691e478cc0f9bcb535",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\run\\internal122_predictions.npz": "f520c34bb3d933c5cf5de6186003108beb5268f8088230aa5e32cfb65cbe4c4a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_affine_mechanism_controls_20261114\\interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5"
+  },
+  "scripts_SHA256": {
+    "audit_scale.py": "57ef4382c583144d413ac58f9cddc46d865fba46e5959af2e167c6f362a219fb",
+    "interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5"
+  },
+  "arms": [
+    "COMMON",
+    "ORDINARY"
+  ],
+  "primary": "COMMON",
+  "main_data": "fit488",
+  "internal_role": "Fixed descriptive check only, never fits a predictor",
+  "questions": [
+    "Which fit original-correct constraints limit global k?",
+    "Are lost corrections incompatible with all449 safety, or merely the0.99 buffer?",
+    "What inference-visible features overlap between lost corrections and raw newly wrong correct records?"
+  ],
+  "features": [
+    "CFP_confidence",
+    "OCT_confidence",
+    "CFP_top2_margin",
+    "OCT_top2_margin",
+    "baseline_top2_margin",
+    "CFP_entropy",
+    "OCT_entropy",
+    "CFP_route_fraction",
+    "branch_disagreement",
+    "branch_JS",
+    "raw_delta",
+    "abs_raw_delta"
+  ],
+  "feature_orientation": "Higher raw statistic against lost-correction group; never flip AUC to report only favorable values",
+  "comparisons": "All fixed12 features, median/quartiles/ranges and label-retrospective pairwise AUROC; nearest cross-group pair in exact10 raw input Euclidean and unit-input cosine; no classifier, threshold or feature selection",
+  "stopping": "Intervals can prove shared-scalar conflict. Finite descriptive separation cannot prove reliable out-of-sample selection. Overlap cannot prove information-theoretic impossibility. Stop without new module.",
+  "no_training": true,
+  "no_model_forward": true,
+  "no_new_metrics_sweep": true,
+  "no_Test": true,
+  "no_DEV79": true,
+  "no_retry": true
+}

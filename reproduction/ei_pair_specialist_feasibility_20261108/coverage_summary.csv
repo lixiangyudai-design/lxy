@@ -1,0 +1,5 @@
+split,N,baseline_correct,baseline_errors,eligible_predicted_PCV_wet,protected_correct_inside_pair,protected_correct_outside_pair,potentially_correctable_cross_pair_errors,eligible_true_outside_pair_errors,unreachable_errors_outside_routing,ideal_label_oracle_upper_correct,true_PCV_training_or_evaluation_records,true_wet_training_or_evaluation_records
+train610,610,559,51,432,385,174,47,0,4,606,144,292
+fit488,488,449,39,347,310,139,37,0,2,486,115,234
+internal122,122,110,12,85,75,35,10,0,2,120,29,58
+development79,79,70,9,41,34,36,4,3,2,74,20,19

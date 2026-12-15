@@ -1,0 +1,34 @@
+{
+  "fixed_before_vector_projection": "2026-11-14T10:17:49.089469+08:00",
+  "source": "cdra_class_gradient_attribution_20261113/native_cuda/fixed_gradient_vectors.npz",
+  "states": [
+    "BF16_step0000",
+    "BF16_step0147"
+  ],
+  "arithmetic": "NumPy float64 on already saved BF16-path gradient sums; not BF16 reexecution",
+  "scope": "All149024 CDRA coordinates, no parameter/state arrays read",
+  "loss_scaling": "g_class=G_class/4; original g=sum(g_class)=mean(G_class); projected d=sum(projected g_class)",
+  "algorithm": "For each task, start with its original gradient, project sequentially against immutable original other-task gradients only when dot<0. Zero reference norm skips projection. Sum projected rows. No renormalization or fitted weighting.",
+  "primary_order": "np.random.default_rng(0), independent permutation of other3 tasks for each of4 tasks; identical stored order at both states",
+  "sensitivity": "All6^4=1296 combinations of row-wise reference orders, evaluated through4x4 Gram matrix. No best order selection; exhaustive sign and range report only.",
+  "checks": [
+    "Original no-projection direction equality",
+    "Direct149024D projection matches Gram representation",
+    "All finite",
+    "Sum of parameter-block effects equals full effect",
+    "Zero initial shared gradient preserved"
+  ],
+  "directions": "d is gradient-like; hypothetical descent=-d; margin effect=-H dot d; loss effect=-G_class dot d. No update executed.",
+  "limits": [
+    "Only2 full-training fixed states, not minibatch gradients",
+    "No momentum, weight decay or finite-step guarantee",
+    "No individual-sample protection or classification metric prediction",
+    "Only available margin axes analyzed; no_amd-vs-rival margin not available"
+  ],
+  "training": false,
+  "model_forward": false,
+  "new_autograd": false,
+  "Test": false,
+  "development_arrays": false,
+  "stop": "Finish vector audit and stop. No training automatically."
+}

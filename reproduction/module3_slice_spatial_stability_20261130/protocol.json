@@ -1,0 +1,9 @@
+{
+  "question": "Can spatial concentration of supporting OCT responses distinguish true repairs from harmful slice proposals, beyond the strongest four-class slice score?",
+  "fixed_population": "All 15 already enumerated non-protected PCV or wet AMD multi-OCT candidates from the prior 97 and 122 historical, record-disjoint training-excluded cohorts. No current development79 or Test.",
+  "same_slice": "Use the alternate-class top-1 slice with the largest alternate-minus-original margin, resolving ties by stored slice order. Reproduce each candidate's previous strongest margin and vote share.",
+  "primary": "On the selected slice, orient the existing 32×32 PCV-minus-wet Patch projection toward the proposed class. Sum positive projection values and calculate the fraction that remains after removing the 8×8 window containing the maximum positive mass. Higher residual fraction is the prespecified stability direction.",
+  "matched_control": "Apply the same formula to 32 within-slice spatial permutations with seed 20261130, each conserving all 1024 response values. Average the control for each record. Also report the signed mean Patch projection and original strongest slice margin as controls.",
+  "scope": "Offline response-map intervention only. It does not perturb images, rerun the image model, or validate lesion localization. Patch maps use the same frozen OCT head, so they are not independent examiner or model outputs.",
+  "advance": "In each cohort, the primary AUC must exceed 0.5 and outperform both the shuffled-layout control and the strongest per-slice four-class margin. Require the same positive direction across cohorts. No deployment cutoff or score combination is fitted here."
+}

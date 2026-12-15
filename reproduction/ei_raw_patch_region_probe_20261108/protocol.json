@@ -1,0 +1,41 @@
+{
+  "primary": "REGIONS",
+  "question": "Raw768 patch regional readout incremental classification beyondCLS",
+  "original_model_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "features": "Four equal2x2 grid region means per image,all768 channels;CFP sortedfirst and OCT candidate equal mean;no disease projection",
+  "arms": [
+    "REGIONS",
+    "GLOBAL_MEAN_REPEATED",
+    "RECORD_SHUFFLED_REGIONS"
+  ],
+  "inputs_each": 7680,
+  "parameters_each": 30724,
+  "controls": "Mean repeated4times removes region differences; record permutation seed20261108 inside fit/hold/val independently removes correspondence. All have same head parameters.",
+  "head": "Baseline logits+zero-initialized Linear(7680,4);original EI never updated",
+  "optimizer": "Adam lr0.001 wd0;200fullbatch updates each;inverse-fit-class-count balancedCE;seed0;no intermediate selection",
+  "reuse": {
+    "checkpoint": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_local_response_probe_20261106\\diagnostic_heads0200.pt",
+    "sha256": "1124903e8fb621f7731d03775b2340a1f81cc47219020c23ad7b24a12291184d",
+    "outputs": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_local_response_probe_20261106\\probe_train_source_outputs.npz",
+    "output_sha256": "f30b6c857fefaf01a7452d8208bf670b464dc25b6f8773f74b84c20e690222ab"
+  },
+  "split": "Existing488fit/122internal-development,upstream trainedall610;notOOF orpatientindependent",
+  "normalize": "fit488 mean/std only;std below1e-8 replaced1",
+  "acceptance": "REGIONS correct count andMacroF1 strictly above currentbaseline,reusedCLS andboth matchedcontrols;mAP/mS2/all classrecalls >=baseline. Only then one79endpoint comparison;otherwise stop without79candidateevaluation",
+  "no_Test": true,
+  "no_search": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "limits": "Four region means still compress patches;no claim of clinical lesion evidence or full patch information;failure only refutes this readout",
+  "synthetic": {
+    "status": "SYNTHETIC_ONLY_PASS",
+    "shape": [
+      1,
+      4,
+      768
+    ],
+    "no_class_head_projection": true,
+    "special_tokens_excluded": true,
+    "updates": 0
+  }
+}

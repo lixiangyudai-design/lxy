@@ -1,0 +1,9 @@
+{
+  "status": "FIXED_BEFORE_PROTECTION_REPLAY",
+  "scope": "Only the cached 390 training, 97 calibration and 122 development records from the completed new-Module-2 audit. No Test or mixed119, no forward, no fit.",
+  "rule": "If revised Module 2 actually committed a class change, return its four logits unchanged regardless of the Module 3 proposal. For all other records, keep the frozen old Module 3 and its exact slice-confirmation semantics.",
+  "inference_inputs": "Existing Module 2 committed flag and frozen Module 3 accepted flag. No labels, threshold or parameter changes.",
+  "comparisons": ["revised Module 2 only", "revised Module 2 plus old Module 3", "revised Module 2 plus Module 3 with upstream commit protection"],
+  "readouts": ["extra correct", "new wrong", "wrong-to-wrong", "edits vetoed", "revised Module 2 corrections preserved", "Macro-F1", "mAP", "mAUC", "PCV/wet confusion"],
+  "status_interpretation": "Post-hoc development replay of a rule motivated by the previous audit; not confirmation on fresh data."
+}

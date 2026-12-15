@@ -1,0 +1,17 @@
+{
+  "author_sha256": "718c9c0a5881575b20ec1dc5b2d7cc754f8643885f3b3bf864a465894dcd59d5",
+  "seed": 0,
+  "threads": 4,
+  "original_threshold": 1e-06,
+  "source": "existing complete Patch cache only; no original EI loading",
+  "selection": "Repeat original fixed first record per OCT candidate count in val then train, each CFP/OCT image separately; no labels",
+  "comparisons": [
+    "Original FP32 Softmax and FP32 sum",
+    "Same original weights summed in FP64",
+    "FP64 Softmax of identical FP32 input scores, then optional cast to FP32",
+    "Identical mathematical FP32 Softmax along contiguous transposed axis"
+  ],
+  "no_optimization": true,
+  "no_threshold_change": true,
+  "no_classification_metrics": true
+}

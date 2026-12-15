@@ -1,0 +1,88 @@
+{
+  "status": "fixed_before_new_target_forward",
+  "source": "MMC-AMD-EI frozen seed 0 final 111",
+  "target": "TOPCON-MM 229 paired single-label common-category examinations",
+  "sample_n": 229,
+  "patients": 129,
+  "oct_n": 405,
+  "modes": [
+    "000",
+    "110",
+    "111"
+  ],
+  "label_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "metric_classes": [
+    0,
+    1,
+    3
+  ],
+  "pcv_output": "kept as fourth output; observed as an error on this panel; no PCV ground-truth metric",
+  "probability": "four-class Softmax without removing or renormalizing PCV",
+  "no_fit": true,
+  "bootstrap": {
+    "unit": "TOPCON patient",
+    "contrasts": [
+      "111-000",
+      "111-110"
+    ],
+    "replicates": 5000,
+    "seed": 20261208
+  },
+  "annotation_SHA256": "e402dc681049c94accc901f854d2459167a2f5a592e8c047cf0a8485360e8696",
+  "cohort_SHA256": "6b697fe4a07174fa4f84c7b0271ad321b8e1a8ec3f049193e1c6377c3f3f68c3",
+  "manifest_SHA256": "2d03dfd238e5f72b93cf3e30166ec60d90d2356e9802d9c0d550502adc6bb3a6",
+  "code_SHA256": {
+    "nets/ei_fusion.py": "5c6070a53761be256d7eed8606af9b34ea78b336494e94fb6fb43eb6d0019e82",
+    "nets/base_net.py": "bf403f2f82e524dec76e0f3bf1a3edd8839acaf1be405ca03114bd98cb956522",
+    "data/dataset.py": "9c594d35ca595f20ae7a3ce9a1c4d5d99f64322dc5305b713cd69b3e920cc713",
+    "reproduction/smsa_patch_adapter.py": "883aa490a478c53e9acfd123a6c947b2b9d8624c1be089f6f6147baffc7c0515",
+    "reproduction/smsa_frozen_repair.py": "cb15fcde05b324cdbb3f65afde38b7cad409c8a90e51dc97cb95ee3948824cf9",
+    "reproduction/msra_scale_condition_control_20261031/model_control.py": "2a879452638c8b0c05ae5156988da47bd93b3e0bd7a75f4c5ca736e9c4dcb856",
+    "reproduction/ei_dsmil_patch_interface_20261108/cache_engine.py": "dac2ab7d494318474903c65c6ae9485bbcd24d99bc7377549f66cb6ab7bbacc3",
+    "reproduction/ei_dsmil_patch_interface_20261108/integration_helpers.py": "2b21f49fa0670651bbb3819921ce2e1a0123b6010cb2ab0a8f4f1ccff68daeae",
+    "reproduction/ei_dsmil_patch_interface_20261108/median_readout.py": "bebb5ae8fa9ccfcf2823b5d58a8d6f4f1502b225a4157056ab744ae970e3157a",
+    "nets/dinov2/layers/attention.py": "bff393e742aab54f52bcb05774c9bfec7fd54c288c754c3382097995e7ee7873"
+  },
+  "base_checkpoint_SHA256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "adapter_SHA256": "6eed89ed3c8b8a1e3545c8bc075c0dedbc2c85a141620f6811e618af77ec5172",
+  "rank_adapter_SHA256": "901fd7acce4174207b123e1f22de60fb350fbe0a41ea875e06228ce9256569eb",
+  "selector_sha": "89e51844bb92c7c43e8c93256e5851f966890b7aaccfec679d0087c35e3cfe0e",
+  "retfiner_weight": 0.48,
+  "final_provenance": {
+    "development_cache": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+    "test_cache": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+    "test_retfiner_scores": "ea2bda4646f12194bcb8c358ff02703d361d81de246c47b7cd79f2d19e825d06",
+    "dev_retfiner_scores": "b3d9846ee54430c19fcc96eccf929caa09dc091f73030e974f96fa677877b592",
+    "dev_protected_metrics": "4405a958d2168f56b0be0fbfa140f2d58eaf8ae1f4b22e07d69e4b927e1ec1f6",
+    "dev_roi_final_scores": "ce40155f00710c35ba2f6a42f91e7f86cd6f6e4090febd21242f368609b4f6b4",
+    "dev_roi_scores": "f44c6a04ee3f4fd1dce214f110efec4f1a50de3e3ac633e810c508ff38f03287",
+    "test_protected_scores": "0f5cdc35757b935e6de1088f8137c4888073c9712048443aa39de69d49def6a3",
+    "pcv_protection_rule": "c2383497f18feea3c8849cb37eb3021ec9820d772ba7a6a459a2ad9cf55db5df",
+    "sealed_fit": "13d9df52ace74c5087aefd4d0a39d0862f6404f9f21a83bbbf7e60aa6aa6dd87",
+    "region_head_sha256": "37f4810f3f88611049ea46a27b45092724ba913c86b4610ae445eb1897a3e216",
+    "score_development_source": "f59890deb4dfdd49bd3639a2c5e85086c79b6ce4dae54b3534b88a25201c319b",
+    "score_matrix_source": "70305190c64a70e675fd2dc06deb143b43d5d8f69af8b4b09116dae1e2c2e0b7",
+    "region_inference_source": "b8d5d1a13a812209b83804ecac2119d0cd8115fb9d42eee6dc5eea25649f4eef"
+  },
+  "retfiner_rules": {
+    "cohort": "MMC-AMD original formal Test, 79 records and 131 OCT slices",
+    "annotation_sha256": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+    "primary_comparison": "EI plus improved M1 and revised M2 plus frozen RetFiner/region confirmation versus the same EI M1/M2 pipeline. Same-source original EI is also reported.",
+    "retfiner_weight": 0.48,
+    "retfiner_checkpoint_sha256": "44a0afeabbea7d4beea20cc3143f5302bbcb925f163f989f6818cdb7fafa9dfe",
+    "retfiner_vit_source_sha256": "6edcd8441f8bbd4eadf792eac4340425ae9512b66a4f04b946ec176d102325a5",
+    "retfiner_head_sha256": "88b3705554e198dc0ae93ba0617819f95b51d9da3f84fc90f05f109eb1ebbd75",
+    "region_head_sha256": "37f4810f3f88611049ea46a27b45092724ba913c86b4610ae445eb1897a3e216",
+    "sealed_fit_sha256": "13d9df52ace74c5087aefd4d0a39d0862f6404f9f21a83bbbf7e60aa6aa6dd87",
+    "archived_cache_sha256": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+    "archived_baseline_scores_sha256": "2247ea6ac7dfc4f84eaf84e9076c220dbe7c302d7a9e27ab383c5b218b036047",
+    "dev_region_rule_sha256": "3271c7f8652a01b3bfd7f352c35f70d68fb610bff8dcc9dd463352935b545f04",
+    "rule": "Blend baseline and RetFiner softmax probabilities using the sealed weight. Only on a top-label flip between PCV and wet AMD, require an existing PED candidate box and regional score proposed > original. If vetoed return the baseline logits exactly; otherwise retain mixed scores. Only run region inference on the PCV/wet flip candidates.",
+    "release": "One fixed model comparison, no fitting or Test-conditioned changes. This formal Test has been viewed in past experiments and patient independence is unverified."
+  }
+}

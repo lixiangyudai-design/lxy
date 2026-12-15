@@ -1,0 +1,43 @@
+{
+  "task": "DeMo bimodal interface, parameter and initialization audit",
+  "scope": "Isolated prototype and synthetic CPU checks only. No training run, real-image inference, Test, server mutation, or change to existing EI/MSRA implementation.",
+  "source_repository": "https://github.com/924973292/DeMo",
+  "source_commit": "b4f323a430b32e3a1637c3e7acb25868cb52e9cd",
+  "source_core": "modeling/moe/AttnMOE.py",
+  "source_head": "modeling/make_model.py and modeling/meta_arch.py",
+  "adaptation": {
+    "modalities": ["CFP", "OCT"],
+    "groups": ["CFP-conditioned", "OCT-conditioned", "joint"],
+    "input": "Second-stage final normalized CLS and patch tokens, after existing MSRA and INT. Their modal labels do not establish pure/private information.",
+    "input_dim": 768,
+    "patches_each": 1024,
+    "excluded_from_patch_pool": ["CLS", "all actual register tokens", "trailing INT prompt"],
+    "latent_dim": 64,
+    "projection": "Separate per-modality non-affine LayerNorm(eps=1e-6) and Linear768->64, same projection used for CLS and patches",
+    "HDM": "Three learned queries attend CFP tokens, OCT tokens and their union; preserve original query std=d^-0.5 and multihead attention",
+    "ATMoE": "Three groups/experts instead of seven, retain attention gate, QuickGELU, per-expert BatchNorm, weighted feature concatenation",
+    "attention_heads_HDM": 1,
+    "attention_heads_ATMoE": 1,
+    "dropout": 0.1,
+    "readout": "BN(3*d), bias frozen, then bias-free Linear(3*d,4), weight std=0.001 as original classifier initializer",
+    "no_residual": "Standalone candidate feature classifier; no addition to old features/logits and no zero-output fallback masquerading as original head",
+    "initialization": "Deterministic private CPU RNG context, seed20261021, preserve caller RNG. New classifier is nonzero/random and is NOT identity relative to EI.",
+    "batchnorm": "Keep original BN semantics; train B=1 unsupported, eval B=1 must work. No unreported switch to LayerNorm inside experts.",
+    "not_reproduced": ["PIFE backbone", "three-modal seven-subset model", "ReID triplet/sampler", "original retrieval evaluation"]
+  },
+  "checks": [
+    "Source alignment: HDM three outputs match the corresponding r,n,rn outputs in original three-modal core after copying weights",
+    "Input/output shapes at real token counts for B1/B2/B8, and finite CPU gradients",
+    "Original BatchNorm B1 training limitation explicitly reproduced",
+    "New classifier normal initialization, constructor RNG preservation, repeated initialization hash equality",
+    "All trainable parameter gradients present/finite/nonzero on synthetic B8 classification; optimizer covers new trainable parameters only",
+    "Frozen base parameters and buffers unchanged; capture hooks preserve original EI outputs and are removed after context",
+    "Actual EI.forward and existing MSRA.forward_blocks exercised using explicit mock backbones; not a real DINO or checkpoint preflight",
+    "Token slicing uses actual register count; CLS/register/INT excluded; image-axis mean matches EI second-stage reduction",
+    "No inference tensors escape into a trainable head without cloning outside inference_mode",
+    "Shared pool invariant to patch token order, illustrating lack of pixel alignment requirement",
+    "Parameter count for d64/128/768 as capacity estimates only, not validation hyperparameter search"
+  ],
+  "decision": "Only engineering eligibility can pass. Real accepted-checkpoint reproduction, real training-batch gradient checks, memory verification and a fixed matched comparison protocol remain required before any formal training.",
+  "unknowns": ["Generalization gain", "strict feature disentanglement", "second-innovation novelty", "real GPU memory and speed", "stable training from randomly initialized new readout"]
+}

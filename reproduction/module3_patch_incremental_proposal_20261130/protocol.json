@@ -1,0 +1,12 @@
+{
+  "question": "Can Patch statistics add real, bidirectional correct proposals that an equally sized score-only head cannot make?",
+  "comparison": {
+    "score_only": "Archived eight raw CFP and aggregate OCT disease logits, fixed fitted parameters.",
+    "scores_and_patch": "Four CFP and aggregate OCT PCV/wet logits together with four PCs of the eight archived permuted-layout Patch statistics. Fit all scalers, PCA and one logistic head on the same training records only.",
+    "reference": "The old Patch-only eight-feature head and the module-2-only baseline."
+  },
+  "matching": "Each learned head uses eight inputs, eight coefficients and one intercept. Same eligible training patients/records, class-balanced L2 logistic regression with C=1 and same fixed residual strength. Comparison swaps the four score-only other-class logits for four Patch features; it does not claim a pure addition at equal dimension.",
+  "application": "Preserve the exact PCV/wet residual, flip-only writeback, original OCT confirmation and module 2 commit protection. No confidence threshold or new rule.",
+  "data": "Fit on the historical 390-record upstream cache, using its original 255 eligible records. Replay on the matched 97 and 122 training-excluded historical caches and the separately reported current 79-record development cache. Do not read official Test predictions or annotations.",
+  "criteria": "Count correct and harmful unprotected proposals before OCT confirmation, then actual corrections and harms by direction after confirmation. To support use, the 122-record held-out comparison must show new actual corrections versus score-only, cover a wet-to-PCV error, be net positive, preserve Macro-F1 and mAP versus module 2, and introduce no new errors versus module 2. Current development transfer is reported separately. No automatic formal Test."
+}

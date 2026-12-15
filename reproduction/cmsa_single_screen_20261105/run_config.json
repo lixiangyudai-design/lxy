@@ -1,0 +1,58 @@
+{
+  "created": "2026-11-05T15:43:36.931423+08:00",
+  "seed": 0,
+  "operator_initialization_seed": 20261105,
+  "max_updates": 147,
+  "validation_steps": [
+    0,
+    147
+  ],
+  "selection": "Endpoint147 only; no intermediate best selection",
+  "new_parameters": 236097,
+  "optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    },
+    "batch_size": 8,
+    "loss_func": "ce",
+    "loss_params": {}
+  },
+  "original_model_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "gradient_precheck": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_gradient_precheck_20261105/completed.json",
+  "configuration": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "resume_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+  "reference_outputs": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_ei_equivalence_20261105/reference_live_outputs.npz",
+  "metrics_source": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/demo_metric_audit_20261022/single_label_metrics.py",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "train_data": "Original1168 balanced rows,292 per class,610 unique records; seed0 shuffle batch8, restart sampler only to reach147 updates",
+  "preprocessing": "Original deterministic eval resize on TRAIN and VAL; frozen prefix recomputed each batch because cachedCLS cannot feed patch CMSA. No random augmentation in this controlled screen.",
+  "original_modes": "All original parameters frozen, all modules eval; original BN buffers unchanged",
+  "new_modes": "All236097 new parameters trainable, operator.eval throughout; BN running statistics fixed at initialized values, BN affine parameters trainable, MHA dropout disabled. This is an explicit adaptation, not full author training.",
+  "loss": "Original configured terms and weights preserved; CMSA only receives original second-stage CFP/OCT auxiliary CE. Original fusion score and router input detach retained.",
+  "schedule": "Original SGD/CosineWithWarmup:147 warmup steps,total7350,lr.001,momentum.95,wd1e-4,eta_min1e-7. First update lr0; first effective up change expected update2, check inner gradients on following batch. No schedule search.",
+  "acceptance": {
+    "correct_min": 71,
+    "mAP": "strictly greater than current unrounded centered-median baseline",
+    "mS2": "at least baseline",
+    "MacroF1": "at least baseline",
+    "per_class_recall": "each at least exact baseline (100/80/90/84.210526%)",
+    "interpretation": "Fixed exploratory developer screen, not statistical significance. Must disclose all corrections and new errors; ranking-only change is not classification correction."
+  },
+  "no_Test": true,
+  "no_search": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "keep_server_on": true
+}

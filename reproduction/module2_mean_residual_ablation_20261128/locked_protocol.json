@@ -1,0 +1,10 @@
+{
+  "status": "LOCKED_BEFORE_CURRENT_CHAIN_CACHE_EVALUATION",
+  "question": "Does retaining all-OCT CLS mean pooling but removing the existing centered median logit adjustment improve Module 2?",
+  "fixed_conditions": ["existing Module 2 all-view CLS mean plus centered per-slice median adjustment", "all-view CLS mean only using the original native head and original route"],
+  "selection_scope": "Two existing 390-chain non-Test cohorts (calibration97, development122). Earlier legacy development79 and 488-only holdout122 report reproducibility checks and historical sensitivity only.",
+  "parity": "Validate exact authoritative scores with original centered median code. If native head logits are not cached, recover only when FP32 sum has exactly one distinct FP16-high-word BF16 solution, and compare recovered native logits with old directly saved native scores where available. No approximating ambiguous entries.",
+  "screen": "Only carry mean-only forward if it improves at least one core metric (Macro-F1 or mAP) on the current 122 holdout, leaves the other unchanged or higher and does not add the targeted mutual confusions. Report all metrics in both current evaluation cohorts; a conflicting result is a development trade-off, not uniform improvement.",
+  "outputs": "four-class softmax mAP/mAUC, Macro-F1, macro precision/recall, correct, transitions, PCV/wet AP, confusion, per-case logit changes",
+  "formal_test_read": false, "training": false, "model_forward": false, "threshold_or_weight_search": false
+}

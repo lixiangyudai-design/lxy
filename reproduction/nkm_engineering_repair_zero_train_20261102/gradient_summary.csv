@@ -1,0 +1,7 @@
+test,dtype,parameter_gradient_norm,output_weight_gradient_norm,hidden_layer_gradient_norm,absent_parameter_gradients
+historical_real_identity_init,torch.float32,0.0031829803896276,0.0031829803896276,0.0,0
+historical_real_identity_init,torch.float64,0.0031829818655778096,0.0031829818655778096,0.0,0
+identity_init_multi_K3,torch.float32,0.03737068049392702,0.03737068049392702,0.0,0
+identity_init_multi_K3,torch.float64,0.038501887097650775,0.038501887097650775,0.0,0
+strict_singleton_K1,torch.float32,0.0,0.0,0.0,16
+strict_singleton_K1,torch.float64,0.0,0.0,0.0,16

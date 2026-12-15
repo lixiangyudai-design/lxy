@@ -1,0 +1,5 @@
+subset,arm,anchor_new_errors,union_protected_missing,union_missing_already_anchor_wrong,R0_correct_count,new_correct_vs_R0,lost_correct_vs_R0,protection_passed
+fit488,R1,2,2,0,455,7,2,False
+fit488,R2,3,5,2,455,7,8,False
+internal122,R1,1,1,0,114,1,3,False
+internal122,R2,0,0,0,114,2,0,True

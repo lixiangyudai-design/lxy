@@ -1,0 +1,30 @@
+{
+  "fixed_at_utc": "2026-11-15T10:25:52.242457+00:00",
+  "scope": "Three nested logic conditions on existing fit data, not hyperparameter search or model training",
+  "representation": "Unchanged prepared8D candidate-conditioned inputs plus bias",
+  "conditions": {
+    "A_MONOTONE_ALL26_STRICT_FIVE": "Direction d: gain_i*[x_i,1] dot d>=0 for all26, >=1 for all5 missing protected cases",
+    "B_DECISION_PROTECT_AND_REPAIR": "Existence of affine scores correct on every R2-current-correct or old-protected fit record; ties/both-right impose no condition; required positive/negative choices have signed margin>=1",
+    "C_ALL26_PREFERENCES": "Stronger condition: signed margin>=1 on all26 action preferences"
+  },
+  "unit_margin": "Scale convention for strict feasibility, not an inference threshold. With free bias, finite strict-positive/adopt and nonpositive/reject feasibility can be made strict then rescaled.",
+  "solver": {
+    "method": "HiGHS",
+    "primal_feasibility_tolerance": 1e-09,
+    "dual_feasibility_tolerance": 1e-09,
+    "coordinate_bounds": "unbounded"
+  },
+  "verification": "Exact Fraction arithmetic on stored FP32 feature coefficients: feasible rational witness or Farkas nonnegative dual certificate",
+  "exact_reconstruction": "Use solver active equality rows within fixed1e-7 only for exact certificate reconstruction; no data/feature/decision tolerance relaxation",
+  "bounds": "No arbitrary direction-norm bound, no learning rate, no threshold fitting",
+  "no_internal122_input": true,
+  "no_internal116_retention_claim": true,
+  "no_AP_AUC_guarantee": true,
+  "no_parameter_update": true,
+  "no_model_forward": true,
+  "no_optimizer": true,
+  "no_GPU": true,
+  "no_DEV79": true,
+  "no_Test": true,
+  "no_auto_followup": true
+}

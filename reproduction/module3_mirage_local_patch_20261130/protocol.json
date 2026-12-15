@@ -1,0 +1,14 @@
+{
+  "question": "Does a fixed spatial Patch readout preserve the PCV repairs of the MIRAGE global readout while reducing new wet-AMD errors?",
+  "prior_run": "module3_mirage_matched_readout_20261130",
+  "prior_protocol_sha256": "8733ddecdf059bf3a9b538a49c08a82ac562dcb440291327e135ec8aaf6e506c",
+  "prior_extraction_receipt_sha256": "7b029a52adea359004a494922e6984ebbf915f0132e89e71911783f4481d89fc",
+  "prior_verification_sha256": "0e5fdde890233817d45eaa916cc52eb5eea0dac4a26bc1142aaf494a01bbf72e",
+  "global_head_sha256": "e8373d529ac64cae7f5eb17f842434c46d3d95aca6c6aea3fa052183895c0181",
+  "fixed_local_readout": "For each slice take the mean of the four largest signed activations across its 256 final spatial tokens, separately for each of 768 channels. Exclude the one global token. Average slice vectors in exactly the same order as the prior global readout. One fixed pooling operation, no spatial annotations, no learnable pooling parameters.",
+  "fit": "Same fixed balanced four-class L2 logistic regression and standardization as the original comparison, 390 training records, 768 features and 3076 weights plus biases in total per head. Refit the global control to reproduce the sealed head and logits before fitting the local head.",
+  "evaluation": "Use 97 and 122 already examined historical holdout records. Anchor is the same archived Module 3. Freeze backbone, keep historical anchors unchanged and report all seven metrics and all class confusions. Count repairs and harms for both disagreement directions at the native argmax, separately per roster. A secondary descriptive ranking counts harms ahead of the fifth true repair using one prespecified target-minus-source logit margin; it is not a deployment cutoff.",
+  "primary_gate_122": "For cases with anchor wet-AMD and candidate PCV at native argmax, preserve or improve the global head count of true PCV repairs and strictly reduce the count of true wet-AMD harms.",
+  "evaluation_guard": "To recommend integrating a selector, the same direction must not lose PCV repairs or increase harms on 97, and 122 four-way accuracy, macro-F1 and mAP must each be no lower than the global control.",
+  "scope": "No access to official Test, no modification of EI, no search, no selector fit, no model/encoder updates. Patient-level separation is unknown."
+}

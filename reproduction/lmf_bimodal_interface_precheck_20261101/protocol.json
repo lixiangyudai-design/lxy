@@ -1,0 +1,22 @@
+{
+  "state": "FIXED_CPU_INTERFACE_ONLY",
+  "created": "2026-11-02T10:41:42.683650+08:00",
+  "baseline_components": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_ce_drift_component_diagnostic_20261101\\verified_download\\BASELINE_components.npz",
+  "baseline_reference": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_ce_drift_component_diagnostic_20261101\\verified_download\\baseline_reference.npz",
+  "baseline_receipt": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_ce_drift_component_diagnostic_20261101\\verified_download\\BASELINE_receipt.json",
+  "per_oct_val_cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_oct_multi_instance_zero_train_20261025\\layout_consistent_run\\val_per_OCT_CLS.npz",
+  "initial_adapter_sha256": "6eed89ed3c8b8a1e3545c8bc075c0dedbc2c85a141620f6811e618af77ec5172",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "rank": 4,
+  "rank_is": "test fixture only, not training configuration",
+  "no_training": true,
+  "no_test": true,
+  "live_EI_integration": false,
+  "remote_checkpoint_rehash": "NOT_RUN: no live SSH session; local CPU standalone test uses authenticated saved features, no model weights loaded",
+  "future_minimal_supervision": "CE(new LMF logits, training labels), not implemented or run; upstream frozen"
+}

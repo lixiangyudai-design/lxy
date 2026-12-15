@@ -1,0 +1,19 @@
+{
+  "source": "Current 610-record EI with the locked baseline and rank MSRA adapters, existing selector, and current Module 2 centered-median bypass for exactly three OCTs",
+  "module1_protocol_SHA256": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96",
+  "development_reference_SHA256": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+  "train_balanced_annotation_SHA256": "76588ccbe0ed0bad5f26884b9e1649b36bea35b58913fa4034ccd71922d3c888",
+  "training": "Current official unique train records; use the existing balanced annotation as a sampling schedule. Frozen eval preprocessing for both arms and a frozen prefinal prefix.",
+  "evaluation": "Original 79-record development set, once at step 0 and once at the fixed end point. Exploratory, previously used for development. No official Test access.",
+  "isolation": "Module 1 selector reads the frozen pre-CWA paths. After it selects the base or rank MSRA path, apply CWA to the selected path before the final OCT block. Original heads, CFP, INT, selector and MSRA parameters are frozen. Recompute route from new OCT CLS and run the original Module 2 aggregation logic on the new outputs.",
+  "arms": ["frozen_baseline", "aligned", "shifted"],
+  "matched_control": "The shifted arm circularly rolls both guidance maps by 16 patch cells on each axis within the same OCT; it uses the same 1634 trainable parameters, layout, initialization, data order and updates.",
+  "parameters": 1634,
+  "seed": 0,
+  "updates_per_arm": 147,
+  "batch_size": 8,
+  "loss": "Original second-stage OCT classification CE on the mean CLS. Original detached fusion and routing coefficients are not used as a training signal.",
+  "optimizer": {"name": "SGD", "lr": 0.001, "momentum": 0.95, "weight_decay": 0.0},
+  "promotion": "Aligned must beat both frozen baseline and shifted control in correct count. Macro-F1 and mAP must be at least as high as both comparisons. Dry or wet must show a net gain against baseline; neither PCV nor wet recall may fall against baseline. Report all paired changes per class.",
+  "test": false
+}

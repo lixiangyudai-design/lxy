@@ -1,0 +1,9 @@
+arm,split,group,N,correct,corrected_vs_mean,new_errors_vs_mean
+G_SHARED,fit488,single_OCT,287,287,0,0
+G_SHARED,fit488,multi_OCT,201,201,0,0
+G_SHARED,dev122,single_OCT,67,60,0,0
+G_SHARED,dev122,multi_OCT,55,40,0,0
+C_CLASS,fit488,single_OCT,287,287,0,0
+C_CLASS,fit488,multi_OCT,201,201,0,0
+C_CLASS,dev122,single_OCT,67,60,0,0
+C_CLASS,dev122,multi_OCT,55,40,0,0

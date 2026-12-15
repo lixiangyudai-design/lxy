@@ -1,0 +1,26 @@
+{
+  "fixed_at_utc": "2026-11-15T08:11:53.734233+00:00",
+  "scope": "Fixed-state readout gradient attribution of R2 fit protection failures",
+  "states": [
+    "saved R1 step200",
+    "saved R2 step200"
+  ],
+  "targets": "all5 missing fit-protected records, separately3 new anchor errors and2 existing anchor gaps",
+  "losses": "actual prepared R2 weighted current26/auxCFP72/auxOCT11 terms; R1 original26 loss as a separate reference",
+  "projection": "-dot([x_case,1], loss gradient): unit ordinary-gradient-descent change of adoption score; no step taken",
+  "own_action_analysis": "current case own term, other current terms, same-record auxiliary terms, other-record auxiliary terms",
+  "precision": "real CPU FP32 F.linear+softplus+autograd, same scalar-readout path as training; FP64 analytical check",
+  "limitations": [
+    "Two fixed states, not a history reconstruction",
+    "Unit GD is not actual Adam trajectory",
+    "Internal122 not used for gradients or choosing weights"
+  ],
+  "no_optimizer": true,
+  "no_parameter_update": true,
+  "no_NEW_predictions": true,
+  "no_original_model_forward": true,
+  "no_GPU": true,
+  "no_DEV79": true,
+  "no_Test": true,
+  "no_auto_followup": true
+}

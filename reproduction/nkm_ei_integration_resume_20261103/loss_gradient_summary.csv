@@ -1,0 +1,8 @@
+loss,gradient_tensors_present,nonzero_tensors,aggregate_L2
+fusion_CE,0,0,0.0
+route_NLL,0,0,0.0
+first_0_CE,0,0,0.0
+first_1_CE,0,0,0.0
+second_0_CE,0,0,0.0
+second_1_CE,16,4,0.16646323530669135
+configured_total,16,4,0.16646323530669135

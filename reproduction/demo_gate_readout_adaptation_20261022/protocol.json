@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-23",
+  "seed": 0,
+  "batch": 8,
+  "updates": 1470,
+  "optimizer": "SGD",
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "lr": 0.01,
+  "warmup": 147,
+  "min_lr": 1e-06,
+  "rationale": "Same historical cached-head protocol, peakLR.01; earlier lastlayer gate gradients around0.08-0.20, no validation-driven LR scan; two real train smoke updates must be finite for each allowed tensor.",
+  "selection": "Among all qualifying points choose max unrounded softmaxmAP earliest tie; separately retain unrestricted bestmAP for diagnosis.",
+  "thresholds": {
+    "correct": 69,
+    "mS2": 0.8926492241223802,
+    "dry": 0.8,
+    "PCV": 0.8,
+    "no_amd": 1.0,
+    "wet": 0.7368421052631579
+  },
+  "precision": "CUDA BF16 original path; original gates softmax FP32 under autocast. Cache groups/experts restored BF16.",
+  "freeze": "all BatchNorm remain eval including reduce.2; bottleneck.bias frozen; experts attention projection query frozen.",
+  "no_Test": true,
+  "no_new_loss_sampling_residual_or_MultiEYE_module": true,
+  "patient_independence_unverified": true,
+  "stop_after_three_arms": true
+}

@@ -1,0 +1,24 @@
+{
+  "created": "2026-11-05T17:14:48.931454+08:00",
+  "scope": "Read-only actual-source, saved predictions and cached-feature arithmetic. No training/model/head forward/backward/optimizer/GPU/Test.",
+  "hypotheses": [
+    "H_readout: current frozen representations retain class-relevant information not reliably read out",
+    "H_representation: present representations insufficient for relevant unseen records",
+    "H_fit: fitting replacement heads on small task-fitted TRAIN cache fails to transfer and loses old decision boundaries"
+  ],
+  "prediction_controls": "Existing historical fixed selected checkpoints only: LMF441,MLP294,D2_735,D0_0 if source exists; compare every79record to current unchanged median baseline. No new selection by current9 errors.",
+  "geometry": "Only descriptive cosine of existing CFP CLS, OCT mean CLS and raw-concatenated CLS; no fit, centroids, classifier predictions or metric-based representation selection. All3 views reported.",
+  "geometry_outputs": "For each79record show nearest same-class and other-class training-record cosine, true-class neighbor rank, top3 neighbor IDs/labels/similarity. Top3 is a fixed display size, not tuned KNN classifier.",
+  "limitations": [
+    "TRAIN upstream model task-fitted, not OOF",
+    "19 unique dry records versus155/144/292 in other classes affects nearest-neighbor chance and diversity",
+    "Neighbor identity does not prove lesion similarity, label correctness or patient identity",
+    "Positive neighborhood evidence is not independent classification improvement; negative evidence cannot prove no information",
+    "Current79 developer sample repeatedly used"
+  ],
+  "no_original_file_writes": true,
+  "no_new_module": true,
+  "no_new_training": true,
+  "no_weight_or_threshold_fit": true,
+  "stop": "Produce report and one next question; no automatic experiment"
+}

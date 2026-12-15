@@ -1,0 +1,54 @@
+{
+  "phase": "zero_training_frozen_forward_only",
+  "training_updates": 0,
+  "allow_backward": false,
+  "allow_optimizer_step": false,
+  "allow_Test": false,
+  "records": {
+    "train_unique": 610,
+    "val": 79
+  },
+  "source_SHA256": {
+    "nets/ei_fusion.py": "5c6070a53761be256d7eed8606af9b34ea78b336494e94fb6fb43eb6d0019e82",
+    "nets/base_net.py": "bf403f2f82e524dec76e0f3bf1a3edd8839acaf1be405ca03114bd98cb956522",
+    "nets/processor.py": "13657eb37b87710f3b5eae7924191b896b0b49101b061b79de0e6bc978dadfa2",
+    "nets/models.py": "967afd8562013e6cf1ce85b7ea2f51eea218bdb19609ae44da70996d24620c64",
+    "nets/peft/mor.py": "9b316fb32714e5604b0a75680f42b2a28574a6d2f04740be80b5f9f4cc3897f2",
+    "data/dataset.py": "9c594d35ca595f20ae7a3ce9a1c4d5d99f64322dc5305b713cd69b3e920cc713",
+    "data/dataloader.py": "2a68af4a5826092bd7dfa1b914e1d0d03d4b02c4dbe65d2bbbe383520abffb37",
+    "data/augmentation.py": "26f07c1db8f980902fb6c717f7da92b2c8829ab3eca2ccf38c112154d739df72",
+    "reproduction/smsa_patch_adapter.py": "883aa490a478c53e9acfd123a6c947b2b9d8624c1be089f6f6147baffc7c0515",
+    "reproduction/ccf_residual_20261021.py": "6ae63533daa74e612a91937f5d35da9daf7c0ac270be8c238710dd00f1094299",
+    "reproduction/demo_metric_audit_20261022/single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37"
+  },
+  "baseline_checkpoint_SHA256": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "baseline_state_SHA256": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "baseline_prediction_SHA256": "c98ac8dbda42d80551dfb0446c2c4f25726a578629f25c8004be18ac35b1fc15",
+  "original_single_view_exact_required": true,
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "metrics": "existing single_label_metrics.py evaluate/softmax; Macro P/R/F1",
+  "A": "original eval sorted-first CFP and OCT, original full forward, batch8",
+  "B": "each OCT view second-stage post-norm CLS; stage1 OCT fixed to A with pre-hook; mean CLS replaces same stage2 OCT post-norm CLS for original downstream fc/router",
+  "preserve_INT": "both projs_cls outputs, stage1 scores and CFP branch must equal A exactly",
+  "duplicates": "preserve original annotation candidate multiplicity; report byte/pixel duplicates; no dedup or view selection search",
+  "ABMIL_training_performed": false,
+  "ABMIL_independent_parameter_count": {
+    "V": 49216,
+    "w": 64,
+    "total": 49280
+  },
+  "stops": [
+    "baseline not exactly reproduced",
+    "stage1/INT/CFP path changed",
+    "no observable multi-view feature differences",
+    "source/model/buffer changed"
+  ],
+  "candidate_hidden": 64,
+  "no_parameter_search": true,
+  "no_auto_training_next": true
+}

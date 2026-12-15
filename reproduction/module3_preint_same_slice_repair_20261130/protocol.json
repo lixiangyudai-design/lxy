@@ -1,0 +1,14 @@
+{
+  "checkpoint_SHA256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+  "split_SHA256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "input_SHA256": {
+    "candidate_evidence.csv": "2cb9c81da9c31cb395529f3aed9e3ab8584d3a5355df6c775f5c7bf4303c3cec",
+    "anchor97.npz": "e1db26333ed650b79e644c3bfb4a48d56f9654727d0b2a1ee62b8d4e0e869add",
+    "anchor122.npz": "44a408a542c1769358d13605d6c93e5432c1dc09c2361a789b8beb54b038cdb3"
+  },
+  "scope": "Fixed set of six and nine candidate records in the historical same-chain 97/122 development cohorts, excluded from the 390 upstream training records. Score the exact supporting OCT slice with the frozen first-stage OCT backbone before INT and compare with the archived first-slice result. No Test or current development79 access.",
+  "variants": ["module2", "old_module3", "all_new_slice_proposals_ceiling_diagnostic", "anchor_first_stage_confirmation", "same_slice_first_stage_confirmation"],
+  "writeback": "Preserve the old protected module 3 output. Where it still predicts the incumbent, consider only the already pinned non-overlapping slice proposals. A confirmation arm permits a writeback only if its first-stage four-class argmax equals the proposal. Swap only incumbent and proposed logits, leaving the other classes and the sorted logit scores unchanged. No label, threshold, or fit in the decision.",
+  "decision": "Compare the same-slice arm to protected old Module 3 and the anchor control. Retain for follow-up if the 122-record role improves at least one of correct count, Macro-F1, mAP without lowering the other two or causing net accuracy loss in the 97-record role. Record all corrections, harms, and per-class tradeoffs. Reused historic roles give exploration only.",
+  "training_updates": 0
+}

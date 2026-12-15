@@ -1,0 +1,8 @@
+{
+  "scope": "One fixed-version replay on original formal Test79, after verifying the 70/79 development replay.",
+  "arms": ["current_module1_and_2", "frozen_hybrid_with_original_OCT_confirmation", "frozen_hybrid_with_two_head_agreement_exception"],
+  "inheritance": "Exact current M1 and M2, old confirmation and commit protection, and the same two previously locked heads as the development precheck.",
+  "exception": "For M2 top-1 PCV where M2 has not committed a bypass class change, grant the previously rejected candidate only if both frozen heads propose wet AMD and the original OCT confirmation rejects. Emit the already computed hybrid logits. All other cases exactly retain the same original-confirmation output.",
+  "primary": "Disclose every extra correction and negative flip and seven metrics. Pay particular attention to wet AMD repaired from PCV and new PCV mistakes. No selection, fitting, or searching Test.",
+  "limits": "Formal split was used before, and the M2 version was informed by formal Test diagnostics. No new model inference, no training, no claim of independent validation."
+}

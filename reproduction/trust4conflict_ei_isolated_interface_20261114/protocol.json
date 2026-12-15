@@ -1,0 +1,29 @@
+{
+  "scope": "Independent two-view bilinear referral plus synthetic CPU interface/gradient checks only",
+  "not_author_replication": "Replace evidential belief with frozen actual branch Softmax; no author functional heads, joint pseudo-view or BCF",
+  "features": "CFP CLS and masked OCT mean CLS768; four-class probabilities from actual CFP and corrected OCT scores",
+  "parameters": 12292,
+  "initialization": "Both bilinear heads weights and biases zero; binary evidence Softplus+1 gives trust0.5",
+  "route": "Existing difference-form relative modulation preserves original route row sum and neutral forward; not force normalization of BF16 row sums",
+  "training": false,
+  "parameter_updates": 0,
+  "optimizer_instances": 0,
+  "real_model_or_checkpoint_loading": false,
+  "real_data": false,
+  "development79": false,
+  "Test": false,
+  "preserved_sources_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_formal_entry_single_screen_20261113\\isolated_readout.py": "c281cd33f9966797bbdcd1e4ca314536989ffd6bedfa252b4b9bf11afdf5196b",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_formal_entry_single_screen_20261113\\median_readout.py": "bebb5ae8fa9ccfcf2823b5d58a8d6f4f1502b225a4157056ab744ae970e3157a"
+  },
+  "checks": [
+    "zero-init max score difference0",
+    "training/eval same forward",
+    "finite nonzero correctness-MSE and fused-CE gradients to both new heads",
+    "no input or frozen readout gradient",
+    "mask excludes padding",
+    "corrected OCT scores used for probabilities",
+    "synthetic source/head state unchanged",
+    "nonneutral algebra and invalid-input guards"
+  ]
+}

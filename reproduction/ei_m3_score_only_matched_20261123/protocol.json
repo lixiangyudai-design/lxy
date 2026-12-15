@@ -1,0 +1,19 @@
+{
+  "arm": "SCORE_ONLY",
+  "feature_order": [
+    "CFP_no_amd",
+    "CFP_dry_amd",
+    "CFP_pcv",
+    "CFP_wet_amd",
+    "OCT_no_amd",
+    "OCT_dry_amd",
+    "OCT_pcv",
+    "OCT_wet_amd"
+  ],
+  "input": "original frozen CFP and centered-median-corrected OCT logits. No CLS, patch, metadata or route as readout features.",
+  "fitting": "reuse fixed PCV/wet eligibility in 390; StandardScaler fitted on eligible training only; binary logistic C=1 L2 class-balanced, lbfgs seed 0 cap 1000; positive class PCV",
+  "application": "reuse exact original Patch candidate score transformation, fixed residual strength 1 and guard; the original fused scores are used only by the reused eligibility and application interface",
+  "evaluation": "97 old development/calibration records once; compare original baseline, previous fixed true-layout and permuted-layout Patch results; report exact pairs, new errors, already route-infeasible repairs, metrics",
+  "development_candidate_rule": "reuse at least one original route-infeasible error corrected, no new errors and no loss of Macro-F1 or mAP; also disclose mAUC and all class changes",
+  "scope": "no new model/GPU execution, no access to 122, formal Test, or mixed119, no parameter search"
+}

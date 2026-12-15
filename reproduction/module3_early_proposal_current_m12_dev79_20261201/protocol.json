@@ -1,0 +1,9 @@
+{
+  "scope": "Archived original MMC-AMD development79 only. No formal Test, training or image forward.",
+  "reference": "Current 610-record-chain module 1 and module 2, and their unchanged late old M3 counterpart.",
+  "early_proposal": "Use the same old M3 Patch head, 4-way eligibility, residual strength and flip-only rule on the archived output of module 1 before module 2 aggregation.",
+  "after_module_2": "If the early target is already the final M2 class, make no change. For all other proposals require the M2 top-two classes to be PCV and wet AMD. Use the early proposed PCV/wet score ratio and the M2 PCV/wet total probability. Retain both other M2 logits. Refuse if another class would win. Apply the unchanged OCT confirmation using M2's initial class, and protect M2 commitments using the unchanged flag.",
+  "decision": "The order change warrants attention only if it repairs at least one baseline error missed by the late candidate, has positive net correct versus late M3 with no newly harmed record relative to it, and holds Macro-F1 and mAP versus M1+M2. Report all outcomes independently of pass.",
+  "training": false,
+  "test": false
+}

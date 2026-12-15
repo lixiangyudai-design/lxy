@@ -1,0 +1,34 @@
+{
+  "fixed_at": "2026-11-14T14:50:07.480617+08:00",
+  "scope": "Fit488 cached loss components and zero-update derivative diagnostics only",
+  "model": "Unchanged97parameter route-conditioned residual; same initialization seed0",
+  "source_model_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_conditioned_residual_interface_20261114\\route_residual.py": "ca5a233588613cefa07f70a97c79b1efa40037809ced2217f21170736f874041"
+  },
+  "groups": {
+    "protect": "449 original-correct fit records",
+    "correct": "28 original-wrong score-line-feasible fit records",
+    "exclude": "11 original-wrong scalar-route-infeasible fit records"
+  },
+  "correction_loss": "Mean fused4class CE over correct28 only. No perclass weighting, no action classifier.",
+  "protection_loss": "Mean over protect449 and3 rivals of squared positive decrease in original true-minus-rival logit margin: relu(m0-m(theta))^2. Baseline margins detached; no new margin hyperparameter.",
+  "reduction": "Each component independent group mean, no weighted sum formed and no lambda chosen",
+  "zero_protection": "At exact initialization protection loss/gradient must be zero; gradient cosine undefined, never fabricate nonzero protection gradient. Assess directional margin changes and exact one-sided local quadratic coefficient along correction negative gradient.",
+  "direction": "d=-grad Lcorrection, analytic directional quantities only; no parameter perturbation or update",
+  "subgroups": "Perclass pcv5/wet23 and actionCFP27/OCT1 mean CE gradients for description only, not reweighted training",
+  "checks": [
+    "Finite gradients and no upstream gradient",
+    "Mask coverage disjoint/exhaustive",
+    "No gradient from either loss on excluded11",
+    "97parameters unchanged",
+    "Synthetic protection violation has a finite restoring derivative",
+    "All3 protected margins reported, no favorable-case selection"
+  ],
+  "no_model_encoder": true,
+  "no_optimizer": true,
+  "no_updates": true,
+  "no_122_selection": true,
+  "no79": true,
+  "no_Test": true,
+  "stop": "Save audit and limits, no training or automatic gradient projection"
+}

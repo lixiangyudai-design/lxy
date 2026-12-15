@@ -1,0 +1,10 @@
+{
+  "candidate": "Change only the relative weight of the two OCT slice logits, before the original fusion. Keep the native equal-mean OCT logits at the center.",
+  "formula": "For second-view weight w <= 0.5, OCT = (1-2w)*first + (2w)*native_mean. For w >= 0.5, OCT = 2*(1-w)*native_mean + (2w-1)*second. For other OCT counts, retain the original fused output exactly.",
+  "reason_for_native_midpoint": "The original check-point takes the mean in CLS feature space and then uses its native precision classification head. Direct averaging of archived slice logits need not be bitwise equivalent.",
+  "candidate_weights_second_oct": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "fixed": "Module 1 selected branch, original CFP logits and per-record fusion route. Four classes, same rule. No fitted network or label-dependent switch.",
+  "screen": "Use only weights other than 0.5 as revised candidates. On the verified in-sample training subset require correct count, Macro-F1 and mS2 at least equal to Module 1 and mAP greater than Module 1. On dev require correct count, Macro-F1 and mS2 strictly greater than Module 1 and mAP at least as high as original aggregation. Rank jointly passing configs by dev Macro-F1, then mS2, then mAP, then closeness to 0.5 and smaller w.",
+  "formal_test": "Load the previous formal Test cache once only if a configuration clears both screens. The formal split was used before. Treat it as repeated fixed-version evaluation.",
+  "evaluation": "Seven existing Softmax evaluation metrics on full cohorts, plus paired correction and new error counts overall and in the exact-dual subset. No new forward passes or parameter updates."
+}

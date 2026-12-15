@@ -1,0 +1,35 @@
+{
+  "fixed_at_utc": "2026-11-16T02:06:02.792491+00:00",
+  "authorization": "User continued the explicitly proposed same-class output restoration counterfactual",
+  "rule": "If argmax(anchor_logits)==argmax(candidate_logits), use COMPLETE original R2 logits; otherwise retain COMPLETE new-version logits",
+  "fallback": "Original R2, not anchor; no new softmax or probability averaging during construction",
+  "guard_inputs": "Two saved branch outputs and saved R2/new outputs only; labels absent from guard function",
+  "variants": [
+    "UNCONSTRAINED",
+    "UNCONSTRAINED_GUARDED",
+    "CONSTRAINED",
+    "CONSTRAINED_GUARDED"
+  ],
+  "subsets": [
+    "fit488",
+    "internal122"
+  ],
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "metrics": "Pinned single_label_metrics.py, Softmax mAP/mAUC and Macro P/R/F1",
+  "no_weight_fitting": true,
+  "no_threshold": true,
+  "no_parameter_updates": true,
+  "no_forward": true,
+  "no_original_images": true,
+  "no_DEV79": true,
+  "no_Test": true,
+  "no_GPU": true,
+  "no_auto_followup": true,
+  "limits": "Exploratory counterfactual on repeatedly used internal122; output stabilization is not independent innovation or reliability-learning evidence",
+  "script_SHA256": "315dde2e8d320cef681ac87ecb755eae724bbcc061e39a36cabd7bfc52c86a33"
+}

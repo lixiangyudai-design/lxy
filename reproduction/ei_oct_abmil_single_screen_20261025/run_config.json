@@ -1,0 +1,97 @@
+{
+  "seed": 0,
+  "max_optimizer_step_calls": 147,
+  "batch_size": 8,
+  "validation_steps": [
+    0,
+    147
+  ],
+  "feature_source": "reproduction/ei_oct_multi_instance_zero_train_20261025/layout_consistent_run",
+  "authoritative_input_SHA256": {
+    "train_per_OCT_CLS.npz": "91aaf7d2327f2f775d4d46f74ad5fb15c091a918adfb744f6234f059ae3aaf62",
+    "val_per_OCT_CLS.npz": "e51606a7078c3002d72a89f15a29a852b416da10a42d20750c05f892c058cfcd",
+    "single_view_reproduction.npz": "c98ac8dbda42d80551dfb0446c2c4f25726a578629f25c8004be18ac35b1fc15",
+    "source_checks.json": "c3130d72262fb5bfe27e1c0540d1960ac1b01d6159195fa245087f7f945b90a0",
+    "completed.json": "9f3f4c0f6e6d365196999eb43896a8edcd4310c2067df1e16b7762df388242bb",
+    "full_metrics.json": "2d402927f64ba2751bcc8f68f6facce34c95cfa179d0fc33999efaede5333957",
+    "ROOT:datasplit/mmc-amd_train_balance/anno.txt": "76588ccbe0ed0bad5f26884b9e1649b36bea35b58913fa4034ccd71922d3c888",
+    "ROOT:datasplit/mmc-amd_val/anno.txt": "f34aa5057fde07eada00489b521b400e15e83e8368ec81e777e21b28d376bc37",
+    "ROOT:datasplit/mapping_mmc-amd.json": "9fc45c30c3879610bb15652db5436d2e4f9d62eb6393e766e71994c627649f19",
+    "ROOT:nets/optimizer.py": "308e30de986607e597a1c98303be1f1baee17a0783c173e7fd9835595f4c8c0b"
+  },
+  "baseline_checkpoint_SHA256": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "baseline_state_SHA256": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "source_SHA256": {
+    "nets/ei_fusion.py": "5c6070a53761be256d7eed8606af9b34ea78b336494e94fb6fb43eb6d0019e82",
+    "nets/base_net.py": "bf403f2f82e524dec76e0f3bf1a3edd8839acaf1be405ca03114bd98cb956522",
+    "nets/processor.py": "13657eb37b87710f3b5eae7924191b896b0b49101b061b79de0e6bc978dadfa2",
+    "nets/models.py": "967afd8562013e6cf1ce85b7ea2f51eea218bdb19609ae44da70996d24620c64",
+    "nets/peft/mor.py": "9b316fb32714e5604b0a75680f42b2a28574a6d2f04740be80b5f9f4cc3897f2",
+    "data/dataset.py": "9c594d35ca595f20ae7a3ce9a1c4d5d99f64322dc5305b713cd69b3e920cc713",
+    "data/dataloader.py": "2a68af4a5826092bd7dfa1b914e1d0d03d4b02c4dbe65d2bbbe383520abffb37",
+    "data/augmentation.py": "26f07c1db8f980902fb6c717f7da92b2c8829ab3eca2ccf38c112154d739df72",
+    "reproduction/smsa_patch_adapter.py": "883aa490a478c53e9acfd123a6c947b2b9d8624c1be089f6f6147baffc7c0515",
+    "reproduction/ccf_residual_20261021.py": "6ae63533daa74e612a91937f5d35da9daf7c0ac270be8c238710dd00f1094299",
+    "reproduction/demo_metric_audit_20261022/single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "nets/optimizer.py": "308e30de986607e597a1c98303be1f1baee17a0783c173e7fd9835595f4c8c0b"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "optimizer_from_current_runtime_config": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    },
+    "batch_size": 8,
+    "loss_func": "ce",
+    "loss_params": {}
+  },
+  "inter_val": 147,
+  "warmup_steps": 147,
+  "schedule_total_steps": 7350,
+  "first_update_lr": 0.0,
+  "schedule_order": "original Optimizer.g_step then update_lr; fixed original50-epoch schedule,147-step screen ends at warmup",
+  "train_sampling": "original1168-row balanced anno.txt,292rows per class; DataLoader shuffle=True, generator seed0, num_workers0; repeat iterator for147th batch",
+  "unique_training_records": 610,
+  "train_features": "952 cached OCT CLS,768dim; deterministic frozen features; no augmentation or backbone updates",
+  "module_parameter_counts": {
+    "V.weight": 49152,
+    "V.bias": 64,
+    "w.weight": 64
+  },
+  "total_trainable_parameters": 49280,
+  "pool_compute_dtype": "float32; original frozen OCT head/evaluation BF16",
+  "loss": "original second-stage OCT auxiliary four-class CE, weight1; original multimodal detach unchanged; other frozen loss terms contribute no pool gradient",
+  "loss_is_final_fusion_CE": false,
+  "initialization": "w.weight zero; uniform weights; centered algebraically equivalent weighted sum for exact mean",
+  "gradient_preflight": "all gradients present finite; w and total nonzero; V zero initially expected; verify V nonzero after first effective update within147, no extra updates",
+  "gradient_interpretation_user_confirmed": true,
+  "formal_evaluation_only_at": [
+    0,
+    147
+  ],
+  "selection": "final147 only; step0 baseline not an alternate best; no intermediate val",
+  "acceptance": {
+    "mAP": "strictly greater than unrounded authoritative mean mAP (display94.3380%)",
+    "correct_count_min": 69,
+    "mS2": "at least unrounded authoritative mean mS2 (display91.2041%)",
+    "dry_recall_min": 0.8,
+    "pcv_recall_min": 0.85,
+    "disclose_all_corrections_and_harms": true,
+    "rounding": "printed baseline rounded; compare underlying exact baseline to preserve non-decrease definition"
+  },
+  "no_Test": true,
+  "no_search_or_extra_seed": true,
+  "no_automatic_retry_or_budget_extension": true,
+  "server_remains_on": true
+}

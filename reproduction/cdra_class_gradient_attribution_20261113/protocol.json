@@ -1,0 +1,50 @@
+{
+  "scope": "Read-only TRAIN-only autograd attribution at fixed CDRA0 and147; no optimizer/update/79 arrays/Test",
+  "states": [
+    0,
+    147
+  ],
+  "primary_precision": "original CUDA BF16 frozen head readout, CDRA FP32",
+  "secondary_precision": "CUDA FP32 readout sensitivity reference, not required to equal BF16 logits",
+  "unique_records": 610,
+  "balanced_rows": 1168,
+  "class_rows": [
+    292,
+    292,
+    292,
+    292
+  ],
+  "class_loss": "L_c=sum_i multiplicity_i * 1[y_i=c]*CE_i /292; actual balanced L=sum_c L_c/4",
+  "routing_gradient": "Preserve original stop-gradient through route; never replace weights or fit reliability",
+  "gradients": "autograd.grad only, existing original frozen heads+median; no backward or optimizer",
+  "parameter_groups": [
+    "CFP_residual",
+    "OCT_residual",
+    "shared_bottleneck",
+    "all_parameters"
+  ],
+  "class_dominance": "norm and RMS plus signed dot((G_c/4),G_total)/||G_total||^2; signed shares may be negative or exceed1",
+  "axes": [
+    "CFP_dry_minus_wet",
+    "OCT_native_dry_minus_wet",
+    "OCT_corrected_dry_minus_wet",
+    "OCT_corrected_pcv_minus_wet"
+  ],
+  "axis_definition": "Q_axis,k is unique-record mean branch margin for actual true class k; H=grad_theta(Q)",
+  "projection": "-dot(H_axis,k,G_c) is local first-order direction per unit gradient-descent scale, not an executed step; balanced class contribution=projection/4",
+  "direct_feature_projection": "-dot(grad_updated_CLS(Q_axis,class),grad_updated_CLS(L_class)): exact local autograd direction if output features were independent; no feature update is executed",
+  "loss_observation": "Rebuild identical fused logits from returned FP32 CFP and corrected OCT tensors to observe score gradients; require exact logits and parameter-gradient equality with original fusion_for_loss",
+  "gradient_identity_atol": 1e-07,
+  "forward_equality_atol": 0,
+  "initial_zero": "Shared actual gradient and gradient cosine undefined at zero output weights; never invent a nonzero initial shared gradient",
+  "momentum_and_decay": "Read saved endpoint optimizer buffers for context; task gradients exclude weight decay. Existing SGD trajectory cannot be decomposed by fixed endpoints alone.",
+  "no_causal_ablation": "No structure, route, loss or checkpoint modifications; cannot prove whether architecture caused amplification without a matched control",
+  "no_training": true,
+  "no_backward": true,
+  "optimizer_instances": 0,
+  "parameter_updates": 0,
+  "no_79_data_arrays": true,
+  "no_Test": true,
+  "no_encoder_forward": true,
+  "stop": "Stop on source/equivalence/nonfinite failure; save all results then stop, no new module or training"
+}

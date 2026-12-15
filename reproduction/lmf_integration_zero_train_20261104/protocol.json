@@ -1,0 +1,37 @@
+{
+  "scope": "LMF and matched MLP zero-update GPU interface verification; frozen paired TRAIN cache preparation",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "seed": 0,
+  "LMF_rank_probe_only": 4,
+  "LMF_parameters": 24616,
+  "MLP_hidden_probe_only": 16,
+  "MLP_parameters": 24660,
+  "model_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "configuration_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "resume_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+  "train_OCT_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_single_screen_20261103/current_train_CLS.npz",
+  "val_OCT_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/current_val_CLS.npz",
+  "validation_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/initialization_outputs.npz",
+  "components_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/ei_ce_drift_component_diagnostic_20261101/BASELINE_components.npz",
+  "operations": [
+    "source/checkpoint/hash verification",
+    "reuse previously extracted OCT; one frozen standard forward per TRAIN batch for CFP",
+    "check all610 first-OCT features exactly against reused cache",
+    "reproduce79 baseline single and mean logits",
+    "GPU FP32 and BF16-autocast head shape/finite TRAIN-only CE gradients",
+    "hash original and new head states unchanged; stop"
+  ],
+  "train_preprocessing": "Official deterministic eval preprocessing; same batch8 and record order as cache; balanced rows retained as index mapping only",
+  "feature_provenance": "TASK-FITTED TRAIN features, not OOF; val reused development only; not patient-independent",
+  "optimizer_instances": 0,
+  "parameter_updates": 0,
+  "new_head_validation_metrics": false,
+  "no_Test": true,
+  "no_dependency_install": true,
+  "no_automatic_training": true
+}

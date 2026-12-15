@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-15T06:19:01.102602+00:00",
+  "scope": "Four predeclared fixed arithmetic interventions of existing outputs; diagnostic only, never candidate selection",
+  "mask_definition": "Masks depend only on saved adopt action and equality of anchor/proposal argmax, never true labels",
+  "groups": {
+    "A_KEEP": "all anchor outputs",
+    "B_CLASS_CHANGING_ONLY": "apply saved adopt action only where anchor/proposal predicted classes differ",
+    "C_SAME_CLASS_ONLY": "apply saved adopt action only where anchor/proposal predicted classes agree",
+    "D_FULL_SELECTOR": "exact saved200-step selector outputs"
+  },
+  "analysis": [
+    "full and classwise probability metrics",
+    "corrections/new errors",
+    "marginal shifts and interaction; no additive AP assumption"
+  ],
+  "subsequent_control": "Exactly uniform random subset with same adopt count per subset, analytical finite distribution of net correct-count gain; no new random training seeds",
+  "control_scope": "Correct-count control only; random mAP/AUC distribution NOT_RUN, no Monte Carlo",
+  "metric_convention": "Softmax class probabilities, Macro Precision/Recall/F1",
+  "limitations": [
+    "repeated122 internal, not independent",
+    "upstream in-sample610",
+    "counterfactual outputs not new deployed methods",
+    "descriptive conditional random benchmark, not confirmatory significance"
+  ],
+  "forbidden": [
+    "training",
+    "model forward",
+    "autograd",
+    "optimizers",
+    "new thresholds",
+    "new learned rules",
+    "DEV79",
+    "Test",
+    "replace baseline",
+    "choose best diagnostic arm"
+  ]
+}

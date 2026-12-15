@@ -1,0 +1,8 @@
+{
+  "status": "FIXED_BEFORE_REPLAY",
+  "scope": "Local modification to module 2 existing OCT score readout. Reuse the existing centered median and native mean, all existing branch scores, model and original per-record route.",
+  "only_change": "For K=2 with the two slice OCT top-1 predictions opposite members of the PCV/wet pair, compute d0,d1 as PCV-wet logits of sorted first and second view. Keep factor r=abs(d0+d1)/(abs(d0)+abs(d1)). Replace only the existing aggregate OCT PCV-wet margin d with d0 + r*(d-d0). Preserve OCT PCV/wet logsumexp and the other two OCT logits. Feed resulting OCT class scores to the original route. Use safe no-op if margins tie, degenerate or already unchanged.",
+  "minimality": "This is cancellation-dependent damping of the existing residual from first view to module-2 margin. There is no reliability prediction, threshold fitting, classifier or new feature input. K=1, K>=3, dual records outside the target top-1 conflict and their complete logits remain exact.",
+  "comparison": "Existing module 2 mean+centered median versus same module 2 with its dual-view correction. Replay calibration97/development122 (390-record chain) and historical holdout122 (488-record chain) and original dev79 as separate diagnostics. No training, model forward or Test.",
+  "acceptance": "No new wrong record relative to module 2, retain every module-2 correction over native first-view baseline where supplied, no worsening in either target direction or either target-class AP per cohort, and at least one correction. Otherwise stop this fixed change."
+}

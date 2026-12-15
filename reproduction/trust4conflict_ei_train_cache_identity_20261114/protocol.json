@@ -1,0 +1,29 @@
+{
+  "scope": "Read-only TRAIN cached zero-initialized referral identity only",
+  "unique_records": 610,
+  "batch_size": 8,
+  "baseline": "Original EI+MSRA+multi-OCT mean+centered-median second module, no learned CDRA residual; native authoritative step0 scores",
+  "new_head_inputs": "Existing paired_train_CLS cfp and oct_mean, not CPU reconstructed mean; native cached CFP and second-module-corrected OCT scores",
+  "compute": "CPU FP32 referral; cached original CUDA BF16 branch scores stored FP32; no encoder or original head forward",
+  "strict_identity_tolerance": 0,
+  "checks": [
+    "Pinned SHA",
+    "IDs labels counts offsets official train annotation order",
+    "Cached step0 vs baseline raw arrays",
+    "Recompute median from actual saved per-image scores",
+    "Cache baseline arithmetic exact before adding referral",
+    "Trust0.5 route/logits/probabilities/argmax exact per record",
+    "Parameters and source hashes unchanged"
+  ],
+  "allowed_nonidentity_diagnostic": "CPU recomputed mean vs existing cached mean discrepancy reported only; not used to replace cached features or relax logit comparison",
+  "source_code_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_ei_isolated_interface_20261114\\ei_bilinear_referral.py": "4342624c22deaa43c795c20baa290eae63f0ab2812630b77591ab716a26e0087",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_ei_isolated_interface_20261114\\median_readout.py": "bebb5ae8fa9ccfcf2823b5d58a8d6f4f1502b225a4157056ab744ae970e3157a"
+  },
+  "no_updates": true,
+  "no_autograd": true,
+  "no_validation79": true,
+  "no_Test": true,
+  "stop_on_mismatch": true,
+  "no_auto_training": true
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "One frozen transfer of the already evaluated early-proposal rule to the original MMC-AMD formal Test79, explicitly requested on 2026-12-01",
+  "variants": ["unchanged M1+M2", "unchanged late old M3", "locked early proposal plus unchanged late confirmation"],
+  "operation": "Import the exact development transfer function and old candidate, rebuild current M2 from the archived Test cache, and verify exact historical baseline and late output before scoring. No variant changes or selection on Test.",
+  "metrics": "Existing seven single-label metrics with Softmax and paired changes against both reference variants",
+  "test_history": "Originally designated Test, previously used in project evaluation, error analysis and M2 selection. This replay is exploratory.",
+  "new_model_forward": false,
+  "training": false
+}

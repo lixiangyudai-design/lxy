@@ -1,0 +1,18 @@
+{
+  "question": "With the frozen EI plus module one, do second-stage OCT CLS tokens from blocks 9 through 11 provide a better residual correction than the final CLS?",
+  "arms": {
+    "A_FINAL": "A zero-initialized 768-to-4 linear readout on the mean of the final postnorm OCT CLS across the same candidate images.",
+    "B_CROSS": "A zero-initialized 768-to-4 linear readout on the same image mean, after averaging the normalized CLS from one-based blocks 9, 10 and 11 for each image."
+  },
+  "held_fixed": "Current EI weights, INT, candidate order, both original classification branches, original routing weights and module one's equal probability average. Add only the new second-stage OCT logits scaled by the fixed OCT route weight to the recorded EI_mean logits in FP64.",
+  "fit": "390 upstream unique records, deterministic evaluation image transforms. Standardize each input feature using fit-only mean and std floored at 1e-6. Fixed unweighted four-class cross-entropy and L2 regularization of the linear matrix, coefficient 0.01 on half the squared L2 norm, no bias penalty. Full-batch L-BFGS-B from zeros, max 200 iterations for both arms, no tuning or model selection.",
+  "evaluate": "Same fixed 122 train-excluded records already used during development. Preserve frozen module one, compare B to both module one and A. Report paired changed cases, full metrics, all recalls and PCV vs wet errors. Any claimed priority requires B to have more correct classifications than both, with no PCV/wet recall or mAP reduction against either.",
+  "equivalence": "Hook-on versus hook-off must reproduce bitwise identical scores and routing on the same runtime. Zero readout must preserve the exact module one probabilities. Before fit or real comparison, verify historical reference SHA256 and ID/labels/candidate counts, and same module one predicted class for each of the 122 records. Record floating-point differences relative to the historical RTX 3090 CUDA BF16 output.",
+  "original_checkpoint_SHA256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+  "historical_122_SHA256": "44a408a542c1769358d13605d6c93e5432c1dc09c2361a789b8beb54b038cdb3",
+  "split_SHA256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "INT_changed": false,
+  "EI_updates": false,
+  "Test": false,
+  "patient_independence": "UNKNOWN"
+}

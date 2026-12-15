@@ -1,0 +1,14 @@
+{
+  "purpose": "Within MMC-AMD, ask whether local OCT evidence retained in original pixels helps beyond the same field of view after the existing 448x448 resize.",
+  "records": "97 fixed development records. 122-record development holdout and formal Test are untouched.",
+  "baseline": "Frozen EI + module one, all original OCT candidates, first-stage OCT and second-stage mean CLS. Original fixed 50/50 probability combination.",
+  "geometry": "For each native B-scan, take a centered square of side min(448, native width, native height). Both arms formulate the same window on the original coordinate grid and output 448x448 through the current EI transform.",
+  "low_detail_control": "Resize the full original B-scan to 448x448 with the original EI resize, then bilinearly resize back to the original grid and take the fixed window.",
+  "native_detail": "Take the same fixed window directly from the original pixels.",
+  "readout": "Keep first-stage anchor, INT, CFP and the module-one baseline routing weights. Mean across the local OCT CLS vectors, equally average local mean and baseline full-slice mean, then reuse the original frozen second-stage OCT head. Compose the final logits with the original route and use module one's original probability combination.",
+  "gate": "Baseline scores must reproduce the archived 97 records bitwise. Native detail merits the subsequent trained matched comparison only if it improves correct count versus the matched low-detail arm without degrading PCV or wet recall, while also exceeding baseline correct count and preserving both target recalls and mAP.",
+  "data": "Do not select windows or tune parameters using labels. Keep fixed labels and IDs, report correct count, gains and losses by class, macro metrics, and both directional PCV/wet confusions.",
+  "training": false,
+  "Test": false,
+  "external": false
+}

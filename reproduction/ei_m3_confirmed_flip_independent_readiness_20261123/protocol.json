@@ -1,0 +1,22 @@
+{
+  "authority": "Locked after 97/122 retrospective study and before any eligible new cohort scoring",
+  "model": "Reuse frozen 390-record EI + MSRA + centered median with the exact previously fitted permuted-layout Patch readout",
+  "prediction": "Run base and fixed prior flip-only candidate. Among PCV/wet flips, accept iff at least one original per-slice OCT logit for the proposed class strictly exceeds the original class. Other rows remain exact original score rows. No new parameters.",
+  "arms": [
+    "base",
+    "prior flip-only Patch writeback",
+    "frozen slice-confirmed writeback"
+  ],
+  "intake": {
+    "inputs": "paired color CFP and OCT, credible labels separating PCV from non-PCV wet AMD, stable patient and eye/exam identifiers, explicit source and preprocessing",
+    "use": "one zero-shot paired evaluation of a new cohort, with no model or threshold selection",
+    "evaluation": "Preserve all four outputs and the original Softmax; do not relabel out-of-share diseases as normal; if only PCV/wet cohort available, report each disease recall/AP/AUC and complete four-output confusion; reserve four-class macro claims for a complete cohort; report repairs, harms and missed useful flips with patient-cluster uncertainty where IDs available",
+    "interpretation": "Compare with baseline for net additional correct, PCV/wet recall, mAP and mAUC; compare with previous writeback for accepted repairs and prevented harms. Treat any new harm or reduction in either class recall as failure of the strict protection screening."
+  },
+  "pinned_parent_assets": {
+    "ei_m3_slice_supported_flip_audit_20261123/protocol.json": "d63fcafbd5471940caeedbdeea8ac5dd5618aded17225ac62644046fe45128b4",
+    "ei_m3_spatial_evidence_matched_20261123/fit_sealed.json": "aea76417872aae524e00a2974f28fb922a0a89c21a0611338d46c4a367b06e43",
+    "ei_correction_calibration_protocol_20261118/split_execution.json": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+    "ei_m3_flip_only_holdout122_20261123/protocol.json": "9db2844959b2f745380307b2208977d4e74a6fa5ee16fe33b862faaadaf6e8a0"
+  }
+}

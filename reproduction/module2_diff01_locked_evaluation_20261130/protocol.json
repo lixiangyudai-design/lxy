@@ -1,0 +1,20 @@
+{
+  "scope": "One offline replay of the archived Diff-01 head on the original development and formal MMC-AMD Test caches.",
+  "reference": "Same improved module 1 plus original module 2 aggregation. The revert action returns the four improved module 1 logits.",
+  "guard": "Exactly two OCTs individually predict PCV and wet AMD, and the aggregate and fallback predict opposite members of the same pair.",
+  "head_decision": "Compute the archived StandardScaler and Ridge prediction for eligible records only. Revert when the score is strictly greater than zero.",
+  "data": {"development79": "val", "formal_test79": "test"},
+  "new_training_or_tuning": false,
+  "prior_test_use": true,
+  "pinned_files": {
+    "module2_diff01_pilot_20261130/receipt.json": "dd69a3c263bf7112544ad65303a71b0994275a59d553e491f465d0d6de2cae0b",
+    "module2_diff01_pilot_20261130/fit_and_score.py": "82f5be4727e08e70ac2d44baedd06cd28c642e3b8e24aa1a94265c84d05ecb7f",
+    "module2_diff01_pilot_20261130/development_predictions.csv": "63ec9486e9ac3133fafd1380768f69a5491183c90f73cd9541e4683953d47c1e",
+    "module2_fixed_dual_conflict_test_20261130/receipt.json": "6d44edf432c5d4b992abeefb21242e06d119632116aa1f419e97ea5b1ac41396",
+    "module2_fixed_dual_conflict_test_20261130/per_record.csv": "9233be7d27a150a4b3ffff6a49d3d0ec8769545c0238911d95d06f264591792b",
+    "ei_improved_three_module_factorial_20261130/verified_remote/completed.json": "2031395032dfd7f785ccc36c45649bd058227af38ba9c0e6427fff0503cf6fc3",
+    "ei_improved_three_module_factorial_20261130/verified_remote/development79.npz": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+    "ei_improved_three_module_factorial_20261130/verified_remote/formal_test79.npz": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+    "msra_extra_oct_selector_formal_20261128/test_protocol.json": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96"
+  }
+}

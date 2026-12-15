@@ -1,0 +1,5 @@
+role,scope,total,repairs,harms
+calibration_ids,before_confirmation,4,2,2
+calibration_ids,after_confirmation,1,1,0
+development_ids,before_confirmation,7,2,5
+development_ids,after_confirmation,2,1,1

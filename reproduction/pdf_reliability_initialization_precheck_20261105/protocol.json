@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-05T20:13:53.231434+08:00",
+  "paths": {
+    "train_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_train_CLS.npz",
+    "val_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_val_CLS.npz",
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz",
+    "feature_provenance": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\feature_provenance.json"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "seed": 0,
+  "device": "CPU",
+  "precision": "FP32",
+  "predictor": "two independent Linear(768,1)+Sigmoid; zero weight/bias initialization",
+  "parameters": 1538,
+  "feature_scaling": "None, original raw cached CLS; OCT mean CLS predicts robust OCT branch TCP",
+  "targets": "Softmax frozen CFP/robust OCT logits at TRAIN true class only",
+  "loss": "mean squared error averaged over two branch TCPs; follows PDF paper equation30 rather than pinned source L1",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0
+  },
+  "updates": 200,
+  "batch": "full fitting subset488 records",
+  "checkpoint": "endpoint200 only; no best/early stopping or scan",
+  "split": "Reliability-head internal record holdout; upstream EI/MSRA saw these records, not whole-pipeline OOF, not patient-independent",
+  "developer79": "initialization equivalence only; no trained-head forward or trained fusion evaluation",
+  "initial_adapter": "positive relative TCP modulation of old Bx2 route, algebraic difference form exact at TCP=.5; not original full PDF fusion",
+  "criteria": {
+    "identity": "all610 TRAIN and79 DEV native baseline logits bitwise equal at zero initialization; original cached scores/route unchanged",
+    "gradients": "MSE and fusion CE both reach each head with finite nonzero norms; no precheck update",
+    "target_learnability": "both head holdout MSE strictly below respective fitting-subset constant-mean TCP baselines",
+    "relative_usefulness": "on internal holdout exactly-one-correct cases, predicted-TCP selection strictly better than always-OCT and maximum-Softmax selection; exploratory, not significance"
+  },
+  "limits": [
+    "Internal holdout upstream task-fitted, not OOF",
+    "Patient mapping UNKNOWN",
+    "Dry19 fitting source lacks wrong branch examples",
+    "No claim of current79 benefit or independence",
+    "Positive route modulation does not guarantee decision preservation after learning",
+    "No original PDF full-replication or new innovation claim"
+  ],
+  "real_fit_runs": 1,
+  "no_test": true,
+  "no_gpu": true,
+  "no_original_model_forward": true,
+  "no_original_parameter_updates": true,
+  "no_search": true,
+  "stop": "Stop after qualification; no full classification training or79 endpoint evaluation"
+}

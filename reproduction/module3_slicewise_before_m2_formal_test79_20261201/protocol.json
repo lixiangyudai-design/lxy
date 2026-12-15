@@ -1,0 +1,9 @@
+{
+  "scope": "Apply the locked selective slice-wise developer variant once to the original MMC-AMD formal Test79 archived cache.",
+  "comparison": ["same-chain original EI", "current modules 1+2", "current modules 1+2 plus old case-level module 3", "module 1 plus selective slice-wise module 3 then current module 2"],
+  "transfer": "Keep the exact old Patch scaler, weights, slice selection, unit correction strength, original routing and K-dependent aggregation. Require exact score replay on all 79 development records and historical Test references before reporting Test results.",
+  "outputs": "Seven metrics, per-class results, per-record and per-slice changes, paired correct-to-wrong, wrong-to-correct, and two-way PCV and wet AMD confusion.",
+  "analysis_role": "Fixed comparison. This Test has been used for prior diagnosis and M2 version selection. Patient independence is UNKNOWN.",
+  "training_or_image_forward": false,
+  "test_tuning": false
+}

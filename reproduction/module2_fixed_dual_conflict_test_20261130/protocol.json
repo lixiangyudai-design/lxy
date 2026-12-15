@@ -1,0 +1,15 @@
+{
+  "fit": false,
+  "change": "Module 2 fixed fallback; Diff-01 head off",
+  "updates": 0,
+  "cohorts": [
+    "original development 79",
+    "original formal Test 79"
+  ],
+  "pilot_receipt_sha256": "dd69a3c263bf7112544ad65303a71b0994275a59d553e491f465d0d6de2cae0b",
+  "apply": "Exactly two OCT slices with PCV and wet AMD top-1 individually; module1 and aggregation predictions disagree between the same two classes. Return the four frozen module1 logits on those rows; preserve aggregation elsewhere.",
+  "data_sha256": {
+    "formal_test79.npz": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+    "development79.npz": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7"
+  }
+}

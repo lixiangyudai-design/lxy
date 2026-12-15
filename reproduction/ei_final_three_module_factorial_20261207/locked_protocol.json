@@ -1,0 +1,26 @@
+{
+  "scope": ["original development79", "original formal_test79 post hoc factorial"],
+  "combinations": ["000", "100", "010", "001", "110", "101", "011", "111"],
+  "module1": "Use the final M1 frozen selector to choose the archived branch. When off use the original EI branch.",
+  "module2": "Use the final multi-OCT score aggregation, centered median correction except for exactly three OCTs, with the input branch determined by M1. When off use that branch's archived single-view fused logits.",
+  "module3": "Use the sealed RetFiner four-class head and 48% probability blend, followed by the frozen PED region confirmation and fixed PCV-to-wet protection. Positions vetoed by either rule restore all four pre-M3 logits.",
+  "test_execution": "Only the union of wet AMD to PCV changes across the four M3 arms needs fresh regional evidence. PCV to wet AMD always reverts under the final protection. No other frozen feature inference and no training.",
+  "provenance": {
+    "development_cache": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+    "test_cache": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+    "test_retfiner_scores": "ea2bda4646f12194bcb8c358ff02703d361d81de246c47b7cd79f2d19e825d06",
+    "dev_retfiner_scores": "b3d9846ee54430c19fcc96eccf929caa09dc091f73030e974f96fa677877b592",
+    "dev_protected_metrics": "4405a958d2168f56b0be0fbfa140f2d58eaf8ae1f4b22e07d69e4b927e1ec1f6",
+    "dev_roi_final_scores": "ce40155f00710c35ba2f6a42f91e7f86cd6f6e4090febd21242f368609b4f6b4",
+    "dev_roi_scores": "f44c6a04ee3f4fd1dce214f110efec4f1a50de3e3ac633e810c508ff38f03287",
+    "test_protected_scores": "0f5cdc35757b935e6de1088f8137c4888073c9712048443aa39de69d49def6a3",
+    "pcv_protection_rule": "c2383497f18feea3c8849cb37eb3021ec9820d772ba7a6a459a2ad9cf55db5df",
+    "sealed_fit": "13d9df52ace74c5087aefd4d0a39d0862f6404f9f21a83bbbf7e60aa6aa6dd87",
+    "region_head_sha256": "37f4810f3f88611049ea46a27b45092724ba913c86b4610ae445eb1897a3e216",
+    "score_development_source": "f59890deb4dfdd49bd3639a2c5e85086c79b6ce4dae54b3534b88a25201c319b",
+    "score_matrix_source": "70305190c64a70e675fd2dc06deb143b43d5d8f69af8b4b09116dae1e2c2e0b7",
+    "region_inference_source": "b8d5d1a13a812209b83804ecac2119d0cd8115fb9d42eee6dc5eea25649f4eef"
+  },
+  "retfiner_weight": 0.48,
+  "history": "The formal Test has already informed the final PCV-protection rule. All eight formal Test arms are post hoc. Patient independence is unknown. The full archived solution must reproduce exactly and is not overwritten."
+}

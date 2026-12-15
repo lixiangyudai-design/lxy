@@ -1,0 +1,13 @@
+{
+  "question": "Does case-paired PCV-versus-wet ordering improve separation rather than shifting both groups together?",
+  "model": "Original EI checkpoint with all-OCT mean, frozen; existing top16 gate, exact identity initialization",
+  "fit": "Only the 390 upstream records and the exact existing 147-step balanced schedule",
+  "paired_score": "PCV minus wet final fused logits, unchanged forward; detach the routing weight for supervision",
+  "loss": "Original OCT cross-entropy plus alpha times mean softplus(wet score minus PCV score) over all PCV/wet pairs in each fixed batch; zero when a class is absent",
+  "alpha": "One training-only coefficient fixed by matching the two loss gradient norms at step zero, averaged over the existing schedule",
+  "admission": "At equal parameter-step length, the combined gradient must improve mean PCV/wet separation at both fixed checkpoints relative to original OCT CE, and reduce the adverse wet shift at initialization and adverse PCV shift at the old endpoint",
+  "budget_if_admitted": "One gate-only run with the original optimizer, seed, same batches and 147 steps, starting from step zero",
+  "evaluation_if_admitted": "Existing 97 only at step zero and the fixed endpoint; use original EI mean and prior top16 as comparators; report pairwise AUC, mAP, class recalls and changes",
+  "development122": false,
+  "Test": false
+}

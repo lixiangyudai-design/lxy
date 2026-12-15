@@ -1,0 +1,63 @@
+{
+  "created": "2026-11-10T09:13:42.252830+08:00",
+  "objective": "Conditional increment from pre-classifier Patch cross-channel relations, not4score covariance or new aggregation",
+  "seed": 0,
+  "arms": [
+    "GLOBAL",
+    "MEANVAR",
+    "OLD4",
+    "CROSS",
+    "SHUFFLED_CROSS"
+  ],
+  "train_raw_cache_SHA256": {
+    "train_CFP_patches.npy": "1a2a1eaff05b1ae9575d6ec0f44bf94bf7102eceac4e09029b41e0df00374eca",
+    "train_OCT_patches.npy": "830f4709a77bf67e88bc5e63ce8abfe10a1c4d6e4f5372058844a9ab1a1be4d2",
+    "train_metadata.npz": "4c2ce701517c0a9dd8428f7fe29a79038667a628ebf2f414aab15fe75bfc7776"
+  },
+  "old_local_SHA256": "c112980b682d39edd74ac33ff1eed1392911b5893122339abca48f8cc0597199",
+  "global_reference_SHA256": "f00d2f563a4e6f827961ddd4991ee394314591b6e2a20e76aff0e65f38ed1976",
+  "frozen_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "cache_shape": "CFP610x1024x768;OCT952x1024x768;postnorm, excludeCLS/register/INT; nativeBF16castFP32",
+  "projection": "Frozen Gaussian QR768to7 permodality seeds0/1; no fitting/no channel search",
+  "MEANVAR": "7projected means +7population variances perimage;28record features across2modalities",
+  "OLD4": "Reuse exact original centered4score means+10cov permodality from aligned old cache;28record features",
+  "CROSS": "21strict-upper offdiagonal cov of same7channels, fixed Gaussian QR21to14 seed2;28record features",
+  "SHUFFLED_CROSS": "Independently permute1024patch positions per projectedchannel within eachimage; seedSHA256 of fixedprefix+modality+imageindex. Preserve marginalmeans andvariances; destroy coactivation up to samplingnoise. Same21to14sketch.",
+  "aggregation": "CFP single; OCT descriptor equalmean over originalcandidateimages. Never mix patches acrossrecords/images",
+  "common": "All1536globalCFP+OCTmeanCLS unchanged; auxiliary28;zerohead Linear1564to4 addedto frozenbaseline",
+  "capacity": "6260nominal each;GLOBAL has6148effective;OLD4 centered projections algebraically redundant; report empirical auxiliaryrank. CROSS/SHUFFLED are primary capacity-matched contrast;noequal-effective-capacityclaim for all.",
+  "fit": 488,
+  "internal": 122,
+  "training": {
+    "steps_each": 50,
+    "total_steps": 250,
+    "batch": 32,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "loss": "0.5*inversefitclasscountweightedCE",
+    "schedule": "same old200x8 grouped4to50x32",
+    "endpoints": [
+      0,
+      50
+    ],
+    "selection": "fixed50;nointermediatevalidation"
+  },
+  "normalization": "Fit488onlyFP64stats/std floor1e-8uses1;FP32features;same globalstats",
+  "gate": [
+    "CROSS correct andMacroF1 strictly above frozenbaseline,GLOBAL,MEANVAR,OLD4,SHUFFLED",
+    "mAP,mS2,eachclassrecall >=frozenbaseline"
+  ],
+  "no79": "No new79candidate evaluation in this run, even if internal passes;stop forreview",
+  "no_Test": true,
+  "no_model_forward": true,
+  "no_gpu_task": true,
+  "no_original_update": true,
+  "no_extra_budget": true,
+  "limits": [
+    "Single locked7Dprojection and14Dsketch may miss other relations;failure scoped",
+    "122onlynewheadholdout;upstream trained610;notOOF",
+    "19unique dry,4internal dry;patientmappingUNKNOWN",
+    "no lesionrelation ororiginalinnovation claim"
+  ]
+}

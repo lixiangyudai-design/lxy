@@ -1,0 +1,23 @@
+{
+  "fixed_at_utc": "2026-11-15T07:01:09.156576+00:00",
+  "scope": "Transferability of existing CFP/OCT output actions as supplementary fit-only supervision",
+  "deployment_action_unchanged": "PROTECTED_ANCHOR versus fixed SCORES_PLUS_CLS_RAW",
+  "supplementary_actions": [
+    "existing CFP_scores vector",
+    "existing corrected_OCT_scores vector"
+  ],
+  "action_choice_reason": "Already declared two branch outputs; no new weights, temperatures or grids",
+  "previously_known_counts": "CFP25 helpful47 harmful, OCT1 helpful10 harmful; this audit examines transfer and duplicate records",
+  "data": "Compute only on locked fit488; internal122 and79/Test arrays not evaluated",
+  "comparison": [
+    "source action gain versus actual fixed-candidate gain",
+    "predicted transition and route direction",
+    "same-case endpoint magnitude and class changes",
+    "record duplication and supervision object consistency"
+  ],
+  "no_new_prediction_policy": true,
+  "no_training": true,
+  "no_new_threshold": true,
+  "no_action_weight_fitting": true,
+  "no_auto_followup": true
+}

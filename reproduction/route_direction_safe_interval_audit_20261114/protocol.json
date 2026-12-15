@@ -1,0 +1,16 @@
+{
+  "scope": "Exact continuous score-line boundary audit along three previously saved fixed direction vectors; fit488 only",
+  "primary_direction": "Previous NONE__EVERY_CORRECTION_RECORD_NONINCREASING_CE LP direction",
+  "fixed_references": ["Previous ordinary negative correction gradient", "Previous NONE__GROUP_MEANS_ONLY LP direction"],
+  "direction_changes": 0,
+  "hidden_features": "Use previous saved initialization H with bias column; no reconstruction, no network forward or backward",
+  "ray": "delta_i(t)=t*H_i*d for t>=0; mathematical last-layer ray with hidden constants fixed. w_i(t)=sigmoid(log(gF_i/gO_i)+delta_i(t)). Positive original route row sum is preserved and does not affect argmax.",
+  "class_interval": "Exact rational inequalities in w for true-class argmax using frozen original branch scores. Lowest class index wins ties: strict inequality against lower-index rivals and non-strict against higher-index rivals.",
+  "baseline_check": "Cached original argmax and rational score-line argmax at original normalized route must agree for every fit record, otherwise stop.",
+  "protection": "All449 original-correct records must remain correctly classified, not require every margin to remain unchanged",
+  "question": "Compare first true-class entry boundary of originally wrong records with first exit boundary among449 protected records. Report all per-record intervals and overlap; never choose/apply a step.",
+  "no_search": "No step grid, no best step selection, no new direction optimization, no parameter fit, no validation selection, no classification-metric sweep",
+  "precision": "Fraction for branch-score class intervals and baseline argmax; Float64 logs for t boundaries along already saved Float64 directions. Not CUDA BF16 execution or finite-precision deployment safety proof.",
+  "endpoint_rules": "Retain open/closed endpoints, distinguish positive-width overlap from singleton boundary-only overlap. Do not count such isolated ties as a robust correction window.",
+  "stop": "Save audit and independent scalar-boundary check, no model update, no training, no DEV79, Test or internal122. No additional directions after results."
+}

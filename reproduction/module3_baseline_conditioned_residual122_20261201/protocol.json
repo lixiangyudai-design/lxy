@@ -1,0 +1,7 @@
+{
+  "goal": "Improve the complete module 1 + 2 + 3 pipeline over modules 1 + 2, keeping the original ordering.",
+  "fixed_comparison": "Same two standardized inputs and three coefficients including bias for both new heads. Inputs are the old frozen Patch score and existing frozen EI OCT global head PCV-minus-wet logit margin. Standalone control fits disease class directly. Candidate uses the original fused PCV-minus-wet score as a fixed offset and trains only the residual.",
+  "fitting": "Only the 61 eligible PCV/wet records in the historical 97 cohort, where the frozen upstream did not see these records. On the 61, eligibility requires these two classes at the top of historical M2. Class-balanced with sum of weights 61, L2 C=1 on the two slopes, unpenalized intercept, zero start, fixed L-BFGS. Seal both before loading any 122 prediction keys.",
+  "inference": "Keep legacy strength 1, top-two eligibility, pair probability mass, flip-only, native slice confirmation, and M2 commitment protection. Use the same writeback for both heads. Primary reference is matching historical M1+M2 without any M3; old M3 is a secondary reference. Report all seven metrics, two target directions, repairs and harms without searching weights or thresholds.",
+  "scope": "Historical frozen 390-record upstream chain and the same previously examined 122-record holdout. No transfer to current 610-chain checkpoints or official Test. Patient independence unknown. No model forward or backbone training."
+}

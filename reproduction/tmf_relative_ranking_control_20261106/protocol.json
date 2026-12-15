@@ -1,0 +1,52 @@
+{
+  "created": "2026-11-06T09:21:26.691682+08:00",
+  "paths": {
+    "previous_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_class_identity_paired_control_20261105\\predictions_TRAIN_source_only.npz",
+    "previous_completed": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_class_identity_paired_control_20261105\\completed.json",
+    "previous_verification": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_class_identity_paired_control_20261105\\verification_and_review.json",
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz",
+    "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\split_locked.json",
+    "previous_model": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_class_identity_paired_control_20261105\\model.py"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "model": "byte-identical previous ORDERED_CLASS16-parameter calibration",
+  "parameters": 16,
+  "seed": 0,
+  "features": "same3 confidence descriptors +4 fixed-order class probabilities per branch",
+  "initialization": "same zero correction, pmax prior, neutral route",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0
+  },
+  "updates": 200,
+  "batch": "same full fitting488 records forwarded; loss selects81 exactly-one-correct pairs",
+  "target": "t_i=b_i,CFP-b_i,OCT in{-1,+1} for exactly-one-correct TRAIN pairs only",
+  "loss": "mean softplus(-t*(logit(q_CFP)-logit(q_OCT))) over81 fitting pairs; no added BCE/MSE/temperature/margin",
+  "change": "loss/supervision only; masked effective pairs are part of this loss, not a new data split",
+  "checkpoint": "end200 only, no best checkpoint or early stopping",
+  "criteria": {
+    "selection": "strictly more correct choices than maximumSoftmax18/24 and previous16-MSE18/24 and sorted-control18/24",
+    "Brier": "both branch binary Brier strictly lower than maximumSoftmax, as previous protection gate"
+  },
+  "limits": [
+    "q is now a ranking score, not guaranteed calibrated correctness probability",
+    "Both-correct and both-wrong pairs have no supervised winner",
+    "122 repeatedly used internal development; upstream fitted all610, not OOF",
+    "Dry true-class branch errors absent in TRAIN",
+    "Patient independence UNKNOWN",
+    "No original-TMF full replication or new-innovation claim"
+  ],
+  "no_gpu": true,
+  "no_test": true,
+  "no_original_model_forward": true,
+  "no_trained_DEV79_evaluation": true,
+  "fit_runs": 1,
+  "stop": "Stop after200; no extension, new objective or DEV79 endpoint"
+}

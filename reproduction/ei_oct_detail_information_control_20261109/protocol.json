@@ -1,0 +1,92 @@
+{
+  "fixed_before_execution": "2026-11-09T21:46:17.465699+08:00",
+  "objective": "Test source-OCT local detail vs matched448degraded localviews andglobalcontrol; not fullS2 or new attention",
+  "seed": 0,
+  "arms": [
+    "GLOBAL_ONLY_PAD",
+    "SOURCE_DETAIL",
+    "DEGRADED448_DETAIL"
+  ],
+  "input": "CFPglobal768 + OCTglobalmean768 + auxiliary768;2304 total",
+  "auxiliary": {
+    "GLOBAL_ONLY_PAD": "zero768;lower effective input capacity disclosed",
+    "SOURCE_DETAIL": "meanCLS perimage overfixed crops,then equalmean overoriginalOCTimages",
+    "DEGRADED448_DETAIL": "identicalprocessing,only source pixels down/up448 first"
+  },
+  "head": {
+    "type": "Linear2304to4",
+    "parameters": 9220,
+    "zero_initialization": true,
+    "added_to_frozen_baseline_logits": true
+  },
+  "capacity_note": "GLOBAL zero pad nominal9220 but only6148 effective input weights/bias; SOURCE/DEGRADED are the capacity-matched primary contrast",
+  "normalization": "Fit488 only perfeature mean/std;std<1e-8 replaced1; normalizedfloat32; global stats same acrossarms",
+  "fit": 488,
+  "internal": 122,
+  "development": 79,
+  "fit_class_counts": [
+    124,
+    15,
+    115,
+    234
+  ],
+  "training": {
+    "steps": 50,
+    "batch": 32,
+    "presentations": 1600,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0,
+    "loss": "0.5*inverse fit-class-count weightedCE",
+    "schedule": "sameexisting200x8 mergedto50x32",
+    "evaluations": [
+      0,
+      50
+    ],
+    "selection": "fixed50endpoint"
+  },
+  "frozen": {
+    "state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+    "originalEI": true,
+    "MSRA": true,
+    "INT": true,
+    "originalHeads": true,
+    "route": true,
+    "secondModule": true
+  },
+  "source": {
+    "old_protocol": "reproduction/ei_dsmil_patch_interface_20261108/protocol.json",
+    "core_dir": "reproduction/ei_dsmil_patch_interface_20261108",
+    "train_metadata_SHA256": "4c2ce701517c0a9dd8428f7fe29a79038667a628ebf2f414aab15fe75bfc7776",
+    "smoke_dir": "reproduction/ei_oct_detail_view_smoke_20261109"
+  },
+  "extraction": "train only initially; native OCT partial branch must exactly reproduce previous76viewCLS andPatchmean before fulltrainexport; nativebaseline all610 exact",
+  "crop_geometry": "sameprevious min448,H,W fullcoverage edgeanchors; no new scale/grid/search",
+  "internal_gate": [
+    "SOURCE correct strictly above frozen baseline and both trainedcontrols",
+    "SOURCE MacroF1 strictly above frozen baseline and both trainedcontrols",
+    "SOURCE mAP,mS2 and eachclassRecall >= frozenbaseline"
+  ],
+  "development_condition": "Only if internalgate passes, one fixed evaluation ofallthree frozenheads; otherwise no newvalfeature extraction orcandidateevaluation",
+  "development_gate": [
+    "SOURCE correct>=71 andstrictly above bothcontrols",
+    "SOURCE MacroF1>=baselineandbothcontrols",
+    "SOURCE mAP,mS2 andallrecalls>=currentbaseline"
+  ],
+  "baseline79_reference": {
+    "correct": 70,
+    "mAP": 0.9523340858046754,
+    "mS2": 0.9205514135982777,
+    "F1": 0.8849306853157944,
+    "recall": [
+      1.0,
+      0.8,
+      0.9,
+      0.8421052631578947
+    ]
+  },
+  "stop": "Onefixedthree-armcontrol only; no hyperparametersearch,seedchange,extra training,newmodule,Test,orautomaticnext;server stayson",
+  "independent_generalization": false,
+  "patient_independence": "UNKNOWN",
+  "Test": false
+}

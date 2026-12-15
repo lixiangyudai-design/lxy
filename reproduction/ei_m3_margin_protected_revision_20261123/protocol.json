@@ -1,0 +1,8 @@
+{
+  "fit": "Prior frozen EI+MSRA same-chain fit390.npz only",
+  "evaluation": "One fixed comparison on existing calibration97 only",
+  "mechanism": "Reuse the old 8D standardized score+CLS input. Predict one affine shift in normalized CFP weight. Maximize macro-class average true-class minimum margin on fit390 subject to preserving each record's original true-class margin and to valid CFP weights on fit390. Restore original route mass; clip inference weights to [0,1]. Compare fixed intercept-only control with the same objective.",
+  "condition_continue": "At least one repaired error and no new error on calibration97, with no Macro-F1/mAP deterioration; keep only as an exploratory candidate if passed",
+  "inference_inputs": "same frozen f/o logits, original route and 8D context; no labels",
+  "scope": "No backbone/GPU/selector updates; no parameters selected with calibration97; no development122, old Test or mixed119."
+}

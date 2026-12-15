@@ -1,0 +1,36 @@
+{
+  "scope": "Frozen true EI forward integration verification only; no training",
+  "seed": 0,
+  "records": 79,
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "resume_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+  "configuration_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "component_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/ei_ce_drift_component_diagnostic_20261101/BASELINE_components.npz",
+  "per_OCT_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/current_val_CLS.npz",
+  "offline_reference_sha256": "d01419d944aa501a2b26df246f4d1091afeb6f0a8237916f7f2676cb04503392",
+  "model_state_sha256": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "numeric_contract": "Original backbone/heads BF16-SDPA; median FP64 reductions and FP32 output, original final fusion FP32. Not native all-BF16 aggregation.",
+  "integration": "Temporary norm hook for original mean CLS and OCT fc output hook for parameter-free evidence correction. Original model source/weights untouched. Same first-stage sorted-first OCT.",
+  "required": [
+    "All134 actual per-view CLS and native OCT head scores match audited caches exactly",
+    "All79 original single/mean logits equal references exactly",
+    "All79 live median logits/OCT scores/route/CFP equal offline arrays exactly",
+    "All66 K1/K2 unchanged",
+    "INT/CFP/meanCLS/route and first-stage outputs unchanged between mean and median",
+    "Original model state hash unchanged; all.eval, all gradsNone; no optimizer"
+  ],
+  "invalid_action": "Stop on any failed condition; no tolerance relaxation, retries, source fixes during execution, Test or extra experiments",
+  "no_training": true,
+  "no_backward": true,
+  "no_optimizer": true,
+  "no_Test": true,
+  "no_parameter_search": true,
+  "no_dependency_install": true,
+  "no_weight_download": true,
+  "keep_server_on": true
+}

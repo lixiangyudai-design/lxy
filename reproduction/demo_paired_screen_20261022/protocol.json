@@ -1,0 +1,37 @@
+{
+  "state": "fixed_before_candidate_validation",
+  "client_date": "2026-10-22",
+  "scope": "Paired cached-feature head screening only; main agent serial. Keep server on, preserve all old data/models. No Test, new seeds, automatic retry, budget extension or parameter scan.",
+  "starting_checkpoint_sha256": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "baseline_reference": "reproduction/fusion_gradient_repair_20261021/baseline_msra_reference.json",
+  "preflight_receipt": "reproduction/demo_bimodal_interface_20261021/real_preflight/passed.json",
+  "frozen": "Entire accepted EI+MSRA, including first/second backbones, INT, old classifier and route. Eval mode, no base gradients or buffer updates.",
+  "features": "Final normalized second-stage CLS plus1024 patch tokens per modality; exclude4 register tokens and trailing INT. Cache float32, memory-mapped on server only.",
+  "data": {
+    "train": "Deduplicate identical rows in official mmc-amd_train_balance, expected610 annotation records. Not an independent patient count.",
+    "sampling": "Reuse official1168 balanced rows as an index schedule into cached unique records, expected292 per class; seed0 generator, batch8, identical batch used by both arms.",
+    "images": "One deterministic sorted-first image per modality, resize448 and original normalization; no random augmentation. Shared frozen-feature screen, not a replay of original online training.",
+    "validation": "Same79 val cases; labels/IDs and old fused output must exactly reproduce accepted baseline; no candidate-based feature/width selection."
+  },
+  "arms": {
+    "plain": "Per-modality LN(nonaffine)+Linear768->64; CLS+mean-patch from each modality concatenate256; MLP256->184->192 with QuickGELU/BN and dropout0.1 after first hidden; BN192 bias frozen and bias-free classifier192->4. Total183144, trainable182952.",
+    "demo": "Previously audited BimodalDeMo64, HDM3 groups and ATMoE3 experts, original attention dropout0.1; BN192 bias frozen and bias-free classifier192->4. Total183232, trainable183040.",
+    "initialization": "DeMo loads audited UNTRAINED initialization, never real preflight trained state. Plain copies same input projections, output classifier and neck initialization; hidden MLP private fixed seed20261021."
+  },
+  "seed": 0,
+  "updates_each_arm": 1470,
+  "batch_size": 8,
+  "optimizer": "SGD, momentum0.9, weight_decay0.0001, identical for both arms",
+  "learning_rate": 0.01,
+  "schedule": "Linear warmup through step147, cosine to1e-6 at1470; LR set before each update",
+  "loss": "Four-class cross entropy on new-head logits only. Old branch/router losses are not optimized because entire base is frozen and its route is not the new readout.",
+  "precision": "Frozen extraction BF16/SDPA; new head CUDA BF16 autocast. Separate per-arm CUDA RNG streams, same initial seed; no gradient scaler for BF16.",
+  "validation_steps": [0,147,294,441,588,735,882,1029,1176,1323,1470],
+  "early_stopping": false,
+  "selection": "Each arm maximum unrounded validation raw-logit mAP, earliest exact tie. Same1470 endpoint and all same-step differences reported separately; best points may differ.",
+  "acceptance": "DeMo selected best must have mAP strictly above accepted EI+MSRA and mS2 no lower, AND mAP strictly above plain selected best and mS2 no lower. tolerance1e-10 for acceptance. No reselecting by mS2.",
+  "baseline": {"mAP":0.8816974573858529,"mAUC":0.946959559916741,"mS2":0.8926492241223802},
+  "report_metrics": ["mAP","mAUC","mS2","Precision_macro","Recall_macro","F1_macro","Accuracy","class_AP","class_recall","confusion_matrix"],
+  "prelaunch_gate": "Prepare cache and short head connectivity checks, review receipts, then create a passed formal_launch_review.json before the run phase. Full source/cache/image hashes must remain unchanged.",
+  "limitations": ["Exploratory seed0 previously selected after historical Test inspection", "Repeatedly reused79-case validation cohort", "Extra head budget on a selected warm-start representation, not matched cold-start EI training", "Capacity-matched plain control tests the whole DeMo adaptation, not unique causal effects of each HDM/ATMoE subcomponent", "Fit/engineering success does not establish validation improvement or research novelty"]
+}

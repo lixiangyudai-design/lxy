@@ -1,0 +1,12 @@
+{
+  "fit": "390 records only; fixed class-balanced binary L2 logistic readout C=1, seed 0, standardize on eligible PCV and wet only",
+  "interpretation": "Postnorm OCT patch responses along frozen second-stage PCV minus wet output head, summarized at fixed 4x4 and 8x8 patch neighborhoods and averaged by record. Control uses identical patches and identical same-sized readout with fixed permutation seed 0. 97 outcomes do not change this scheme.",
+  "variants": [
+    "existing fused baseline",
+    "permuted spatial layout residual",
+    "original spatial layout residual"
+  ],
+  "output": "add the auxiliary binary log-odds at coefficient 1 to existing PCV-vs-wet log-odds; preserve pair exp-score mass and other logits; eligibility original top-two both PCV/wet; if competing outside class would win, return original full logits",
+  "acceptance": "require repair of at least one route-infeasible record with no new error and no Macro-F1/mAP deterioration. Spatial claim also needs more route-infeasible repairs than permuted control.",
+  "data_scope": "97 exploratory calibration once; no GPU optimization, no selector, no access to development122, old Test or mixed119."
+}

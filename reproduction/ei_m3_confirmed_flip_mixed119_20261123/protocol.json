@@ -1,0 +1,58 @@
+{
+  "status": "SEALED_BEFORE_FORWARDS",
+  "role": "119 historical mixed exact roster",
+  "original_formal_test_in_scope": true,
+  "patient_independence": "UNKNOWN",
+  "cohort_order": [
+    "test79",
+    "dev40"
+  ],
+  "roles": {
+    "test79": {
+      "path": "collections/test79/anno.txt",
+      "sha256": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+      "N": 79
+    },
+    "dev40": {
+      "path": "collections/dev40/anno.txt",
+      "sha256": "6da004ef38bd0050d7c4b256d7af41fd4cf81d488b0ea74fa6fb55e7708df6f9",
+      "N": 40
+    }
+  },
+  "variants": [
+    "EI",
+    "EI_MSRA",
+    "EI_MSRA_M2",
+    "flip_only",
+    "confirmed_flip"
+  ],
+  "pretrained_chain": "390-only; identical checkpoints and adapter to the 97/122 work",
+  "correction": "locked permuted-layout Patch readout and frozen slice confirmation at strict positive margin",
+  "no_fit": true,
+  "gpu_forward_only": true,
+  "source_image_overlap_with_existing_fits_and_development_roles": false,
+  "previous_test_roster_archive_SHA256": "4bffd52f4d158d89ae00966a03605ec59ae6439e7a9163c710410805cea13572",
+  "frozen_ancestors": {
+    "split_sha256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+    "holdout_annotation_sha256": "35f0d1347ea480735432fc7e850ee3af5f7738960b8ff2bca4adfdd661e98be2",
+    "ei_checkpoint_sha256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+    "adapter_checkpoint_sha256": "906b2c5eba97260686c0690963e6e5302a6bcc478414476c4c05b7aebfa6b48f",
+    "frozen_model_state_sha256": "f35e8e61bb67c07d46112bd55cde0023559ef9b11536f2333480334a2c75db49",
+    "fit_sealed_sha256": "aea76417872aae524e00a2974f28fb922a0a89c21a0611338d46c4a367b06e43",
+    "feature_code_sha256": "301f8862edf241fa99935cad169720a2ebb8f0278a7031c665d14a1d6df06efa",
+    "calibration_ranking_receipt_sha256": "804f83803f57bc940646f1b06442167a80d528cc11f0e11fdc25abb9635b6e04"
+  },
+  "source_SHA256": {
+    "reproduction/ei_mmc_legacy_three_modules_pooled_audit_20261123/protocol.json": "4c6591eda728d760f4a285fccf24fb33c283262a26dc72a053f41742d8e5d070",
+    "reproduction/ei_mmc_legacy_three_modules_pooled_audit_20261123/dev40_selected.csv": "bbac697061adb86fd736b363e9e94ee8067427ebf91040292050a09dc2a6a0d0",
+    "reproduction/ei_m3_flip_only_holdout122_20261123/extract.py": "9a4bdda2504cab32542df6ede113799345ae57d1da426bd20e3a231d83b597a7",
+    "reproduction/ei_m3_flip_only_holdout122_20261123/evaluate.py": "3ec19222cb04b8eaff73c5cce4774bc3e324513db9835c9d9118b60902209807",
+    "reproduction/ei_m3_confirmed_flip_independent_readiness_20261123/frozen_writeback.py": "49a8a60fe62c74b9bbb6eaf5f62c60737fdb92bb0dbf80cafef3840b34da0460",
+    "reproduction/ei_m3_confirmed_flip_independent_readiness_20261123/protocol.json": "ed18ab54303656f4dc0f92e300b782fbab045c2df98712733a9f5616d52101fd",
+    "reproduction/ei_m3_spatial_evidence_matched_20261123/fit_sealed.json": "aea76417872aae524e00a2974f28fb922a0a89c21a0611338d46c4a367b06e43",
+    "reproduction/ei_m3_spatial_evidence_matched_20261123/fit.py": "301f8862edf241fa99935cad169720a2ebb8f0278a7031c665d14a1d6df06efa",
+    "reproduction/ei_correction_calibration_protocol_20261118/split_execution.json": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+    "datasplit/mmc-amd_test/anno.txt": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+    "datasplit/mmc-amd_val/anno.txt": "f34aa5057fde07eada00489b521b400e15e83e8368ec81e777e21b28d376bc37"
+  }
+}

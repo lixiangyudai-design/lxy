@@ -1,0 +1,8 @@
+{
+  "purpose": "Precheck a post-hoc L2D exception for PCV to wet AMD proposals rejected by the original OCT confirmation.",
+  "selected_candidate": "Previously fitted scores-plus-Patch readout. The paired scores-only head is used as a deterministic agreement control.",
+  "fit": "No estimator or threshold fit. The historical calibration and holdout exception cases are counted separately to check for identifiable useful and harmful actions.",
+  "agreement_control": "Keep all existing scores-plus-Patch writebacks. For an OCT-rejected and M2-unprotected record, allow an exception only if the original top-1 is PCV and both frozen heads propose wet AMD. Return the unchanged scores-plus-Patch proposal, not an average. No other records can change.",
+  "practical_check": "Report actual added wet AMD corrections, negative flips and seven metrics versus the original gate. The disjoint historical holdout must show at least one new correct wet AMD decision with zero new errors and preserved Macro-F1 and mAP to support the exception. Current development is an exploratory transfer check and provided the motivating case.",
+  "formal_test": "Do not open or evaluate."
+}

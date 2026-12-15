@@ -1,0 +1,10 @@
+{
+  "arms": ["original_EI_single_OCT", "original_EI_single_OCT_plus_FcaNet_top16"],
+  "OCT_input": "same first sorted candidate in each record used by the original EI evaluation loader",
+  "parameters": "FcaNet top16 gate only, original EI frozen and eval",
+  "fit": "same upstream390 and 147 fixed balanced batches, original second-stage OCT cross entropy, existing SGD schedule",
+  "evaluation": "existing calibration97 at initial and terminal states, scores on the original EI single-OCT input",
+  "mode": "frozen prefix with evaluation preprocessing",
+  "development122": false,
+  "Test": false
+}

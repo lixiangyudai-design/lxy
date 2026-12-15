@@ -1,0 +1,40 @@
+{
+  "created": "2026-11-05T14:30:23.318107+08:00",
+  "scope": "Frozen same-state all79 validation equivalence only; no efficacy experiment or new metrics",
+  "original_model_state": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "seed": 0,
+  "new_params": 236097,
+  "configuration_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "resume_reference": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+  "components": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/ei_ce_drift_component_diagnostic_20261101/BASELINE_components.npz",
+  "features": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103/current_val_CLS.npz",
+  "prior_live_outputs": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_ei_equivalence_20261105/reference_live_outputs.npz",
+  "fallback_prior_live_outputs": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/cmsa_frozen_ei_equivalence_20261105/reference_live_outputs.npz",
+  "capture": "Both original branches final block pre-hook AFTER existing MSRA; no original-source edits. Temporarily disable capture during replay.",
+  "replay": "Same existing final block -> same norm -> original I1 mean -> original fc; preserve original feature layout and BF16 autocast",
+  "operator": "One fixed64-channel source-identical isolated prototype, FP32 core/zero up, no optimizer; all original and new modules eval/frozen",
+  "multi_OCT": "Original stage1 sorted-first anchor. Use candidate0 CFP pre-final tokens in every pair. Retain only candidate0 CFP output; all OCT views retained. Original mean CLS router + fixed median readout.",
+  "comparisons": [
+    "Original per-view CLS/heads versus bypass final-block replay",
+    "Bypass versus zero-up CMSA final-block replay",
+    "Original single, mean and centered-median final logits versus replay counterpart"
+  ],
+  "strict": "All comparisons torch.equal/np.array_equal, max difference0. Any mismatch stops; no tolerance relaxation, checkpoint changes, corrected output substitutions or automatic reruns.",
+  "actual_execution_requires": [
+    "SSH restored with pinned host key",
+    "Source/checkpoint SHA all match",
+    "GPU is idle enough; do not interrupt any job",
+    "No server shutdown or restart"
+  ],
+  "no_training": true,
+  "no_backward": true,
+  "no_optimizer": true,
+  "no_Test": true,
+  "no_parameter_search": true,
+  "no_checkpoint_write": true,
+  "no_original_source_write": true,
+  "no_classification_metric_calculation": true,
+  "stop": "Save strict pass or exact failed stage; no training/extra inference beyond planned equivalence",
+  "server_kept_on": true,
+  "deployment_note": "Server24498: original 24 sources and checkpoints SHA matched. Only missing verified median helper/reference copied byte-identically to independent new audit directory; no historical paths created or changed."
+}

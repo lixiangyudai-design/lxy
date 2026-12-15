@@ -1,0 +1,10 @@
+{
+  "candidate": "Keep the improved Module 1, native mean OCT logits and the original fusion route. Scale only the original Module 2 centered median residual by a single global alpha.",
+  "alpha_values": [0.0, 0.25, 0.5, 0.75, 1.0],
+  "train_screen": "Candidate must not reduce correct count, Macro-F1 or mS2 versus Module 1, and must improve mAP. Use only the traceable subset of in-sample training cache.",
+  "dev_screen": "Candidate must preserve correct count, strictly increase Macro-F1, mS2 and mAP versus Module 1. Report mAP relative to full-strength aggregation separately. Among passing revised strengths, prefer highest Macro-F1, then mS2, then mAP, then least change from alpha=1.",
+  "alpha_1_role": "Original aggregation control only.",
+  "formal_test": "Run one cached replay only if a revised strength passes both screens. Lock code and alpha before opening the formal cache. The formal split was previously evaluated and its alpha=0 versus alpha=1 results motivated this study. Any replay is exploratory.",
+  "no_new_model_forwards": true,
+  "no_training_updates": true
+}

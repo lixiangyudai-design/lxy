@@ -1,0 +1,69 @@
+{
+  "created": "2026-11-05T21:07:14.359306+08:00",
+  "paths": {
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz",
+    "feature_provenance": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\feature_provenance.json",
+    "previous_protocol": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\protocol.json",
+    "previous_completed": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\completed.json",
+    "previous_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\reliability_predictions.npz",
+    "previous_verification": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\independent_verification.json",
+    "previous_split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\split_locked.json",
+    "previous_input_manifest": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\input_manifest.json",
+    "TCP_control_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_lowdim_confidence_calibration_20261105\\predictions_TRAIN_source_only.npz",
+    "TCP_control_completed": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_lowdim_confidence_calibration_20261105\\completed.json",
+    "TCP_control_verified": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_lowdim_confidence_calibration_20261105\\independent_verification.json"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "device": "CPU",
+  "seed": 0,
+  "parameters": 8,
+  "features": "Per frozen branch: maximum Softmax probability, probability top1-top2 gap, entropy/log4; no CLS, label or raw image input",
+  "predictor": "two Linear(3,1) log-odds corrections, zero weights/biases; TCP_hat=sigmoid(logit(pmax)+delta) in exact-identity difference form",
+  "initial_prior": "maximum Softmax, not previous constant .5",
+  "initial_route": "a_m=TCP_hat_m/pmax_m, old Bx2 route modulated by a; delta0 gives a=1 exactly",
+  "target": "b_im=1[argmax frozen branch score_m equals TRAIN label_i]; shape[B,2], 0 or1",
+  "loss": "same MSE, now binary per-branch Brier; not4-class Brier",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0
+  },
+  "updates": 200,
+  "batch": "same full fitting subset488",
+  "checkpoint": "endpoint200 only, no early stop or best point",
+  "split": "Same488/122 record-level split as previous probe; now reused for development; upstream saw all610, not OOF or independent",
+  "developer79": "initialization identity only, never trained-head evaluation",
+  "criteria": {
+    "identity": "all610 TRAIN and79 DEV native logits and probabilities bitwise unchanged; gradients finite nonzero",
+    "target_increment": "both internal-development branch binary Brier/MSE strictly lower than maximumSoftmax measured against SAME0/1 labels",
+    "relative_increment": "correct branch selections strictly greater than18/24 maximumSoftmax and previous8parameterTCP, and greater than15/24 CLS and13/24 alwaysOCT"
+  },
+  "controlled_change": "supervision target only; model source bytes, features, initialization, split, optimizer, training-loop AST and budget unchanged",
+  "metric_convention": "all stored comparators rescored under0/1 labels; never compare TCP-regression MSE with binary Brier as if same endpoint",
+  "limits": [
+    "Not a single-factor input/capacity ablation",
+    "No label or validation-based feature or parameter search",
+    "Same internal holdout has influenced this design; developer result only",
+    "Dry19 training source contains no branch errors",
+    "No patient independence mapping",
+    "Original PDF confidence supervision only borrowed; not full Co-Belief/RC",
+    "Initialization identity does not guarantee postfit classification protection",
+    "Borrow TMF correctness supervision only, not author whole framework",
+    "True-dry training source has zero branch errors; predicted-dry false positives are distinct",
+    "No test or DEV79 endpoint evaluation",
+    "Internal122 previously reused for design; not independent evaluation"
+  ],
+  "no_gpu": true,
+  "no_test": true,
+  "no_original_model_forward": true,
+  "no_79_endpoint": true,
+  "no_search": true,
+  "real_fit_runs": 1,
+  "stop": "Stop after this single objective control; no formal fusion or follow-up auto-run"
+}

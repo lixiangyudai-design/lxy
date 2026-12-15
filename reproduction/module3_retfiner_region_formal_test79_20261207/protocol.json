@@ -1,0 +1,16 @@
+{
+  "cohort": "MMC-AMD original formal Test, 79 records and 131 OCT slices",
+  "annotation_sha256": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+  "primary_comparison": "EI plus improved M1 and revised M2 plus frozen RetFiner/region confirmation versus the same EI M1/M2 pipeline. Same-source original EI is also reported.",
+  "retfiner_weight": 0.48,
+  "retfiner_checkpoint_sha256": "44a0afeabbea7d4beea20cc3143f5302bbcb925f163f989f6818cdb7fafa9dfe",
+  "retfiner_vit_source_sha256": "6edcd8441f8bbd4eadf792eac4340425ae9512b66a4f04b946ec176d102325a5",
+  "retfiner_head_sha256": "88b3705554e198dc0ae93ba0617819f95b51d9da3f84fc90f05f109eb1ebbd75",
+  "region_head_sha256": "37f4810f3f88611049ea46a27b45092724ba913c86b4610ae445eb1897a3e216",
+  "sealed_fit_sha256": "13d9df52ace74c5087aefd4d0a39d0862f6404f9f21a83bbbf7e60aa6aa6dd87",
+  "archived_cache_sha256": "617ce366e56c1b8b23ae40b07cf90470c3f99cb7decafb5da789d328bf2dcf8e",
+  "archived_baseline_scores_sha256": "2247ea6ac7dfc4f84eaf84e9076c220dbe7c302d7a9e27ab383c5b218b036047",
+  "dev_region_rule_sha256": "3271c7f8652a01b3bfd7f352c35f70d68fb610bff8dcc9dd463352935b545f04",
+  "rule": "Blend baseline and RetFiner softmax probabilities using the sealed weight. Only on a top-label flip between PCV and wet AMD, require an existing PED candidate box and regional score proposed > original. If vetoed return the baseline logits exactly; otherwise retain mixed scores. Only run region inference on the PCV/wet flip candidates.",
+  "release": "One fixed model comparison, no fitting or Test-conditioned changes. This formal Test has been viewed in past experiments and patient independence is unverified."
+}

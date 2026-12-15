@@ -1,0 +1,33 @@
+{
+  "fixed_at_utc": "2026-11-16T02:41:14.631938+00:00",
+  "authorization": "User continued the explicitly proposed fixed equal-probability control on current action pair",
+  "fixed_lambda": 0.5,
+  "formula": "p_half=0.5*softmax(anchor_logits)+0.5*softmax(candidate_logits)",
+  "current_actions": [
+    "PROTECTED_ANCHOR",
+    "SCORES_PLUS_CLS_RAW"
+  ],
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "subsets": [
+    "fit488",
+    "internal122"
+  ],
+  "normalization": "Each cached logits vector softmax once inFP64; fused probabilities directly scored, never softmax again",
+  "metrics": "Pinned confusion-based formulas reproduced in probability entrypoint; AP/AUC directly on probabilities; endpoints checked against pinned helper",
+  "independent_checks": "Tie-group AP and positive-negative-pair AUC; same-ID labels and source logits pinned",
+  "no_weight_search": true,
+  "no_training": true,
+  "no_model_forward": true,
+  "no_new_threshold": true,
+  "no_Test": true,
+  "no_DEV79": true,
+  "no_GPU": true,
+  "no_auto_followup": true,
+  "decision": "Compare all metrics/class recalls/trades; not an automatic replacement or independent novelty/generalization proof",
+  "script_SHA256": "628aefa617ec6caea8c7acffde2a452f9e39bd4d70aedd2101db314df5e7de09"
+}

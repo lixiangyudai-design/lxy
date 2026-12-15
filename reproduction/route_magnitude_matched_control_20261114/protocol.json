@@ -1,0 +1,56 @@
+{
+  "fixed_at": "2026-11-14T16:44:25.925735+08:00",
+  "scope": "One deterministic B endpoint norm-matching control, no training",
+  "source_run": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114",
+  "fit_cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz",
+  "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json",
+  "formula": "theta_match=theta0+kappa*(thetaB-theta0), kappa=norm(thetaC-theta0,2)/norm(thetaB-theta0,2); concatenate only output.weight8 and output.bias1; compute normsFP64 then candidateFP32",
+  "baseline": "Same zero-last-layer seed0 head; all88 hidden parameters unchanged",
+  "kappa_rules": "No clipping, no alternate norm, no grid or fitting; if denominator zero or nonfinite stop",
+  "candidate": "Single functional parameter dictionary, never write into source model or save checkpoint",
+  "evaluation": [
+    "BASELINE",
+    "B_COMMON_DIRECTION",
+    "C_COMMON_DIRECTION_PROTECTED",
+    "B_L2_MATCHED_TO_C"
+  ],
+  "metrics": "same single_label_metrics softmax probability convention, Macro P/R/F1",
+  "core_question": "Does one global B shrinkage reproduce C safety and correction at equal parameter L2 displacement?",
+  "predefined_interpretation": {
+    "safety_match": "Bmatch corrections>=C and new_errors<=C separately on fit488 and internal122",
+    "full_reproduction": "Safety match on both splits AND internal mAP,mAUC,mS2,MacroF1 and each class recall >=C",
+    "if_reproduced": "Current outcomes do not establish a guard-specific benefit beyond this simpler magnitude control",
+    "if_not_reproduced": "Rules out only this exact parameter-norm control; does not prove uniqueness or generalization"
+  },
+  "additional_description": "Record delta, route and logit perturbation magnitudes; equal parameter norm does not ensure equal function-space change",
+  "tolerances": {
+    "relative_norm_after_FP32_cast": 1e-07,
+    "endpoint_logit_reproduction": "bitwise"
+  },
+  "limits": "fit488 upstream in-sample;122 reused development and upstream saw all610. This is post-hypothesis exploratory control, not independent validation.",
+  "no": [
+    "training",
+    "autograd",
+    "optimizer",
+    "new step or weight search",
+    "DEV79",
+    "Test",
+    "automatic next experiment"
+  ],
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\training_protocol.json": "47b2993962fa450dd968386a4d6d696b5d0346ddfd7c782b0d30911bc7d459a1",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\completed.json": "e94c0283d08ccf4ac1bd63818697c523fed42eec902b3cb85c1599d2aab57467",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\independent_verification.json": "26f2d40fe19226bfcc064565e1c378b2fbe06c1ea8bd1a6fcfba822a6c0c52bd",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\metrics_full.json": "83fd47fd62da767ee2715865960eb245d9e183f9b4d909b4a7cdc152fb187f8b",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz": "2b17276fd0a4caea938f33a21fe200556d45b57e42cc7207a0d4152215767c90",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\route_residual.py": "4ad143177465d501ba9b53121a59e0547ba5309f56e8915ba8df80f26cdfe5b2",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\B_COMMON_DIRECTION\\terminal.pt": "b8f5d51d18ae3494ec2a058da740b82ea3e78de2bef950010e6bbaec8440087d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\B_COMMON_DIRECTION\\fit488_predictions.npz": "ddda48b5471fdc2cd07bd33fca8adf86d49044538ae9f564b0216962e2bc9c12",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\B_COMMON_DIRECTION\\internal122_predictions.npz": "f342ed1faad9390b19cdbf267919becb128b5b6d4c82f1743e5feb132816fabb",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\C_COMMON_DIRECTION_PROTECTED\\terminal.pt": "06e51d675ba645a167879d463661c4cffab095e92f42c47f40c25ab99fbd6094",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\C_COMMON_DIRECTION_PROTECTED\\fit488_predictions.npz": "dbb49b8ea7d780308fc215267284c2b66e96a582bcd22947071352a2b22bd6a3",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\C_COMMON_DIRECTION_PROTECTED\\internal122_predictions.npz": "49ca63a7be0b458a22716fc2a0ccd8ac09d59b289344b7b6599dfdaa8da4bb82"
+  }
+}

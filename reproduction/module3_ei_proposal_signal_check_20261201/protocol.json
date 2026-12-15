@@ -1,0 +1,6 @@
+{
+  "scope": "Historical 97 calibration and 122 development records from the same frozen 390 chain. No formal Test, fit, new inference or writeback.",
+  "candidate": "Same fixed EI OCT global-head proposal as previous audit: M2 top two are PCV and wet AMD, and the EI head's unique four-class winner is the alternate class. Focus on records with neither M2 commitment nor an executed old M3 change.",
+  "cues": "Higher target-minus-current margin from the new EI head, M2 baseline, interactively contextualized CFP branch, original aggregate OCT branch or MIRAGE head; higher strongest-slice target margin or fraction of native slices supporting the target. Inspect existing zero-margin agreement flags and strictly more than half slice agreement without proposing a new threshold.",
+  "evaluation": "Reproduce the focal repair and harm on 122. Count improvements and harms among eligible EI proposals before and after existing OCT confirmation. Rank them against each other by each frozen cue on each historical cohort and each direction separately where both outcomes exist. Include ties and the evaluated pair denominator. No pooling for decision or cue selection. Truth only describes outcomes."
+}

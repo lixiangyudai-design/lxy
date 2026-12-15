@@ -1,0 +1,16 @@
+{
+  "scope": "Fit488 initialization tangent-space feasibility only; no parameter update or finite-step evaluation",
+  "model": "Previously audited 97-parameter route residual, seed0, output exactly zero",
+  "effective_initial_dimension": 9,
+  "hidden_derivatives": "88 hidden coordinates have zero first derivative because output weight is zero; do not treat them as missing capacity permanently",
+  "jacobian": "Analytically reconstruct initialization constants and GELU hidden features from cached frozen scores and route. No EI or head Module.forward, no autograd. Float64 mathematical GELU; compare against previously saved CPU FP32 gradients before solving.",
+  "reconstruction_tolerances_fixed_before_run": {"saved_gradient_max_absolute_error": 0.000001, "saved_direction_delta_max_absolute_error": 0.00001},
+  "groups": {"protected": 449, "correction": 28, "exclude": 11, "increase_CFP": 27, "increase_OCT": 1},
+  "objective": "Maximize t: both normalized action-group mean CE directional derivatives <= -t, t>=0, each of nine direction coordinates in [-1,1]. The coordinate box fixes direction scale, not learning rate or deployment weights.",
+  "six_predefined_cases": "Cartesian product: protection NONE / ALL_THREE_TRUE_CLASS_MARGINS / BASELINE_STRONGEST_COMPETITOR_MARGIN; correction GROUP_MEANS_ONLY / EVERY_CORRECTION_RECORD_NONINCREASING_CE",
+  "normalization": "Constraint rows divided by their L2 norm. Group gradients normalized independently only to assess existence of common descent; this does not define a weighted training objective.",
+  "solver": "scipy.optimize.linprog(method=highs), primal and dual tolerance 1e-9, optimality residual/gap checked. Objective near zero interpreted numerically, not a mathematical proof without structural or dual certificate.",
+  "structural_check": "Protected records with both positive and negative margin derivative coefficients force delta_direction=0; rank of their hidden-feature rows can certify collapse of the full nine-dimensional tangent direction.",
+  "no_fitting": "LP variables are hypothetical tangent directions, never assigned to a model, applied to scores, or exported as checkpoints. No finite prediction or validation metrics computed.",
+  "stop": "Save all six cases and limitations. No new protection relaxation after seeing results, no new module, no training, no Test or DEV79 or internal122 evaluation."
+}

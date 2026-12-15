@@ -1,0 +1,11 @@
+{
+  "checkpoint_SHA256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "module1_protocol_SHA256": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96",
+  "development_reference_SHA256": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+  "baseline_output_SHA256": "1ceabb59846796d31af4d40e90933f2fc10e64e3bffa068bf7716469bdfd606c",
+  "inherited_rule_SHA256": "3bfc9d0d4503877cd93e4ea637c56a959eb51bf688b57aa31c3205e2b3e1aaec",
+  "evaluation_role": "Original 79-record current development cohort, already used for development; no formal Test access",
+  "candidate": "As in historical confirmation: multi-OCT, original M2 predicts PCV or wet AMD, one OCT ranks the other class first, no M2 bypass commit, old M3 did not propose the change, and protected old M3 still holds the M2 decision.",
+  "writeback": "Require the first OCT from the frozen first-stage classifier to rank the alternate class first. Swap only the original and alternate logits and retain all old M3 predictions outside the selected cases. No training, thresholds, scaling or per-case tuning.",
+  "purpose": "On the exact current M1/M2 chain, compare M1/M2, original protected M3 and locked anchor confirmation. Report seven metrics, paired changes, and per-class recall. Dev performance is exploratory."
+}

@@ -1,0 +1,11 @@
+"""Hidden SSH authentication; task-local receipts; no stored credential."""
+from pathlib import Path
+import sys
+
+H = Path(__file__).resolve().parent
+prior = H.parent / 'msra_spatial_uniform_control_20261031/connect_bridge_port24498.py'
+code = prior.read_text(encoding='utf-8').replace('24498', '33346')
+code = code.replace('EI 空间均匀权重对照：SSH认证', 'EI 局部判别信息：只读资源核查')
+code = code.replace('HERE=Path(__file__).resolve().parent', f'HERE=Path({str(prior.parent)!r})')
+code = code.replace("ns['RECEIPTS']=HERE/'ssh_receipts.jsonl'", f"ns['RECEIPTS']=Path({str(H / 'ssh_receipts.jsonl')!r})")
+exec(compile(code, str(prior), 'exec'), {'__file__': str(prior), '__name__': '__main__'})

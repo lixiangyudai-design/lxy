@@ -1,0 +1,31 @@
+{
+  "created": "2026-11-10T09:32:42.195274+08:00",
+  "stage1": "Saved-head read-only decomposition only, nooptimizer/no79/noTest",
+  "formula": "native_full=base+global_increment+local_increment+measured_roundoff",
+  "global_increment": "normalizedglobal1536 @ W_global.T + bias",
+  "local_increment": "normalizedauxiliary28 @ W_local.T; no bias",
+  "diagnostic_counterfactuals": [
+    "base+global",
+    "base+local"
+  ],
+  "all_arms": [
+    "GLOBAL",
+    "MEANVAR",
+    "OLD4",
+    "CROSS",
+    "SHUFFLED_CROSS"
+  ],
+  "splits": "all610, reportfit488/internal122separately;gateinternalonly;upstreamalreadytrained610",
+  "cancellation": "baselinewrong,local-onlycorrectagainstallclasses,nativefullwrong,localtrue-vsfullcompetitorpositive,globalnegative. Mustremaintruewhenbiasassignedlocaltoo. Allmarginslargerthan2*measuredroundoff+1e-12. Oppositesignswithoutcorrectionareinsufficient.",
+  "conditional_gate": [
+    "at least1robustCROSSlostcorrection on122",
+    "at least1suchCROSScorrection absentfromSHUFFLEDlocal-only",
+    "CROSSlocal-onlycorrect strictlyabovebaselineandSHUFFLED;no netloss"
+  ],
+  "if_no_gate": "STOP, no localadaptation",
+  "if_gate": "OnefixedcontrolledCPUlocal-onlyadaptation; freeze same GLOBAL saved readout for all; trainzeroLinear28to4(116params) forMEANVAR/OLD4/CROSS/SHUFFLED,50updates each,same488fit/same50x32batches,seed0,Adam.001,wd0,0.5inversefitclasscountCE,fitonlynormalization;0and50endpoints; no79;noextension",
+  "interpretation": "Storedweight removal is diagnostic, not a trained deployment model or proof of optimization causation",
+  "source_checkpoint_SHA256": "26f93472da4cdfa4b44c3b672605308f526adf137105549dfcab7f7b4b66b26d",
+  "original_model_forward": 0,
+  "Test": false
+}

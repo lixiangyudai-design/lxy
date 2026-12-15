@@ -1,0 +1,18 @@
+{
+  "task": "Frozen cached Patch response distribution audit",
+  "scope": "Same locked122 readout holdout records only, not610 training analysis, not79 orTest",
+  "source": "UNIFORM checkpoint0200, two independent affine readouts; no originalEI forward",
+  "execution": "CPU linear algebra on existing1024x768Patchfeatures and frozen readout weights; no backbone, optimizer, gradient, parameter update or classification search",
+  "heads": {"mean": "effective W=sum bag.fcc.weight over four repeated input channels, b=bag.fcc.bias", "max": "instance.fc.0.weight and bias"},
+  "descriptors_fixed_before_execution": ["mean", "standard_deviation_ddof0", "maximum_minus_mean", "mean_sigmoid_class_vs_strongest_other_margin", "normalized_exponential_entropy_support"],
+  "score_spaces": ["raw classlogits", "classlogit minus max of other three classlogits"],
+  "support_note": "Sigmoid margin and exponential support are response statistics, NOT calibrated disease or lesion probabilities; temperature fixed1 inherent logit unit, no scanning",
+  "groups": ["both_single_correct", "mean_single_only_correct", "max_single_only_correct", "both_single_wrong"],
+  "subgroups": ["shared_baseline_error_correction", "mean_unique_correction", "max_unique_correction", "dual_only_correction", "dual_new_error", "baseline_error_still_wrong", "unchanged_baseline_correct"],
+  "OCT_aggregation": "Compute descriptors per image then arithmetic average per record; preserve bag boundaries and report per-image rows; use frozen native route only for descriptive weighted modality summaries",
+  "replay": "Float64 affine arithmetic versus saved GPU FP32 increments, fixed allclose atol1e-5 rtol1e-5; report maximum errors and stop if exceeded, never replace saved predictions",
+  "inference_boundary": "No thresholds, classifier fit, directional feature selection, gate fit, candidate model or new fusion; no statistical significance claims",
+  "decision": "Assess descriptive overlap and same-class counterexamples, unique correction n1 perstream cannot prove separability or incremental predictive value",
+  "input_integrity": "Pin input hashes to prior verified manifests, hash before and after; historical files read-only",
+  "next": "STOP with report; no training automatically"
+}

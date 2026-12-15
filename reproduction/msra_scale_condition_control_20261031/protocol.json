@@ -1,0 +1,175 @@
+{
+  "state": "FIXED_BEFORE_ANY_NEW_TRAINING",
+  "arms": [
+    "A_MSRA",
+    "B_SELF",
+    "C_INT"
+  ],
+  "seed": 0,
+  "updates_per_arm": 147,
+  "total_update_cap": 441,
+  "evaluation_steps": [
+    0,
+    147
+  ],
+  "primary": "fixed147 endpoint with multiOCT mean, single-OCT secondary",
+  "no_checkpoint_selection_for_primary": true,
+  "no_extension_search_or_extra_seed": true,
+  "train_input": "historical random one OCT / original balanced1168-row loader; same actual augmented batches required across arms",
+  "validation_input": "original sorted-first single + anchored stage1 and all-candidate post-norm CLS mean",
+  "initialization": "fresh adapters on original EI best441; not trained MSRA continuation",
+  "base_checkpoint": "/root/autodl-tmp/ei_reproduction_20261017/out/mmc-amd_train_balance/Models/mmc-amd_val/mmc_dinov2_b_ei_modal01_all_sgd_ft_448.json/runs_0/best_model.pkl",
+  "base_checkpoint_sha256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "base_state_sha256": "b3c16dd016cbcefcc24ae6d3bf3916d289b28e8214afd41511903959ed6217a5",
+  "new_condition_input_B": "current branch CLS before final block, already influenced by original INT",
+  "new_condition_input_C": "original projected other-modality stage1 prompt",
+  "condition_controls": "same architecture,204968 parameters, exact same init; input context source differs, and feature level differs; no pure unimodal claim",
+  "controller_precision": "FP32 context normalization, MLP/Softmax and axis mixture for B/C; remaining frozen backbone BF16 SDPA",
+  "loss": "unchanged original ProcessorEI; only second-stage auxiliary losses reach adapters due original detach",
+  "training_params": {
+    "dataset_type": "mmc",
+    "modality_idx": [
+      0,
+      1
+    ],
+    "img_size": 448,
+    "net": "dinov2_b_ei",
+    "custom_pretrained": null,
+    "model_params": {
+      "pretrained_configs": [
+        "/root/autodl-tmp/ei_reproduction_20261017/code/runtime_configs/mmc_dinov2_b_modal0_sgd_mor3_448.json",
+        "/root/autodl-tmp/ei_reproduction_20261017/code/runtime_configs/mmc_dinov2_b_modal1_sgd_mor3_448.json"
+      ],
+      "pretrained_ckpts": [
+        "/root/autodl-tmp/ei_reproduction_20261017/out/mmc-amd_train_balance/Models/mmc-amd_val/mmc_dinov2_b_modal0_sgd_mor3_448.json",
+        "/root/autodl-tmp/ei_reproduction_20261017/out/mmc-amd_train_balance/Models/mmc-amd_val/mmc_dinov2_b_modal1_sgd_mor3_448.json"
+      ]
+    },
+    "mm_loss_weight": 1,
+    "first_single_loss_weight": 0.3,
+    "second_single_loss_weight": 1,
+    "route_sup": "ce",
+    "route_sup_loss_weight": 0.1,
+    "prior_gaps": [
+      1,
+      0.001
+    ],
+    "score_sup": true,
+    "n_class": 4,
+    "num_workers": 8,
+    "batch_size": 8,
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    },
+    "loss_func": "ce",
+    "loss_params": {},
+    "weight_decay": 0.0001,
+    "momentum": 0.95,
+    "dinov2_b_ckpt": "/root/autodl-tmp/ei_reproduction_20261017/code/weights/dinov2_vitb14_reg4_pretrain.pth"
+  },
+  "augmentation_params": [
+    {
+      "size_h": 448,
+      "size_w": 448,
+      "rotation": true,
+      "keep_aspect_ratio": false,
+      "rotation_range": [
+        -180,
+        180
+      ],
+      "contrast": true,
+      "contrast_range": [
+        0.7,
+        1.3
+      ],
+      "brightness": true,
+      "brightness_range": [
+        0.7,
+        1.3
+      ],
+      "saturation": true,
+      "saturation_range": [
+        0.7,
+        1.3
+      ],
+      "gamma": false,
+      "gamma_options": [
+        0.5,
+        0.8,
+        1,
+        1.2,
+        1.5
+      ],
+      "flip": true,
+      "flip_prob": 0.5,
+      "crop": true,
+      "crop_prob": 0.5,
+      "crop_w": 0.1,
+      "crop_h": 0.1,
+      "zoom": false,
+      "zoom_prob": 0.5,
+      "zoom_range": [
+        0.0,
+        0.05
+      ]
+    },
+    {
+      "size_h": 448,
+      "size_w": 448,
+      "rotation": true,
+      "keep_aspect_ratio": false,
+      "rotation_range": [
+        -180,
+        180
+      ],
+      "contrast": true,
+      "contrast_range": [
+        0.7,
+        1.3
+      ],
+      "brightness": true,
+      "brightness_range": [
+        0.7,
+        1.3
+      ],
+      "saturation": true,
+      "saturation_range": [
+        0.7,
+        1.3
+      ],
+      "gamma": false,
+      "gamma_options": [
+        0.5,
+        0.8,
+        1,
+        1.2,
+        1.5
+      ],
+      "flip": true,
+      "flip_prob": 0.5,
+      "crop": true,
+      "crop_prob": 0.5,
+      "crop_w": 0.1,
+      "crop_h": 0.1,
+      "zoom": false,
+      "zoom_prob": 0.5,
+      "zoom_range": [
+        0.0,
+        0.05
+      ]
+    }
+  ],
+  "checkpoint_format": "adapter-only with original base checkpoint and source SHA required",
+  "post_training_diagnostic": "C_INT only: roll adapter context by1 within each fixed validation batch; no training, original INT input remains intact",
+  "classification_support": "C correct>A and C correct>B; C mS2, MacroF1 and every class recall >=A; ranking metrics and all trades disclosed",
+  "ranking_only": "If correct labels do not improve but ranking improves, state ranking-only; no classification-gain claim",
+  "stopping": "any formal phase failure: retain artifacts and stop; after147 each: stop regardless of scores",
+  "no_test": true,
+  "patient_independence": "UNKNOWN",
+  "validation_scope": "reused79 development records; exploratory seed0 selected after historical Test review"
+}

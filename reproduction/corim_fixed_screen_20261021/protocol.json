@@ -1,0 +1,49 @@
+{
+  "task": "CoRiM compatibility and fixed-rule saved-output screen for EI",
+  "state": "fixed_before_fusion_results",
+  "scope": "Local CPU saved-logit arithmetic only; no new training, GPU inference or Test evaluation",
+  "source_repository": "https://github.com/Z-yolo/CoRiM-main",
+  "source_commit": "57864fbf92504316866df845b8926e7cf07516d7",
+  "primary": "Original EI seed0 selected validation checkpoint; not EI+MSRA",
+  "secondary": "Same fixed rule applied to original EI seed1 and seed2 selected validation outputs; no seed selection or significance claim",
+  "inputs": [
+    "reproduction/mS2_audit_20261019/baseline_cosine_nll_seed0_val_raw.npz",
+    "reproduction/mS2_audit_20261019/baseline_cosine_nll_seed1_val_raw.npz",
+    "reproduction/mS2_audit_20261019/baseline_cosine_nll_seed2_val_raw.npz"
+  ],
+  "MSRA_limitation": "Current selected MSRA checkpoint validation files save fused scores only. Local and targeted remote searches did not find matching saved second-branch logits. Old SMSA failed checkpoint branch outputs must not be substituted for the accepted MSRA checkpoint.",
+  "fusion_rule": {
+    "source": "Unmodified AST-extracted compute_risk helpers and FWWeightOptimizer from author commit; train_fw.py argparse defaults used by provided shell",
+    "alpha": 1.0,
+    "beta": 0.5,
+    "gamma": 0.5,
+    "delta": 0.2,
+    "steps": 2,
+    "momentum": 0.5,
+    "trust": 0.2,
+    "temperatures": [1.000001, 1.000001],
+    "initial_weights": [0.5, 0.5],
+    "modal_order": ["CFP_second", "OCT_second"],
+    "dtype": "CPU float32",
+    "label_access": "No labels passed to fusion, weight optimization, stress probes or numerical guards. Labels used only after predictions fixed for evaluation.",
+    "calibration": "No fitted temperature, logit scaling or parameter search"
+  },
+  "comparators": ["Saved original EI fused logits", "Uniform average of the same two second-branch logits", "CFP second branch", "OCT second branch"],
+  "primary_score_convention": "Project convention: class AP/AUC on raw logits; mS2 from argmax class sensitivity/specificity harmonic mean, then macro average",
+  "secondary_score_convention": "Also report AP/AUC from softmax probabilities for every comparator to expose raw-logit ranking sensitivity; do not select whichever convention looks better",
+  "acceptance": "Fixed default candidate must have strictly greater raw-logit mAP than the original EI seed0 baseline and mS2 no lower; numerical validity required. Passing is exploratory feasibility only, not EI+MSRA benefit or independent generalization.",
+  "label_free_diagnostics": [
+    "Finiteness and simplex validity; original fusion float32 recombination tolerance and argmax check",
+    "Batch size 1 versus all cases and modality swap equivariance",
+    "Before/after risk; wall-clock cost",
+    "Fixed +5 common logit offset to CFP, and separately OCT; compare softmax invariance, weights and class decisions",
+    "Energy-off and row-centering versions only as shift-invariance mechanism probes; no acceptance on these alternatives and no metric-based choice",
+    "Public training-entry syntax and EI inference_mode compatibility"
+  ],
+  "interpretation_limits": [
+    "Previously reused 79-case validation cohort; exploratory selection bias",
+    "The two EI second branches already receive cross-modal INT and are not independent unimodal experts",
+    "Replacing EI learned router is a distinct output fusion rule, not automatically an additional feature module",
+    "No budget extension or new training on failure"
+  ]
+}

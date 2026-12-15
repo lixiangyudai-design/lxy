@@ -1,0 +1,3 @@
+cohort,total_records,dual_OCT_records,eligible,corrections,new_errors,changed_errors,kept_corrections,kept_new_errors,kept_changed_errors,dual_anchor_correct,dual_mean_correct,dual_guarded_mean_correct
+holdout122,122,41,4,1,3,0,1,3,0,31,29,29
+dev79,79,24,3,2,1,0,2,1,0,21,22,22

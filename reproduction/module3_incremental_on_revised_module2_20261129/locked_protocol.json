@@ -1,0 +1,8 @@
+{
+  "status": "FROZEN_BEFORE_REPLAY",
+  "evaluation": "Existing 390 training records, 97 calibration records and 122 development holdout records under the identical 390-chain EI/MSRA checkpoint and record order.",
+  "comparisons": ["original Module 2", "revised Module 2", "original Module 2 plus locked Module 3", "revised Module 2 plus Module 3 proposed", "revised Module 2 plus locked Module 3"],
+  "proofs": "Reproduce archived development and calibration baselines and outputs; preserve original inference uses only logits, patch responses and offsets. No Test or mixed119 access, no image reads, no forwards, no fitting, no threshold changes.",
+  "diagnostics": "Paired corrections, harms, changes between two wrong classes, prior repairs covered by revised Module 2, potential additional repairs before and after confirmation; per-case slice votes for the proposed class and logit margin. No new gate or threshold selected from these results.",
+  "identity": "Patient independence UNKNOWN; 390 is fitted chain, 97/122 are previously used development roles."
+}

@@ -1,0 +1,51 @@
+{
+  "seed": 0,
+  "max_updates": 147,
+  "batch_size": 8,
+  "validation_steps": [
+    0,
+    147
+  ],
+  "selection": "final147 only, no intermediate best selection",
+  "preflight": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/nkm_ei_integration_resume_20261103",
+  "optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    },
+    "batch_size": 8,
+    "loss_func": "ce",
+    "loss_params": {}
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "parameters": 395264,
+  "loss": "Original stage2 OCT auxiliary CE weight1; original fusion detach retained",
+  "train_sampling": "Original1168 balanced rows/292 per class; seed0 shuffle, batch8; current610 unique records features freshly extracted from frozen model",
+  "features": "Deterministic eval preprocessing; frozen current CLS cached; no training augmentation; same cached-feature screen mode as previous ABMIL, current weights separately pinned",
+  "schedule": "Original Optimizer; inter_val147, warmup147, total7350, first update lr0; no schedule shortening",
+  "acceptance": {
+    "mAP": "strictly greater than unrounded authoritative mean mAP (display94.3380%)",
+    "correct_count_min": 69,
+    "mS2": "at least unrounded authoritative mean mS2 (display91.2041%)",
+    "dry_recall_min": 0.8,
+    "pcv_recall_min": 0.85,
+    "disclose_all_corrections_and_harms": true,
+    "rounding": "printed baseline rounded; compare underlying exact baseline to preserve non-decrease definition"
+  },
+  "no_Test": true,
+  "no_search": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "keep_server_on": true
+}

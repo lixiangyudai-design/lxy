@@ -1,0 +1,24 @@
+{
+  "fixed_at_utc": "2026-11-15T06:42:03.076472+00:00",
+  "scope": "Parameter-free boundary descriptors and training-coverage feasibility audit; no model adaptation",
+  "objects": "Fixed protected anchor versus same fixed SCORES_PLUS_CLS_RAW candidate",
+  "data": "same610 training-source records split488/122, labels used only after descriptor calculation",
+  "raw_descriptor_design": "Predicted from/to class, existing routes and their change, same predicted-class axis before/after/branch margins, probability changes",
+  "no_final8D_input_selected": true,
+  "no_field_weights_or_scaling_fit": true,
+  "predeclared_coverage": [
+    "predicted class transition",
+    "CFP direction sign",
+    "joint transition and direction",
+    "both helpful and harmful outcomes"
+  ],
+  "continuous_range_check": "Observed fit26 min/max only as a descriptive coverage check; never a rejection threshold",
+  "no_new_actions_or_predictions": true,
+  "no_model_forward": true,
+  "no_training": true,
+  "no_autograd": true,
+  "no_DEV79": true,
+  "no_Test": true,
+  "no_new_thresholds": true,
+  "no_auto_followup": true
+}

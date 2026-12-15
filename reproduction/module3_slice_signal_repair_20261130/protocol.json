@@ -1,0 +1,11 @@
+{
+  "question": "Can the remaining OCT slices distinguish a useful PCV/wet AMD proposal from a harmful one, beyond the strongest slice or the vote share?",
+  "evaluation_roles": ["calibration97", "development122"],
+  "scope": "Archived training-excluded pair from the same historical 390-record EI and MSRA chain; retain its exact revised Module 2 and protected original Module 3. Both archived cohorts were previously used for development. Patient isolation unknown.",
+  "candidate": "On unprotected multi-OCT records whose Module 2 predicts PCV or wet AMD, propose the other class only when at least one OCT slice ranks it first. Before outcome labels, no thresholds, no class balancing and one proposal at most per record.",
+  "controls": "Frozen old Module 3 proposals and accepted writebacks; support ranking using strongest slice margin and fraction of slices selecting the alternate class.",
+  "new_signal": "Median alternate-minus-incumbent slice margin after removing one alternate-supporting slice with the largest pair margin. Ties resolve by the stored slice order. No selector or writeback using this score during the evidence screen.",
+  "outcomes": "Repair when Module 2 is wrong and the proposed class is correct, harm when Module 2 is correct, wrong-to-wrong otherwise. Calculate AUC and AP for repair vs harm, with equal-score ties preserved. Report coverage relative to old Module 3, per-direction counts, and baseline and old Module 3 seven metrics.",
+  "release_condition": "Only consider fitting later if each role includes at least two repairs and two harms and the new signal has AUC above 0.5 and above both controls on both roles. This is a screening safeguard, not a claim of external validity. Candidates protected by a submitted Module 2 change are not overwritten.",
+  "access": "Existing outputs only. No new forward, parameter update, development79 use, formal Test or mixed119 access. No deployment threshold or writeback fitting."
+}

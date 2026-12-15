@@ -1,0 +1,14 @@
+{
+  "fixed_at": "2026-11-14T14:31:33.387942+08:00",
+  "scope": "Fit488 supervision and route sensitivity static audit; no new model, training or evaluation",
+  "labels": "Only fit488 labels used for statistics; keep correct originals, identify direction for incorrect score-line-feasible records, separate infeasible records",
+  "no_oracle_weight": "Do not select a target point within intervals or produce deployed weights",
+  "inputs_contract": "Inference-available original route and both centered corrected branch score vectors; no true class or true-class interval as inference features",
+  "derivative_check": "Analytic cached fusedCE derivative wrt normalized CFP weight and route log-odds residual; hypothetical interface sensitivity, NOT gradient of previously used correctness MSE",
+  "protection": "Labels may define safe intervals for original correct fit records but do not guarantee protection for unseen records",
+  "no_122_selection": true,
+  "no79": true,
+  "noTest": true,
+  "no_training": true,
+  "stop": "Save audit and proposed task/gradient contract only; do not implement or fit a new router"
+}

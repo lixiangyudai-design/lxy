@@ -1,0 +1,93 @@
+{
+  "state": "FIXED_BEFORE_FORMAL_ENTRY_AND_TRAINING",
+  "seed": 0,
+  "updates": 147,
+  "batch_size": 8,
+  "dimensions": 768,
+  "bottleneck": 32,
+  "parameters": 149024,
+  "trainable": "CDRA only; original EI, INT, MSRA, heads, router and all original buffers frozen/eval",
+  "loss": "mean CE(final fusion_for_loss,y) only",
+  "auxiliary_losses": false,
+  "route_loss": false,
+  "other_new_losses": false,
+  "optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 50,
+      "eta_min": 1e-07
+    }
+  },
+  "optimizer_inter_val": 147,
+  "scheduler_note": "Reuse original project Optimizer exactly: warmup147, total7350, eta_min1e-7. Its initial lr is0; no compensating extra update.",
+  "train_data": "Existing current fitted deterministic eval-preprocessed TRAIN CLS, class-balanced1168 annotation-row sampling, no OOF claim, no new augmentation/features",
+  "sampling": "seed0 torch.randperm over original1168 rows; refill epoch when exhausted; same candidate set per record",
+  "evaluation_steps": [
+    0,
+    147
+  ],
+  "endpoint": "147 only; no best checkpoint selection or intermediate validation",
+  "no_Test": true,
+  "no_search": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "no_automatic_resume": true,
+  "formal_entry_gate": {
+    "records": "Same first2 unique training records per class as zero-update precheck; raw original inputs and full frozen model",
+    "checks": [
+      "Exact current cached CLS and formal raw feature capture",
+      "Exact raw current baseline and isolated readout at zero init",
+      "New per-image OCT scores, original centered median, router and output all exact",
+      "Actual EIFusion.forward with CLS injection agrees with deployable cached entry and isolated readout",
+      "Fixed label-free feature perturbation exercises refreshed per-image scores through actual original forward",
+      "Original full state and source/checkpoint SHA unchanged; gradients reach CDRA only"
+    ],
+    "max_allowed_forward_difference": 0
+  },
+  "stop_conditions": {
+    "nonfinite": "Stop immediately on any NaN/Inf in input, features, logits, loss, gradients, parameters or optimizer state",
+    "frozen_state": "Exact all-original-parameter and buffer equality against GPU snapshot before and after every step; stop on first difference",
+    "gradient_missing": "Stop if any CDRA parameter grad is None; zero norms tracked by CFP/OCT/shared group",
+    "zero_gradient_streak": 10,
+    "zero_gradient_exemption": "Shared zero is expected until output weights first change under a positive LR; initialization and lr0 first step exempt. After unlocking,10 consecutive exact zero-gradient steps pause.",
+    "new_score_consistency": "Reapply original head with the same slot-major B-record calls and compare exact values every step",
+    "train_inference_equivalence": "Require exact forward logits on every batch",
+    "residual_max_relative_L2": 0.1,
+    "residual_rule": "Pause immediately if any valid OCT or aggregated CFP residual/input vector L2 ratio exceeds0.10; denominator clamp1e-12",
+    "router_monitor_every_steps": 10,
+    "route_max_L1_change": 0.5,
+    "route_consecutive_monitors": 3,
+    "new_route_collapse": "On fixed8 TRAIN monitor records, fraction of weight>0.99 for either modality increases>=0.5 relative to init for3 consecutive monitors; pause. Existing baseline preference alone is not new collapse.",
+    "threshold_status": "Precommitted engineering guards, not clinically validated and not fitted using validation labels",
+    "pause_action": "Save evidence and stop process, no auto-resume or budget change"
+  },
+  "candidate_rule": "Fixed endpoint must gain net correct records, with mAP,mAUC,mS2,MacroF1 and all class recalls >= step0; otherwise no accepted improvement. Development-only rule, no significance claim.",
+  "base_checkpoint_sha256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "adapter_sha256": "6eed89ed3c8b8a1e3545c8bc075c0dedbc2c85a141620f6811e618af77ec5172",
+  "full_model_state_sha256": "277f569862b5e079fd1a30dd8a56e43e0881f03149339fd3ce5fadc780e6f8dc",
+  "train_OCT_sha256": "d49a1a4825e56d3544f99a44b1add96a77260aa1a59a663be023f39fff59cff1",
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "sources": {
+    "configuration": "reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+    "resume": "reproduction/nkm_ei_integration_resume_20261103/resume_protocol.json",
+    "train_OCT": "reproduction/nkm_single_screen_20261103/current_train_CLS.npz",
+    "val_OCT": "reproduction/nkm_ei_integration_resume_20261103/current_val_CLS.npz",
+    "train_CFP": "reproduction/lmf_integration_zero_train_20261104/paired_train_CLS.npz",
+    "val_CFP": "reproduction/lmf_integration_zero_train_20261104/paired_val_CLS.npz",
+    "feature_provenance": "reproduction/lmf_integration_zero_train_20261104/feature_provenance.json",
+    "feature_input_hashes": "reproduction/lmf_integration_zero_train_20261104/input_hashes.json",
+    "train_baseline": "reproduction/ei_raw_patch_region_probe_20261108/train_baseline_reference.npz",
+    "val_baseline": "reproduction/ei_raw_patch_region_probe_20261108/val_baseline_reference.npz",
+    "readout_weights": "reproduction/cdra_zero_update_precheck_20261113/current_readout_state.npz"
+  }
+}

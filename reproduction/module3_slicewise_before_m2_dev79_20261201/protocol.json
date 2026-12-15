@@ -1,0 +1,10 @@
+{
+  "scope": "Original 79 MMC-AMD development records and their frozen 134-slice exports only. No formal Test, model forward, fitting or search.",
+  "order": "Use module 1's frozen selected path, correct the per-slice OCT scores with the old Patch head, and then recompute module 2 and the original CFP/OCT fusion. No case-level M3 correction afterward.",
+  "equal_slice": "Use each slice's eight legacy Patch statistics and the same frozen scaler, head and coefficient 1. Apply the original PCV/wet mass-preserving score correction per slice with unchanged top-two eligibility and outside-class fallback. Equal weight in the OCT mean.",
+  "selective_slice": "Use the same per-slice correction only when the original slice and the sign of its Patch score both favor the same PCV/wet class, opposite to the unmodified native case OCT mean's winner. No case labels or fitted threshold. Selected corrections are not amplified. This contrasts decisions jointly with the reduced total correction magnitude.",
+  "pooling": "Add the mean of per-slice score deltas to the original native mean score so original backbone/precision behavior is inherited. Pass the corrected bag to the unchanged K-dependent centered median, K=3 bypass, and original routing. Verify exact no-op for zero deltas and rows with no adjusted slice.",
+  "reference": "Module 1 + module 2 and their unchanged old case-level M3. Report seven metrics, per-class metrics, paired changes and candidate audits. The 79 records are previously used development data.",
+  "test": false,
+  "training": false
+}

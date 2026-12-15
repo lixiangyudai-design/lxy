@@ -1,0 +1,13 @@
+{
+  "state": "LOCKED_BEFORE_FROZEN_EXTRACTION",
+  "objective": "Test whether OCT patch components orthogonal to the frozen native OCT Linear head add disease discrimination beyond frozen logits.",
+  "split": {"fit": "390-record upstream role, use all paired PCV/wet K=2 records only", "evaluate": ["all K=2 in calibration97", "all K=2 in development122"], "patient_separation": "UNKNOWN", "evaluation_notes": "Both roles have previously been used in exploratory development"},
+  "model": "Identical frozen 390-record EI+MSRA, same original first OCT INT anchor, CFP, native mean OCT and route, parity required",
+  "representation": "Use second-stage OCT final LayerNorm positions 5:1029. Compute the float64 row-space basis of the frozen OCT Linear(768,4) head with SVD. Subtract the projection from each Patch. Verify the residual dot product with all four classifier rows is zero within 1e-8. For each channel, compute unbiased=false within-slice Patch variance and average the two slices' variance, then apply log1p. Use PCA(16, full SVD) on fit role only and standardize the 16 resulting coordinates on fit role only.",
+  "control": "16 shared logits (CFP, pooled OCT, ordered OCT view1 and view2), and coordinatewise squares of their standardized values as 16 extra features.",
+  "candidate": "Same 16 shared logits, and the 16-dimensional projected-Patch variance PCA as extra features.",
+  "fitting": "33 nominal parameters per condition (32 inputs plus bias). Both standardized design matrices must have rank 32. Same single class-balanced L2 LogisticRegression per arm; C=1.0, max_iter=400, tol=1e-9, solver=lbfgs. No tuning or other fitting. EI/MSRA frozen.",
+  "writeback": "Reuse previous unchanged entry and polarity: native PCV/wet top-2, strict ordering, same pair log-mass and logits for other classes. Add new binary logit to raw PCV-wet margin with coefficient +1. Write back only when top-1 flips between PCV and wet.",
+  "acceptance": "Each role: beats matched logits-only on correct count, no increase relative to frozen base in either direction, no newly wrong base-correct records, no PCV or wet AP drop. At least one extra correction beyond the logits-only arm must lie outside the full four-node nonnegative weighted score convex hull. If not, stop this descriptor without tuning.",
+  "forbidden": ["formal Test", "new end-to-end training", "second hyperparameter attempt", "replace the source model"]
+}

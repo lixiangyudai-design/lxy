@@ -1,0 +1,20 @@
+{
+  "source": "Current MMC-AMD EI plus improved Module 1 selector and Module 2 three-OCT median bypass",
+  "module1_protocol_SHA256": "2109be2960446dde33507ea64732323ff4cbde70ca722a23c89aa9a665f84d96",
+  "development_reference_SHA256": "7b9d8d75369f8b884ed4204d3a8d0be9248abe47623363418409c7121e6f7df7",
+  "train_balanced_annotation_SHA256": "76588ccbe0ed0bad5f26884b9e1649b36bea35b58913fa4034ccd71922d3c888",
+  "shared_runner_SHA256": "8914d35c147506e5f8fdd3355954556e50fa50e58bfd9748787d395e5e653273",
+  "prefix_SHA256": "bdf42e9b9dfe9a8926e0b893c114744a5450b235d5fac92f27f44ce04b7caaab",
+  "training": "610 official unique training records, existing balanced annotation, existing fixed eval preprocessing, no backbone or upstream change",
+  "evaluation": "Original 79-record development set; step 0 identity and fixed step 147 evaluation, previously used for development; no official Test access",
+  "isolation": "Cache the frozen selected branch before OCT block 10. Reapply frozen blocks 10 through 12 and selected original MSRA before block 12. Run original Module 2 and original route on fresh OCT CLS and slice logits; the Module 1 branch decision remains frozen.",
+  "arms": ["frozen_baseline", "block10", "block12"],
+  "parameters": 1548,
+  "seed": 0,
+  "updates_per_arm": 147,
+  "batch_size": 8,
+  "loss": "Existing second-stage OCT auxiliary cross-entropy on mean CLS",
+  "optimizer": {"name": "SGD", "lr": 0.001, "momentum": 0.95, "weight_decay": 0.0},
+  "promotion": "Block 10 must beat both baseline and Block 12 in correct count and at least match both Macro-F1 and mAP. Require dry or wet recall gain and no decrease in PCV or wet recall versus baseline. No iteration, scale, or layer search on development.",
+  "test": false
+}

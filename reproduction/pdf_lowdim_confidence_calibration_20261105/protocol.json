@@ -1,0 +1,66 @@
+{
+  "created": "2026-11-05T20:29:32.833194+08:00",
+  "paths": {
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz",
+    "feature_provenance": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\feature_provenance.json",
+    "previous_protocol": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\protocol.json",
+    "previous_completed": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\completed.json",
+    "previous_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\reliability_predictions.npz",
+    "previous_verification": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\independent_verification.json",
+    "previous_split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\split_locked.json",
+    "previous_input_manifest": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\pdf_reliability_initialization_precheck_20261105\\input_manifest.json"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "device": "CPU",
+  "seed": 0,
+  "parameters": 8,
+  "features": "Per frozen branch: maximum Softmax probability, probability top1-top2 gap, entropy/log4; no CLS, label or raw image input",
+  "predictor": "two Linear(3,1) log-odds corrections, zero weights/biases; TCP_hat=sigmoid(logit(pmax)+delta) in exact-identity difference form",
+  "initial_prior": "maximum Softmax, not previous constant .5",
+  "initial_route": "a_m=TCP_hat_m/pmax_m, old Bx2 route modulated by a; delta0 gives a=1 exactly",
+  "target": "same TRAIN true-class probability of frozen CFP/robust OCT branch",
+  "loss": "same mean squared error over two TCPs",
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0
+  },
+  "updates": 200,
+  "batch": "same full fitting subset488",
+  "checkpoint": "endpoint200 only, no early stop or best point",
+  "split": "Same488/122 record-level split as previous probe; now reused for development; upstream saw all610, not OOF or independent",
+  "developer79": "initialization identity only, never trained-head evaluation",
+  "criteria": {
+    "identity": "all610 TRAIN and79 DEV native logits and probabilities bitwise unchanged; gradients finite nonzero",
+    "target_increment": "both internal-heldout branch MSE strictly lower than maximum-Softmax MSE",
+    "relative_increment": "internal-heldout exactly-one-correct selection strictly above maximum Softmax18/24, previous estimator15/24 and always-OCT13/24"
+  },
+  "changes_vs_previous": [
+    "CLS input replaced by3 confidence statistics per branch",
+    "capacity1538 to8",
+    "prediction starts frompmax rather than.5",
+    "route uses calibration ratio rather than raw predictedTCP; zero identity remains"
+  ],
+  "limits": [
+    "Not a single-factor input/capacity ablation",
+    "No label or validation-based feature or parameter search",
+    "Same internal holdout has influenced this design; developer result only",
+    "Dry19 training source contains no branch errors",
+    "No patient independence mapping",
+    "Original PDF confidence supervision only borrowed; not full Co-Belief/RC",
+    "Initialization identity does not guarantee postfit classification protection"
+  ],
+  "no_gpu": true,
+  "no_test": true,
+  "no_original_model_forward": true,
+  "no_79_endpoint": true,
+  "no_search": true,
+  "real_fit_runs": 1,
+  "stop": "Stop after one CPU calibration probe; no formal fusion training or next model"
+}

@@ -1,0 +1,9 @@
+batch,method,parameter,present,finite,norm,auxiliary_CE,fusion_CE,auxiliary_loss_requires_grad,fusion_loss_requires_grad,updates
+first_batch,top1,author.fc.0.weight,True,True,0.0,0.0011661186581477523,0.0010656830854713917,True,False,0
+first_batch,top1,author.fc.2.weight,True,True,0.13162820041179657,0.0011661186581477523,0.0010656830854713917,True,False,0
+first_batch,top16,author.fc.0.weight,True,True,0.0,0.0011661186581477523,0.0010656830854713917,True,False,0
+first_batch,top16,author.fc.2.weight,True,True,0.03419646993279457,0.0011661186581477523,0.0010656830854713917,True,False,0
+multi_OCT_coverage,top1,author.fc.0.weight,True,True,0.0,0.0020684897899627686,0.0014221880119293928,True,False,0
+multi_OCT_coverage,top1,author.fc.2.weight,True,True,0.16036993265151978,0.0020684897899627686,0.0014221880119293928,True,False,0
+multi_OCT_coverage,top16,author.fc.0.weight,True,True,0.0,0.0020684897899627686,0.0014221880119293928,True,False,0
+multi_OCT_coverage,top16,author.fc.2.weight,True,True,0.049972303211688995,0.0020684897899627686,0.0014221880119293928,True,False,0

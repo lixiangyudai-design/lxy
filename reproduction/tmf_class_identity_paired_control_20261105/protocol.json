@@ -1,0 +1,50 @@
+{
+  "created": "2026-11-05T21:22:08.813007+08:00",
+  "paths": {
+    "previous_predictions": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\predictions_TRAIN_source_only.npz",
+    "previous_protocol": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\protocol.json",
+    "previous_verification": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\independent_verification.json",
+    "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\tmf_correctness_objective_control_20261105\\split_locked.json",
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "arms": [
+    "ORDERED_CLASS",
+    "SORTED_CONTROL"
+  ],
+  "features": "same3 confidence statistics +4 frozen branch probabilities; fixed class order versus descending value order only",
+  "parameters_per_arm": 16,
+  "seed": 0,
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0
+  },
+  "updates_per_arm": 200,
+  "total_updates": 400,
+  "fit_records": 488,
+  "internal_development_records": 122,
+  "target": "same0/1 branch correctness",
+  "loss": "same mean squared error (binary Brier)",
+  "initialization": "same zero log-odds correction, pmax prior and neutral old route",
+  "criterion": "ORDERED_CLASS must select strictly more correct branches than BOTH maximumSoftmax18/24 and same-parameter SORTED_CONTROL; both ORDERED branch Brier strictly lower than maximumSoftmax",
+  "checkpoint": "end200 only, no best point or search",
+  "scope": "one paired comparison, not multiple seeds or hyperparameter search",
+  "limits": [
+    "122 reused development records; upstream task-fitted, notOOF",
+    "No patient independence mapping",
+    "dry19 has no true-class branch errors",
+    "No automatic79 endpoint fusion evaluation",
+    "Borrowed correctness supervision, not original TMF replication"
+  ],
+  "no_test": true,
+  "no_gpu": true,
+  "no_original_model_forward": true,
+  "stop": "Stop after pair; no additional configuration or formal fusion"
+}

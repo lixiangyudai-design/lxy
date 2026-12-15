@@ -1,0 +1,9 @@
+split,condition,N,selected_correct,gained_vs_prior,lost_vs_prior
+fit488,PRIOR_ONLY,81,58,0,0
+fit488,CFP_ONLY_ANCHORED,81,74,17,1
+fit488,OCT_ONLY_ANCHORED,81,77,19,0
+fit488,BOTH_ANCHORED,81,80,22,0
+internal_development122,PRIOR_ONLY,24,18,0,0
+internal_development122,CFP_ONLY_ANCHORED,24,17,2,3
+internal_development122,OCT_ONLY_ANCHORED,24,18,3,3
+internal_development122,BOTH_ANCHORED,24,19,4,3

@@ -1,0 +1,6 @@
+{
+  "candidate": "Original frozen permuted-layout Patch output with the existing flip-only writeback.",
+  "rule": "Accept an existing proposed PCV/wet flip only if at least one OCT slice original second-stage head assigns the proposed class strictly higher logit than the old class. Otherwise restore complete original fused logit row. If no flip, restore original fused logit row. Equality gives no support.",
+  "input": "prediction ids, base and frozen flip_only logits, original per-slice OCT logits, offsets. No true label influences the decision.",
+  "limits": "Rule suggested after reviewing six flips from holdout122. 122 and 97 replays are retrospective development diagnostics. No re-fitting, tuning, formal Test, or additional feature extraction."
+}

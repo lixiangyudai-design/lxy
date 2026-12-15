@@ -1,0 +1,61 @@
+{
+  "state": "FIXED_BEFORE_FROZEN_CAPTURE",
+  "seed": 0,
+  "config": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/fusion_loss_control.json",
+  "base_checkpoint": "/root/autodl-tmp/ei_reproduction_20261017/out/mmc-amd_train_balance/Models/mmc-amd_val/mmc_dinov2_b_ei_modal01_all_sgd_ft_448.json/runs_0/best_model.pkl",
+  "base_checkpoint_sha256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "base_state_sha256": "b3c16dd016cbcefcc24ae6d3bf3916d289b28e8214afd41511903959ed6217a5",
+  "checkpoints": {
+    "BASELINE": {
+      "path": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_scale_condition_control_20261031/A_MSRA/endpoint147_adapter.pt",
+      "sha256": "6eed89ed3c8b8a1e3545c8bc075c0dedbc2c85a141620f6811e618af77ec5172",
+      "state_sha256": "c71143bf5c21f9b94e31098c503188fe1542bbd53b446572e860393b70c24a94",
+      "expected_correct": 69
+    },
+    "CE147": {
+      "path": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/msra_supcon_paired_screen_20261101/CE_ONLY/endpoint147_adapter.pt",
+      "sha256": "223a2a928de2897a5ea96f720f472d71f970bb0ecf522c0a95154c577814c8c1",
+      "state_sha256": "193cacfd0dce447bc760ac95f8e529e53ed17a3b6cf8fe589eade9ab140bb04e",
+      "expected_correct": 64
+    }
+  },
+  "reference_files": {
+    "BASELINE": "baseline_reference.npz",
+    "CE147": "ce_reference.npz"
+  },
+  "data": "Same official79 development val records; original sorted-first stage1 OCT; original all-stage2-OCT mean path",
+  "capture": [
+    "postnorm postaggregation CFP/OCT CLS",
+    "two cross-modally informed branch logits",
+    "native route input/logits/weights",
+    "native final logits",
+    "original first scores/INT projections"
+  ],
+  "mixes": {
+    "A_old_old": [
+      "old_route",
+      "old_scores"
+    ],
+    "B_oldroute_newscores": [
+      "old_route",
+      "new_scores"
+    ],
+    "C_newroute_oldscores": [
+      "new_route",
+      "old_scores"
+    ],
+    "D_new_new": [
+      "new_route",
+      "new_scores"
+    ]
+  },
+  "diagnostic_meaning": "Fixed saved-score arithmetic interventions, not deployable fused models or unique training causal proof",
+  "output_equivalence": "exact all79 IDs/labels/counts/single/mean to each historical raw NPZ; stop on mismatch",
+  "analysis": "All79 plus6new errors/1correction/1wrong-class change; fixed competitor per record; float64 delta terms plus native rounding residual",
+  "no_training": true,
+  "no_backward": true,
+  "no_optimizer": true,
+  "no_weight_search": true,
+  "no_test": true,
+  "server_keep_on": true
+}

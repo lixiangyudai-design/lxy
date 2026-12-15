@@ -1,0 +1,168 @@
+{
+  "fixed_at": "2026-11-14T21:55:38.011019+08:00",
+  "purpose": "Simplify to affine readout and isolate optimization/calibration contributions, not rescue failed nonlinear stability or select best arm",
+  "sources": {
+    "cache": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz",
+    "split": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json",
+    "action_labels": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_conditioned_correction_feasibility_20261114\\verified_outputs\\fit488_action_and_sensitivity.csv",
+    "reference_run": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114",
+    "reference_evidence": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114",
+    "constant_control": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114"
+  },
+  "historical_closeout": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114",
+  "historical_affine_checkpoint": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\AFFINE_CONTROL_SEED0\\terminal_raw.pt",
+  "source_SHA256": {
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\training_protocol.json": "47b2993962fa450dd968386a4d6d696b5d0346ddfd7c782b0d30911bc7d459a1",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\controlled_fit.py": "b4de5cde8c3b2468457d50cf6c825fd6f5353599ed7232cf70666df2566debf0",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\route_residual.py": "4ad143177465d501ba9b53121a59e0547ba5309f56e8915ba8df80f26cdfe5b2",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\B_COMMON_DIRECTION\\terminal.pt": "b8f5d51d18ae3494ec2a058da740b82ea3e78de2bef950010e6bbaec8440087d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_decision_protected_control_stable_run_20261114\\run\\completed.json": "e94c0283d08ccf4ac1bd63818697c523fed42eec902b3cb85c1599d2aab57467",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\execution_receipt.json": "cf7f52617dac44011a6dd5fc83d8f87bf5e1c0ae1e907fd81cb2963c9b6e0b3d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\train_only_scale_receipt.json": "8641f0eb1e7640fbac7e6c0ab87a9b4fb5ca6171a6a09591669d173e36dfeb09",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\fit488_fixed_calibration_NOT_WEIGHTS.npz": "683de31c52906715c0681f9308031d4c05c12ba0d163299d019aa945cec21b4c",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_guard_evidence_audit_20261114\\internal122_fixed_calibration_NOT_WEIGHTS.npz": "a982b441c3c9c598bc5ece0eaea07dbba2022c9bcfefa55aa5340aaaa17446f9",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114\\execution_receipt.json": "8b55655ff09a1e87e532cb8807e13f4ec998c367089b375e8fd9419da7d8baa7",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114\\independent_review_receipt_v2.json": "b41b2e739de9b281b730181ff76216d39e11a86b32bf611bb9feeb5544ee0c24",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114\\fit488_comparison_NOT_WEIGHTS.npz": "726a98574f885ff49150f39d7c1ac8efc31e5b6e5cdc407ac5e598632b382ef0",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114\\internal122_comparison_NOT_WEIGHTS.npz": "64e9803681fb53497b970e5cc12c4724d6341b92feee44a54263b8d1892efc94",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_constant_residual_control_20261114\\interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cdra_train_class_margin_residual_audit_20261113\\attempt_02_tap_outputs\\train_endpoint_diagnostics.npz": "2b17276fd0a4caea938f33a21fe200556d45b57e42cc7207a0d4152215767c90",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\trust4conflict_prior_anchor_repair_20261114\\split_locked.json": "78273dfdfb113ec631e82013127015e7897ad7cf6bc8e4819c06a6739f2fa56a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_conditioned_correction_feasibility_20261114\\verified_outputs\\fit488_action_and_sensitivity.csv": "c1b9fa336d9be6d6bc53a2fdbb2108846a8f3d12c7d54a02166bfabd7df9cfff",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\protocol.json": "53a8863981eefc908b1a5dd274c6d1862b17e4aee940a8d9f8df517c016b76da",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\affine_auxiliary_failure_review.json": "e729b293bc6f520476abf73b7d10c0cf5b4c93f75054b04106440bcf7921f029",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\run\\AFFINE_CONTROL_SEED0\\failed_state_DIAGNOSTIC_ONLY.pt": "34007184bb443bdfbdeb9748a4c0eb99c4120f8d092e3de4f842db19d0768089",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\completed.json": "6dbceaf2538c3d8ebad8d5c1dffc2a3bfe4482fea604cc3bb04bcc1b3e10a222",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\AFFINE_CONTROL_SEED0\\terminal_raw.pt": "5f89228f3db83faacdde7ae6ed507fd5a78a045a79f5f800b2a014ab5a64dbd9",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\AFFINE_CONTROL_SEED0\\fit_only_calibration.json": "31dbe2cbe5e267348bd3b220c44fd8d6875da87c50187966100fc61a58499914",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\overall_metrics.csv": "d6587c5d611af0f9f98ba99cf579f68c937e694c9211ee7e367900e29e26043a",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\final_review\\independent_review_receipt.json": "926465ccfa2a9bd7558138ef5b8732495288e8edd1367bbeaf87a4e63fd73266",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\fit488_terminal_predictions.npz": "5268127fb7b7f492930c60b004227d81b86459c50d6fa1dec467bafb8e621429",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\completion\\internal122_terminal_predictions.npz": "5d9e964839c94e061ca3d0e6bba84d8c966d3190e6c7bb000b1b3a575cad635d",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\route_residual.py": "4ad143177465d501ba9b53121a59e0547ba5309f56e8915ba8df80f26cdfe5b2",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37",
+    "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\route_module3_closeout_validation_20261114\\interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5"
+  },
+  "model": {
+    "input": "10 centered branch scores plus original two route weights",
+    "actual_input_dimensions": 10,
+    "hidden": "Same frozen seed0 Linear10to8 with bias",
+    "activation": "Identity",
+    "output": "Linear8to1 with bias zero-initialized",
+    "total_parameters": 97,
+    "trainable_parameters": 9,
+    "hidden_parameters": 88,
+    "function": "Affine in inputs; actual unfolded FP32 two-layer implementation retained; no folded deployment claim",
+    "no_added_visual_information": true
+  },
+  "new_fits": [
+    {
+      "name": "AFFINE_ORDINARY_CE",
+      "hidden_seed": 0,
+      "direction": "Negative gradient of mean fused CE28 normalized to infinity norm1"
+    }
+  ],
+  "max_new_fits": 1,
+  "max_opportunities": 200,
+  "ordinary_gradient_tolerance": 1e-12,
+  "backtracking": {
+    "start": 1.0,
+    "shrink": 0.5,
+    "max_trials": 20,
+    "armijo": 0.0001
+  },
+  "matching": "Identical data, initialized tensors, frozen set, target CE28, FP32/FP64 ratio kernel, step and stopping rules, and train-only calibration as saved affine common-direction arm. Only update direction differs. Actual accepted update counts can differ.",
+  "fit_groups": {
+    "protect_original_correct": 449,
+    "correctable_CE": 28,
+    "increase_CFP": 27,
+    "increase_OCT": 1,
+    "unreachable_excluded_from_loss": 11
+  },
+  "calibration": "k=1 if all fit449 remain correct to endpoint; otherwise 0.99 times first analytic loss boundary along k in[0,1]; no internal labels or C targets used. Verify actual FP32 fit449 all remain correct, fail if not.",
+  "arms": [
+    "BASELINE",
+    "GLOBAL_CONSTANT_REFERENCE",
+    "ORDINARY_RAW",
+    "ORDINARY_SAFE",
+    "COMMON_RAW",
+    "COMMON_SAFE"
+  ],
+  "reuse": "COMMON_RAW/SAFE use the already trained affine100-step terminal exactly; global constant and baseline reuse verified predictions. No LP refit, nonlinear refit, initialization repeats or grid.",
+  "mechanism_contrasts": [
+    {
+      "question": "Safety calibration",
+      "pairs": [
+        [
+          "ORDINARY_SAFE",
+          "ORDINARY_RAW"
+        ],
+        [
+          "COMMON_SAFE",
+          "COMMON_RAW"
+        ]
+      ],
+      "interpretation": "Report corrections lost/kept, new errors avoided and all metric/recall tradeoffs; do not infer absolute future safety"
+    },
+    {
+      "question": "Common descent direction",
+      "pairs": [
+        [
+          "COMMON_RAW",
+          "ORDINARY_RAW"
+        ],
+        [
+          "COMMON_SAFE",
+          "ORDINARY_SAFE"
+        ]
+      ],
+      "interpretation": "Matched algorithm comparison. Shared update ceiling and stopping rule, not identical number of steps or guarantee of global optimum"
+    },
+    {
+      "question": "Case dependence",
+      "pairs": [
+        [
+          "COMMON_SAFE",
+          "GLOBAL_CONSTANT_REFERENCE"
+        ],
+        [
+          "ORDINARY_SAFE",
+          "GLOBAL_CONSTANT_REFERENCE"
+        ]
+      ],
+      "interpretation": "Constant is fixed historical train-only safe control, not optimized to the same CE objective; not a fully capacity/optimizer-matched fit. Do not infer importance only from total count"
+    }
+  ],
+  "precommitted_analysis": {
+    "primary": "COMMON_SAFE is a mechanism audit reference, already known not to pass all previous above-constant gates; no reset or weakening of old failure",
+    "base_candidate": "fit corrections>=2/newerrors0; internal corrections>=1/newerrors0; mAP,mAUC,mS2,MacroF1 and every classRecall>=baseline",
+    "above_constant": "internal correct>=constant,newerrors<=constant,MacroF1>constant,mAP>=constant",
+    "dominance": "A no worse than B on internal correct,newerrors,mAP,mAUC,mS2,F1 and every classRecall, with at least one strict; mixed tradeoffs reported as MIXED, not overall winner",
+    "new_arm_not_promoted": "Ordinary CE is a control, not a post-hoc chosen new final model",
+    "nonlinear_prior_decision_preserved": true
+  },
+  "evaluation": "Only fixed terminal after legitimate early stop or200 opportunities; internal122 evaluated after new fit and calibration finish. Metrics softmax from unified evaluator, Macro P/R/F1, perclass and full sample changes. No79/Test, no upstream forward or GPU.",
+  "limits": [
+    "488/122 only a new-head split; frozen upstream saw all610",
+    "122 repeatedly used for development; no full-chain OOF or independent generalization",
+    "No verified patient mapping",
+    "Affine parameterization retains fixed seed0 projection; removing GELU does not prove initialization sensitivity solved",
+    "Calibration protects observed original-correct fit records only",
+    "No novelty assertion or complete three-module paper ablation"
+  ],
+  "safety": {
+    "no_historical_mutation": true,
+    "no_automatic_retry": true,
+    "no_budget_extension": true,
+    "no_next_experiment": true
+  },
+  "scripts_SHA256": {
+    "affine_readout.py": "5b6b20d8e172fe57ec0869eb04aabae91484155f8da06bd4b51ca3067fc06709",
+    "interval_helpers.py": "e65623e84690d84a6e516bfdbb7c5cc9c9a2b78855b5ff95810def48581441a5",
+    "prepare.py": "97ec792c88d7eb2e2cac824ddeeec6520562107f91ae909d557a92f9deeacd9c",
+    "route_residual.py": "4ad143177465d501ba9b53121a59e0547ba5309f56e8915ba8df80f26cdfe5b2",
+    "run_controls.py": "801d8deb38ac77e12de5a2d783b68839150bc6ccefed9ed307b49c8bddb3616d",
+    "single_label_metrics.py": "8a6baefa2336f7f9cdc4b78c1660c428c7ebc598ae289d5882de61ca415fad37"
+  }
+}

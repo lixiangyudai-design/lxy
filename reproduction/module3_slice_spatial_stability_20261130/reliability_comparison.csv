@@ -1,0 +1,9 @@
+role,feature,repairs,harms,AUC,AP,wins,ties
+calibration97,strongest_slice_margin,4,2,0.5,0.7708333333333333,4,0
+calibration97,patch_mean,4,2,0.125,0.5666666666666667,1,0
+calibration97,shuffled_residual,4,2,0.0,0.525,0,0
+calibration97,largest_window_removed_residual,4,2,0.125,0.5666666666666667,1,0
+development122,strongest_slice_margin,5,4,0.6,0.7753968253968253,12,0
+development122,patch_mean,5,4,0.45,0.6392857142857142,9,0
+development122,shuffled_residual,5,4,0.30000000000000004,0.4920634920634921,6,0
+development122,largest_window_removed_residual,5,4,0.45,0.5726190476190476,9,0

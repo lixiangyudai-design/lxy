@@ -1,0 +1,44 @@
+{
+  "created": "2026-11-05T14:18:22.679969+08:00",
+  "scope": "Static EI/author code + isolated CPU FP32 synthetic author CMSA and one64-channel bottleneck wrapper, no original-model integration",
+  "original": {
+    "C": 768,
+    "reduction": 2,
+    "grid": [
+      32,
+      32
+    ],
+    "batch": 1,
+    "default_cross_modal_ratio": 0.3
+  },
+  "one_adapter_probe": {
+    "input_dim": 768,
+    "hidden": 64,
+    "selection": "Fixed engineering reuse of existing MSRA width; not chosen on labels/results, no width search",
+    "formula": "r_m=Down_m(LN_nonaffine(patch_m)); c_O,c_F=author_CMSA(r_O,r_F); patch_new_m=patch_m+zero_initialized_Up_m(c_m-r_m)",
+    "bias": true,
+    "initialization": "Both Up weights and biases zero, RNG preserved",
+    "special_tokens": "CLS+4register prefix and1INT suffix excluded from maps and returned unchanged"
+  },
+  "tests": [
+    "Actual author parameter count/shape/finite outputs",
+    "Author identity failure at init measured, not fixed silently",
+    "One64-channel wrapper parameter count and exact identity",
+    "Deterministic sameCFP/differentOCT dependency with original nonzero module",
+    "Token-map roundtrip and preservation of excluded tokens",
+    "All new probe parameters/buffers unchanged, gradsNone, eval, no optimizer"
+  ],
+  "no_training": true,
+  "no_backward": true,
+  "no_optimizer": true,
+  "no_EI_forward": true,
+  "no_images": true,
+  "no_labels": true,
+  "no_Test": true,
+  "no_metrics": true,
+  "no_GPU": true,
+  "no_new_dependencies": true,
+  "no_saved_model_weights": true,
+  "no_search": true,
+  "stop": "Record integration barriers; do not invent a multiOCT CFP aggregation rule or launch full model/training"
+}

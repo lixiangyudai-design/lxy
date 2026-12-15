@@ -1,0 +1,46 @@
+{
+  "status": "LOCKED_BEFORE_FORMAL_TEST",
+  "objective": "One fixed paired evaluation of original Module 2 versus its isolated dual-OCT conflict damping with flip-only writeback.",
+  "cohort": "Original MMC-AMD formal mmc-amd_test, all 79, no redistribution, no development mixing",
+  "history": "This test cohort was evaluated before in related research. Current comparison is a fixed formal Test re-evaluation. Patient-level separation unknown.",
+  "labels": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "expected_N": 79,
+  "expected_counts": [
+    20,
+    19,
+    20,
+    20
+  ],
+  "test_annotation_sha256": "9722ec89840b94b1cbe7ba3ef9d53d24b73d4c6e22b53cee5fe49f0f7e9e62ae",
+  "split_sha256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "checkpoint_sha256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+  "adapter_sha256": "906b2c5eba97260686c0690963e6e5302a6bcc478414476c4c05b7aebfa6b48f",
+  "frozen_state_sha256": "f35e8e61bb67c07d46112bd55cde0023559ef9b11536f2333480334a2c75db49",
+  "readout_sha256": "32e3458c787ea11787da91d370d82d7b5636165665dc7acc5fde1afb5b6091d9",
+  "prevalidated_entry_protocol_sha256": "575c532f29ee9f459fc8735c41e54ac31ff363bd1fc1664b1fbae6509f5e0538",
+  "comparisons": [
+    "same checkpoint native Module 2 mean plus centered median",
+    "same Module 2 with fixed conflict damping and flip-only native FP32 writeback"
+  ],
+  "metrics": [
+    "Macro-F1",
+    "mAP",
+    "mAUC",
+    "correct count",
+    "PCV to wet AMD and wet AMD to PCV",
+    "PCV and wet AMD class AP",
+    "corrections and new errors",
+    "eligible and committed counts"
+  ],
+  "screen": "Use predeclared fixed evaluation: at least one correction, no new errors, no increase in either target confusion, and neither class AP lower. Also report Macro-F1 and mAP individually; unchanged predictions and scores mean no observed benefit.",
+  "repeats": 1,
+  "training": false,
+  "parameter_search": false,
+  "threshold_search": false,
+  "development_labels_access": false
+}

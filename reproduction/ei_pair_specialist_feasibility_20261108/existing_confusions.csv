@@ -1,0 +1,16 @@
+split,true_class,predicted_class,N
+train610,pcv,wet_amd,10
+train610,wet_amd,pcv,37
+train610,wet_amd,dry_amd,4
+fit488,wet_amd,pcv,31
+fit488,pcv,wet_amd,6
+fit488,wet_amd,dry_amd,2
+internal122,pcv,wet_amd,4
+internal122,wet_amd,pcv,6
+internal122,wet_amd,dry_amd,2
+development79,dry_amd,no_amd,1
+development79,wet_amd,pcv,3
+development79,dry_amd,wet_amd,2
+development79,pcv,wet_amd,1
+development79,pcv,dry_amd,1
+development79,dry_amd,pcv,1

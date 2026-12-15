@@ -1,0 +1,20 @@
+{
+  "seed": 0,
+  "MSRA_updates": 147,
+  "training_role": "upstream_balance (390 unique / 748 balance rows)",
+  "Fitting": "upstream_unique",
+  "calibration_role": "calibration97",
+  "candidate": "Historical constraint LP anchor + matched score/CLS residual, fixed fits on 390 only, no action selector",
+  "interpretation": "Compare frozen anchor versus fixed candidate, also report unmodified median baseline",
+  "excluded": [
+    "development122",
+    "historical formal Test",
+    "historical mixed119"
+  ],
+  "source_split_sha256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+  "stage_sha256": {
+    "CFP": "b5e428b5737ee735b57ed5f5dc89c8c81c48c5e925e8c2afe9796d9bcad1922b",
+    "OCT": "f6dab912c06e2a5ceae8c0cb16d219f46b4cdf9a8b27491de288ea81f50d025f",
+    "EI": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee"
+  }
+}

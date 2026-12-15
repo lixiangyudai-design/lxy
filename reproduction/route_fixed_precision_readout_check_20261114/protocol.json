@@ -1,0 +1,14 @@
+{
+  "scope": "One fixed candidate functional readout on fit488 cached branch scores, no training and no encoder",
+  "direction": "Previously saved NONE__EVERY_CORRECTION_RECORD_NONINCREASING_CE; no change or renormalization",
+  "fixed_t": 0.5300853896435778,
+  "t_rule": "Midpoint of the previous shared two-record safe interval (0.5196820915696548,0.5404886877175007). This is a train-cache diagnostic choice, not an independently learned step or a learning rate. No alternate t allowed.",
+  "candidate": "Use torch.func.functional_call to provide hypothetical final-layer weight=t*d[:8] and bias=t*d[8] in FP32. Never write into the neutral model, optimizer, historical weights, or save a checkpoint.",
+  "source_interface": "Byte-identical copy of previously audited route_residual.py",
+  "actual_precision": "CPU PyTorch FP32 new head, original cached native-score values converted as in audited interface; do not newly quantize corrected OCT scores",
+  "precision_boundary": "Repeat the same fixed candidate under outer CPU BF16 autocast to verify that the interface's explicit FP32 enclave preserves output exactly. This is not original CUDA BF16 end-to-end execution.",
+  "checks": ["Neutral readout exactly reproduces cached baseline", "Candidate finite with nonnegative route and row-sum deviation <=2e-7", "All449 original correct records remain correct", "Exactly the two prior primary overlap records corrected", "FP32 outputs agree with previous continuous FP64 ray within1e-5 and all argmax agree", "Outer CPU BF16 autocast leaves the FP32 enclave outputs exactly unchanged", "Neutral model state and all input hashes unchanged"],
+  "failure": "Any failed check stops this candidate. Preserve evidence, do not alter direction, t, precision, threshold or model to obtain a pass.",
+  "limits": "Fit488 is in-sample upstream and was used to construct direction and t interval. This only validates finite-precision readout implementation, not learnability or generalization.",
+  "no": ["backward", "optimizer", "parameter update", "training", "DEV79", "Test", "internal122 evaluation", "new parameter search", "automatic next experiment"]
+}

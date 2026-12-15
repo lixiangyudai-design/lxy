@@ -1,0 +1,23 @@
+{
+  "task": "Decompose saved115/122 UNIFORM checkpoint without redundant training",
+  "primary_conditions": {
+    "BASE": "z0",
+    "MEAN_ONLY_HALF": "z0+0.5delta_mean",
+    "MAX_ONLY_HALF": "z0+0.5delta_max",
+    "DUAL_HALF": "z0+0.5delta_mean+0.5delta_max"
+  },
+  "weights_fixed_before_execution": true,
+  "source": "Verified old UNIFORM200 checkpoint",
+  "scope": "Frozen component deletion at same coefficients, not new standalone unit-coefficient training",
+  "why_no_training": "Disjoint trainable mean/max parameter blocks; sum of two separate0.5CE losses; frozen features/route; per-parameter Adam without global clipping",
+  "verify_training_separability": "One gradient-block comparison on locked first8fit records, no updates",
+  "data": "Same122internal records; raw train cache only for necessary head replay",
+  "baseline_reproduction": "Full dual logits must exactly reproduce existing115 endpoint before ablation; otherwise stop",
+  "no_original_EI_forward": true,
+  "no_optimizer": true,
+  "no_updates": true,
+  "no_weight_search": true,
+  "no79": true,
+  "no_Test": true,
+  "stop": "Report fixed four conditions plus unique/overlap corrections; no extra experiments"
+}

@@ -1,0 +1,45 @@
+{
+  "time": "2026-10-21T15:04:09.063848+08:00",
+  "state": "fixed_before_validation",
+  "updates_each_arm": 1470,
+  "arms": [
+    "control",
+    "prototype"
+  ],
+  "seed": 0,
+  "batch_size": 8,
+  "validation_interval": 147,
+  "optimizer": "SGD",
+  "lr": 0.0001,
+  "schedule": "147-step warmup, cosine to1e-7 at1470",
+  "trainable_MSRA": 198016,
+  "new_training_only_parameters": 98560,
+  "projection_dim": 64,
+  "classes": 4,
+  "temperature": 0.1,
+  "prototype_initialization": "training only610 unique annotations, equal modal and class means; no val fitting",
+  "prototype_weight": "initial4-case training gradient calibration: cap0.05 floor1e-6,target<=10% of original up.weight gradient norm for both modalities; ramp147 steps; no global guarantee",
+  "predictive_path": "original EI classifiers and routing; no prototype classifier in predictions",
+  "initialization": "selected EI+MSRA checkpoint7f5acc62ba2a; both arms identical",
+  "selection": "maximum unrounded validation mAP, earliest tie",
+  "acceptance": "candidate best mAP>start and mS2>=start; additional prototype effect requires also candidate best mAP>control best and mS2>=control best",
+  "data": "original random training views and augmentations, balanced1168 rows, validation79; no Test",
+  "prohibited": [
+    "parameter search",
+    "more seeds",
+    "extra budget",
+    "automatic retry",
+    "shutdown",
+    "reboot"
+  ],
+  "source_sha256": {
+    "reproduction/prototype_aux_20261021.py": "d7dd37f368e6d8b1ac78a53688331ddf306a6dde1e5347589a828d7658af0ded",
+    "reproduction/prototype_aux_screen_20261021.py": "fadbdbaf0346c63fa74b0aaed9dd729de6562953ace6ffee95413cc39ae47535",
+    "reproduction\\prototype_aux_preparation_20261021\\run_prototype_aux_phase.py": "29cbd0739619c29c8281586c6722f72b5b88a64eabebba896ccf606d13e21eb5"
+  },
+  "limitations": [
+    "new1470 updates per arm, not cold-start reproduction",
+    "exploratory seed0 and repeatedly inspected validation set",
+    "one shared prototype per class cannot claim complete lesion modeling"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "state": "LOCKED_BEFORE_PERTURBATION_FORWARD",
+  "gains": [
+    0.9,
+    1.0,
+    1.1
+  ],
+  "scope": {
+    "holdout122": {
+      "records": 122,
+      "eligible": 4,
+      "batch_numbers": [
+        5,
+        6,
+        12
+      ]
+    },
+    "dev79": {
+      "records": 79,
+      "eligible": 3,
+      "batch_numbers": [
+        4,
+        6,
+        7
+      ]
+    }
+  },
+  "preprocessing": "Only second-stage second slice RGB pixel multiplier, round and clip to uint8, then native preprocessing; unaltered Stage1 anchor and CFP",
+  "acceptance_diagnostic": "Aggregate-vs-anchor class margin of second view strictly positive at all three gains; no tuning",
+  "additional_output": "Full mean fusion class and margin under the same fixed gains",
+  "expected_SHA256": "461687b04df6308317940d64e1255c14f2e2d5831703c3108c9929b6919cf05b",
+  "source_caches": {
+    "holdout122": {
+      "path": "ei_upstream_excluded_single_chain_20261116_posix_verified/verified_download/heldout122_outputs.npz",
+      "sha256": "36d81a8e0e2ab86dc6d1ae96a5349da453b7fbdfdd4200b4ca06a91700c323c2"
+    },
+    "dev79": {
+      "path": "ei_mmc_legacy_three_modules_pooled_audit_20261123/frozen_upstream/MSRA_ON.npz",
+      "sha256": "3c4bc988c89d8abd94b50aae59d25bd71061019e3d8007ec19e0117a86f3ab86"
+    }
+  },
+  "Test_read": false,
+  "training": false,
+  "holdout_checkpoint_SHA256": "b9fe6c0e0a827b06bf2da41740834e7924ee57f3203df2d03e78bc6f8a2e6df7",
+  "holdout_state_SHA256": "c77fa3bd02490fba018c58c3e5ba1f7f40ffab076783702c7aab68e8bf039821",
+  "dev_base_checkpoint_SHA256": "0db171833280a5241d9c808f9bc950975d52034e9914e500312d4c0aa7ee4b63",
+  "dev_adapter_SHA256": "6eed89ed3c8b8a1e3545c8bc075c0dedbc2c85a141620f6811e618af77ec5172"
+}

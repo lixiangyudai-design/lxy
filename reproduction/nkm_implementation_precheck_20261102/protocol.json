@@ -1,0 +1,18 @@
+{
+  "source_commit": "083871344ba9fadd4fdb2d73714ec70b63d65b04",
+  "val_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_oct_multi_instance_zero_train_20261025\\layout_consistent_run\\val_per_OCT_CLS.npz",
+  "baseline_components": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_ce_drift_component_diagnostic_20261101\\verified_download\\BASELINE_components.npz",
+  "real_feature_checkpoint": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "scope": "CPU author NKM only, no EI forward, no labels, no training/optimizer/updates/Test",
+  "dtype_tests": [
+    "FP32",
+    "FP64"
+  ],
+  "cpu_seed": 0,
+  "initialization": "Author defaults, no mean-preserving modification",
+  "gradcheck": "Synthetic D8 includes input and parameters; real D768 analytical gradient checks",
+  "floating_comparison": "Report all absolute errors; FP64 formula allclose atol/rtol=1e-12; do not claim bit identity",
+  "historical_cache_limitation": "2026-10-25 model differs from 2026-10-31 current checkpoint. Only algebra/interface audit; no classification claims.",
+  "proposed_repairs": "NOT_IMPLEMENTED",
+  "other_modules": "NOT_ADVANCED"
+}

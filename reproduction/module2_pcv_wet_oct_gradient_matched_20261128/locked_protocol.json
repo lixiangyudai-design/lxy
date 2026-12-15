@@ -1,0 +1,17 @@
+{
+  "status": "LOCKED_BEFORE_READOUT_FIT_AND_EVALUATION",
+  "question": "Can one raw OCT gradient representation correct reciprocal PCV-wet errors beyond a same-capacity scores-only readout?",
+  "upstream": "Existing frozen EI+MSRA chain fit on 390 records, exact baseline replay from historical exports. Only K=2, no changes to other records.",
+  "sets": {"fit": "All true PCV and wet AMD K=2 in fixed 390 training role only", "evaluation": ["K=2 in existing 97 calibration role", "K=2 in existing 122 development role"]},
+  "no_T": true,
+  "common_inputs": "16 logits: CFP, native pooled OCT, sorted OCT1, sorted OCT2. All training-only standardized.",
+  "control": "16 additional squared values of standardized common logits; coordinate-wise standardize using train only.",
+  "extra": "16 additional raw OCT gradient features. Per image central rectangle x=15%-85%, y=15%-85%, resize to 256x128 using bilinear; unsigned gradient orientation linearly accumulated into 8 bins in each of two vertical-half regions (top, bottom); per-region L1 normalization; average over two images. Coordinate-wise standardize using train only.",
+  "head": "Same 32 features plus intercept in both conditions, class-balanced L2 logistic regression, C=1, lbfgs tol=1e-9, max_iter=400, one fit each. No other fits or tuning.",
+  "entry_and_writeback": "Native fused top two are PCV/wet (strict ordering at entry boundary). Add the binary readout logit with coefficient +1 to native PCV minus wet logit. Preserve sum of PCV and wet exponentiated logits, preserve remaining logits, write back only if final top-1 flips to the other member of the pair. Same implementation for both.",
+  "evidence_requirement": "On both evaluation roles: at least one extra correct classification over scores-only, do not increase either directional error relative to baseline or introduce new harmful flips, and do not lower either class AP relative to baseline. Need at least one eligible error fixed that no nonnegative mixture of cached four-class scores can fix, compared with the matched scores-only control. No follow-up tuning if the fixed experiment fails.",
+  "provenance": "Record overlap or CFP/OCT path overlap across roles invalidates this comparison. Byte-identical selected OCT across roles also invalidates it. Patient separation UNKNOWN. Both eval roles have prior development history.",
+  "analysis": "Independent existing score reachability can be recalculated for same checkpoints, with true labels used only for summaries, never for gating.",
+  "original_model_updates": 0,
+  "new_forward_passes": 0
+}

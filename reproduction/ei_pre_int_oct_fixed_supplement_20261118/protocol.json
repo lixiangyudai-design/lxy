@@ -1,0 +1,13 @@
+{
+  "purpose": "Test whether first-stage OCT scores add useful evidence beyond simply giving the existing second-stage OCT head more weight.",
+  "base": "Original EI with all-OCT mean, no FcaNet",
+  "matched_candidate": "0.5 * p(EI all-OCT mean) + 0.5 * p(first-stage OCT)",
+  "matched_control": "0.5 * p(EI all-OCT mean) + 0.5 * p(second-stage mean OCT)",
+  "standalone_references": ["EI all-OCT mean", "first-stage OCT", "second-stage mean OCT"],
+  "weight_selection": "One equal-weight comparison only. No threshold, temperature, weight search, or parameter fitting.",
+  "evaluation": "Reuse saved outputs for the same 97 previously inspected developer records. Apply softmax only to source logits. Compare macro F1, mAP, mAUC, PCV/wet pair AUC, correct counts, per-class recall and case flips.",
+  "training": false,
+  "new_inference": false,
+  "development122": false,
+  "Test": false
+}

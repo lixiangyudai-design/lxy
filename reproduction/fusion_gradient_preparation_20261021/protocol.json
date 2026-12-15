@@ -1,0 +1,42 @@
+{
+  "state": "fixed_before_validation",
+  "time": "2026-10-21T15:54:59.021353+08:00",
+  "updates_each_arm": 441,
+  "arms": [
+    "control",
+    "repair"
+  ],
+  "seed": 0,
+  "batch_size": 8,
+  "validation_steps": [
+    0,
+    147,
+    294,
+    441
+  ],
+  "learning_rate": 0.0001,
+  "schedule": "147-step warmup, cosine to1e-7 at441; new shared short schedule, not previous1470 prefix",
+  "training": "original Trainer/Accelerate/SGD, original random view and augmentation",
+  "trainable_parameters": 198016,
+  "new_parameters": 0,
+  "intervention": "only final fused CE gradient to existing MSRA; route weights stop-gradient, original EI and route parameters frozen",
+  "predictive_formula": "identical original weighted branch logits; original inference forward untouched",
+  "fused_CE_weight": 1,
+  "other_losses": "unchanged original loss weights/prior/NLL",
+  "starting_checkpoint_sha256": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "selection": "max unrounded valmAP; earliest tie",
+  "acceptance": "best mAP>start and mS2>=start, plus best mAP>same-budget control best and mS2>=control best",
+  "no_Test": true,
+  "no_continuation_or_search": true,
+  "server_remains_on": true,
+  "source_sha256": {
+    "reproduction/fusion_gradient_repair_20261021.py": "23399538509e4b55f9b4b41e7057619292d4fccd35a5ca1ff70d850846a90809",
+    "reproduction/fusion_gradient_screen_20261021.py": "bc5fc0cbe50cb1033efe349d6be7e85af697d3c8966c4baaae2186b12a03d3aa",
+    "reproduction\\fusion_gradient_preparation_20261021\\run_phase.py": "da4c3ddef79a122b6ae62b9b02e18f383184466247db66069cad66d520589c74"
+  },
+  "limitations": [
+    "short441 step local intervention cannot rule out all budgets",
+    "exploratory seed0 and repeatedly inspected val",
+    "training repair, not established independent innovation"
+  ]
+}

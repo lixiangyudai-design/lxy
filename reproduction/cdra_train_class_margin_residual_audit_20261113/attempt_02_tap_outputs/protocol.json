@@ -1,0 +1,19 @@
+{
+  "scope": "A train classwise margin/router conflict; B frozen0-vs147 residual/class-direction effects primary; C existing INT cache availability and residual geometry only",
+  "no_training": true,
+  "no_backward": true,
+  "no_optimizer": true,
+  "no_parameter_update": true,
+  "no_Test": true,
+  "no_image_encoder_forward": true,
+  "no_new_raw_capture": true,
+  "no_rule_fitting": true,
+  "analysis_units": "610 unique training records and79 repeated development records; training balances1168 rows but duplicated rows are not new subjects",
+  "scores": "Original fixed heads on cached current CLS; exact baseline branch checks and saved79 fused endpoint checks required",
+  "temporal_limit": "Only endpoints0 and147 available; no claim of monotonic or persistent time trajectory",
+  "A": "Per true class and branch: four-class accuracy/recall, true-vs-strongest-other logit and probability margin, disagreement categories, route distributions and favored-branch correctness; not a deployable reliability estimator",
+  "B": "Per class CFP/OCT native mean/corrected/fused dry-minus-wet and PCV-minus-wet changes, signs and quantiles; feature residual norms and fixed-head direction projection; before/after CE on same frozen records and actual balanced row counts",
+  "C": "Only current task-fit INT prompt vectors with exact IDs/stage/provenance qualify. Missing vectors -> NOT_AVAILABLE; postnorm INT tokens or late CLS must not substitute. Residual vs input/partner gap/head direction is partial geometry, not INT redundancy proof",
+  "candidate_inference": "No new gate designed; stop after descriptive evidence and explicit unknowns",
+  "head_margin_projection": "FP64 ideal affine projection for geometry only, separately labeled from native BF16 logits and classification metrics"
+}

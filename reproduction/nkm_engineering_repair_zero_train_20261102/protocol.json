@@ -1,0 +1,50 @@
+{
+  "scope": "Only isolated NKM repair and CPU zero-training verification; no optimizer, EI forward, classifier or Test",
+  "author_model_source": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\nkm_implementation_precheck_20261102\\author_source\\utils\\modelutils.py",
+  "author_commit": "083871344ba9fadd4fdb2d73714ec70b63d65b04",
+  "val_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\ei_oct_multi_instance_zero_train_20261025\\layout_consistent_run\\val_per_OCT_CLS.npz",
+  "historical_feature_checkpoint": "7f5acc62ba2a152b600c1a0c3513d041ba98f77b0b4fe9aeb515c9586ab38dc5",
+  "historical_cache_limitation": "2026-10-25 historical CLS, not current 2026-10-31 weights; no end-to-end prediction equivalence claim",
+  "config": {
+    "input_dim": 768,
+    "num_blocks": 2,
+    "hidden_dim": 128,
+    "seed": 0
+  },
+  "repairs": [
+    "valid-instance mean before inverse",
+    "register_buffer persistent split masks",
+    "strict singleton bypass",
+    "zero F/G output layers, random nonlinear first layers"
+  ],
+  "unchanged_math": "Unpadded multiview author NKM formula, same parameter count",
+  "mean_reference": "Per-record torch.stack(valid CLS).mean(0), as frozen_mean_probe_v3.py:158, CPU only",
+  "fixed_checks": [
+    "FP32/FP64 K=1,2,3,5,6",
+    "padding content/length/batch-peer invariance",
+    "768D gradient checks at identity initialization",
+    "8D all-parameter and input finite differences, identity and author nontrivial states",
+    "nontrivial strict state_dict roundtrip across construction seeds",
+    "79 historical cached records feature-level exact initialization"
+  ],
+  "thresholds": {
+    "initial_mean_max_abs": 0,
+    "singleton_max_abs": 0,
+    "padding_and_reload_max_abs": 0,
+    "nontrivial_inverse_and_author_equivalence_FP32_atol": 1e-05,
+    "nontrivial_inverse_and_author_equivalence_FP64_atol": 1e-12,
+    "small_gradcheck": {
+      "eps": 1e-06,
+      "atol": 1e-05,
+      "rtol": 0.001
+    }
+  },
+  "not_implemented": [
+    "EI import/integration",
+    "loss change",
+    "new module types",
+    "training",
+    "hyperparameter search"
+  ],
+  "next_gate": "Report and stop; no automatic training"
+}

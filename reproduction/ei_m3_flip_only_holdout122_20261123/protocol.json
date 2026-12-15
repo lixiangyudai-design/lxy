@@ -1,0 +1,28 @@
+{
+  "scope": "Fixed recorded-role holdout122; no training, no parameter or threshold change; do not read formal Test or mixed119.",
+  "intended_role": "Cross-check of frozen chain on 122 reserved records with known historical use of this role; patient independence UNKNOWN",
+  "class_counts": {
+    "no_amd": 31,
+    "dry_amd": 4,
+    "pcv": 29,
+    "wet_amd": 58
+  },
+  "conditions": [
+    "baseline",
+    "full_patch",
+    "flip_only"
+  ],
+  "candidate": "exact previous permuted_layout arm; numpy fixed seed 0 Patch permutation, original 4/8 block statistics, fixed fitted scaler, 8 weights and intercept",
+  "gate": "apply existing PCV/wet eligibility and logits correction at weight 1; compare baseline/candidate argmax only; if equal return baseline logits exactly, otherwise return candidate logits",
+  "success": "At least one additional correct overall, zero added errors, Macro-F1/mAP/mAUC not lower, and no per-class recall lower, all against baseline. Fixed rule is an exploratory gate; report all outcomes.",
+  "frozen_ancestors": {
+    "split_sha256": "1e6627a769e72218dfdeab8d6cb46bc46937b92e1135c108f193fac7f4a80aaa",
+    "holdout_annotation_sha256": "35f0d1347ea480735432fc7e850ee3af5f7738960b8ff2bca4adfdd661e98be2",
+    "ei_checkpoint_sha256": "6d2c61ceaeadece3743fc4fd97eca78b909cb30c93878d438bf26fff7d213bee",
+    "adapter_checkpoint_sha256": "906b2c5eba97260686c0690963e6e5302a6bcc478414476c4c05b7aebfa6b48f",
+    "frozen_model_state_sha256": "f35e8e61bb67c07d46112bd55cde0023559ef9b11536f2333480334a2c75db49",
+    "fit_sealed_sha256": "aea76417872aae524e00a2974f28fb922a0a89c21a0611338d46c4a367b06e43",
+    "feature_code_sha256": "301f8862edf241fa99935cad169720a2ebb8f0278a7031c665d14a1d6df06efa",
+    "calibration_ranking_receipt_sha256": "804f83803f57bc940646f1b06442167a80d528cc11f0e11fdc25abb9635b6e04"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-05T17:54:15.396881+08:00",
+  "scope": "One fixed real-data closed-form offline fit; no optimizer, model forward, GPU, Test or parameter search",
+  "paths": {
+    "train_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_train_CLS.npz",
+    "val_features": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\paired_val_CLS.npz",
+    "train_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\train_baseline_readout.npz",
+    "val_baseline": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\val_baseline_readout.npz",
+    "reference": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\cmsa_frozen_ei_equivalence_20261105\\server24498_payload\\reference_live_outputs.npz",
+    "interface_verification": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\readout_independent_verification.json",
+    "cache_receipt": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\completed.json",
+    "cache_delivery": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\proker_zero_optimizer_interface_20261105\\verified_download\\delivery_manifest.json",
+    "feature_provenance": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_integration_zero_train_20261104\\verified_download\\feature_provenance.json",
+    "feature_expected": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\lmf_mlp_paired_screen_20261104\\input_manifest.json",
+    "metrics_source": "C:\\Users\\USER\\Documents\\MultiEYE\\experiments\\ei_reproduction_20261016\\reproduction\\demo_metric_audit_20261022\\single_label_metrics.py"
+  },
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "source_commit": "f2ecb3d2a0d7e0993f977e550286b34f06015edb",
+  "support": "610 unique training records, counts155/19/144/292; no duplicated balanced rows or query-label selection",
+  "features": "raw concat(CFP_CLS768,OCT_mean_CLS768), then L2-normalized copy only for kernel; raw baseline unchanged",
+  "beta": "1 / median(1-cos(s_i,s_j)) over TRAIN i<j only, no clipping unless degenerate then stop",
+  "author_lambda": 1.0,
+  "lambda_rationale": "Fixed before real fit, not chosen by validation; at1 the two coefficient-scaling conventions coincide; not demonstrated optimal",
+  "score_scale": "t=median_TRAIN ||z0-mean_class(z0)||2 / sqrt(1-1/C); fit baseline f0(S)=(z0-mean_class(z0))/t+1/C; target onehot. Stop if t nonfinite or nonpositive.",
+  "fit": "Gamma=(I+K_SS/lambda)^(-1)(Y-f0(S)), FP64 CPU",
+  "readout": "z_new=z_original + t*K_queryS*Gamma, accumulateFP64 and cast once to originalFP32. No second Softmax or fitted mixing coefficient. Softmax only in audited evaluation.",
+  "evaluation": "Fit and freeze receipt/checkpoint before loading validation arrays; single79 evaluation, all baselines compared; no retries or calibration after results",
+  "acceptance": {
+    "correct_min": 71,
+    "mAP": "strictly above exact current median baseline",
+    "mS2": "at least baseline",
+    "MacroF1": "at least baseline",
+    "class_recalls": "each at least exact baseline100/80/90/84.210526%",
+    "disclose_corrected_and_new_errors": true
+  },
+  "limits": [
+    "TRAIN features/base predictor task-fitted, not OOF",
+    "79 validation repeatedly developed; no independent generalization",
+    "Patient independence UNKNOWN",
+    "Class imbalance and train-only statistics may bias support; no new class balancing added",
+    "Changing global new classifier, using SGD or tuning lambda is not permitted by this run"
+  ],
+  "no_Test": true,
+  "no_GPU": true,
+  "no_model_forward": true,
+  "no_backprop": true,
+  "no_grid": true,
+  "no_extra_seed": true,
+  "no_extension": true,
+  "stop": "Preserve results and stop regardless of candidate success"
+}

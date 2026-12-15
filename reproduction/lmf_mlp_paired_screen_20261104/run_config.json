@@ -1,0 +1,78 @@
+{
+  "seed": 0,
+  "groups": [
+    "LMF",
+    "MLP"
+  ],
+  "max_updates_per_group": 1470,
+  "validation_steps": [
+    0,
+    147,
+    294,
+    441,
+    588,
+    735,
+    882,
+    1029,
+    1176,
+    1323,
+    1470
+  ],
+  "batch_size": 8,
+  "class_order": [
+    "no_amd",
+    "dry_amd",
+    "pcv",
+    "wet_amd"
+  ],
+  "parameter_counts": {
+    "LMF": 24616,
+    "MLP": 24660
+  },
+  "rank": 4,
+  "MLP_hidden": 16,
+  "feature_directory": "/root/autodl-tmp/ei_reproduction_20261017/code/reproduction/lmf_integration_zero_train_20261104",
+  "loss": "CE(new_head_logits,y) only; no original EI losses or additional objectives",
+  "optimizer": {
+    "optimizer": "SGD",
+    "lr": 0.001,
+    "momentum": 0.95,
+    "weight_decay": 0.0001,
+    "lr_schedule": "CosineWithWarmup",
+    "schedule_params": {
+      "warmup_epochs": 1,
+      "total_epochs": 10,
+      "eta_min": 1e-07
+    },
+    "inter_val": 147
+  },
+  "schedule_note": "Fixed147-step warmup then cosine over this1470-step head-only budget. Explicitly differs from original7350-total schedule; not chosen using new validation outcomes.",
+  "sampling": "Same official1168 balanced rows,292/class, seed0 shuffle independently recreated for each group; identical ordered batch indices verified by SHA",
+  "initialization": "Existing rank4 LMF and hidden16 MLP initializers, seed0. New random classifiers do not reproduce original baseline at step0.",
+  "precision": "Cached postnorm FP32 features from audited BF16 backbone; both new heads and losses trainedFP32 without autocast",
+  "checkpoint_selection": "Maximum unrounded softmax valmAP among0,147,...1470; earliest step on exact tie. Final1470 separately reported. No per-group metric switching.",
+  "baseline_protection": {
+    "correct_min": 70,
+    "mAP": "strictly above exact mean baseline",
+    "mS2": "at least exact mean baseline",
+    "Macro_F1": "at least exact mean baseline",
+    "class_recalls": "each at least exact mean baseline (100/80/85/84.21052631578947%)"
+  },
+  "structure_test": {
+    "mAP": "LMF selected mAP strictly above MLP selected mAP",
+    "correct": "LMF selected correct at least MLP selected correct"
+  },
+  "limitations": [
+    "TRAIN features are task-fitted, not OOF",
+    "79development records repeatedly used; no independent generalization",
+    "seed0only, no significance or seed variance",
+    "new readout can lose original EI correct predictions",
+    "fixed bounded screen does not prove convergence"
+  ],
+  "no_Test": true,
+  "no_backbone_forward": true,
+  "no_extra_seeds": true,
+  "no_search": true,
+  "no_extension": true,
+  "keep_server_on": true
+}
